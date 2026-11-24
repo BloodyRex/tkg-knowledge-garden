@@ -325,11 +325,24 @@ export function buildGraphSpec(
     const selected = n.id === st.selectedId
     const isRoot = !n.parentId
     const hop = view === 'local' ? (localDepth.get(n.id) ?? 0) : undefined
+
+    // Hierarchy depth (distance from root) for level-based sizing.
+    let depth = 0
+    let p = n.parentId
+    while (p) {
+      depth++
+      p = nodeMap.get(p)?.parentId ?? null
+      if (depth > 20) break
+    }
+
+    // Hub is the largest "center" node; knowledge nodes shrink with depth.
     let radius: number
-    if (selected) radius = 19
-    else if (view === 'local' && (hop ?? 0) > 1) radius = 9
-    else if (isRoot) radius = 15
-    else radius = 12
+    if (view === 'local') {
+      radius = hop === 0 ? 12 : hop === 1 ? 8 : 6
+    } else {
+      radius = Math.max(6.5, 10 - depth * 1.5)
+    }
+    if (selected) radius += 1.5
 
     return {
       id: n.id,

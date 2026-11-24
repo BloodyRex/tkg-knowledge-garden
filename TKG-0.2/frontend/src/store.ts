@@ -81,6 +81,7 @@ interface AppState {
   setNetworkDepth: (d: 1 | 2) => void
   toggleCollapse: (id: string) => void
   select: (id: string) => void
+  deselect: () => void
   setTag: (t: string) => void
   setQuery: (q: string) => void
   toggleCrossDomain: () => void
@@ -136,8 +137,7 @@ export const useStore = create<AppState>((set, get) => ({
     applyTheme(get().theme)
     try {
       const [domains, nodes, queue] = await Promise.all([api.domains(), api.nodes(), api.queue()])
-      const preferred = nodes.find((n) => n.id === 'n-llm')?.id ?? nodes[0]?.id ?? null
-      set({ domains, nodes, queue, loaded: true, selectedId: preferred })
+      set({ domains, nodes, queue, loaded: true, selectedId: null })
     } catch (e) {
       set({ error: (e as Error).message, loaded: true })
     }
@@ -161,6 +161,7 @@ export const useStore = create<AppState>((set, get) => ({
     get().reconcileSelection()
   },
   select: (id) => set({ selectedId: id, drawerOpen: true, queueOpen: false }),
+  deselect: () => set({ selectedId: null, drawerOpen: false }),
   setTag: (t) => {
     set({ tag: t })
     get().reconcileSelection()
@@ -290,7 +291,7 @@ export const useStore = create<AppState>((set, get) => ({
       collapsed: new Set(),
       tag: '',
       query: '',
-      selectedId: nodes.find((n) => n.id === 'n-llm')?.id ?? nodes[0]?.id ?? null,
+      selectedId: null,
       drawerOpen: false,
       queueOpen: false,
     })

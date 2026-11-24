@@ -23,9 +23,9 @@ export default function GraphCanvas() {
   const language = useStore((s) => s.language)
 
   const select = useStore((s) => s.select)
+  const deselect = useStore((s) => s.deselect)
   const setDomain = useStore((s) => s.setDomain)
   const toggleCollapse = useStore((s) => s.toggleCollapse)
-  const setDrawerOpen = useStore((s) => s.setDrawerOpen)
   const handleEdgeClick = useStore((s) => s.handleEdgeClick)
 
   // Init adapter once.
@@ -35,7 +35,7 @@ export default function GraphCanvas() {
       onNodeClick: (id) => select(id),
       onHubClick: (domainId) => setDomain(domainId),
       onControlClick: (id) => toggleCollapse(id),
-      onBackgroundClick: () => setDrawerOpen(false),
+      onBackgroundClick: () => deselect(),
       onEdgeClick: (sourceId, targetId, kind) => handleEdgeClick(sourceId, targetId, kind),
     })
     adapterRef.current = adapter

@@ -61,7 +61,8 @@ function hashStr(s: string): number {
 }
 
 function labelThreshold(view: GraphSpec['view']): number {
-  return view === 'universe' ? 13.2 : view === 'tree' ? 8.2 : 7.8
+  // Label appears only after zooming in further (min-zoomed-font-size = font 10 × threshold).
+  return view === 'universe' ? 20 : view === 'tree' ? 13 : 11
 }
 
 // Return type intentionally loose (see skill).
@@ -78,11 +79,11 @@ function buildStyles(dark: boolean, threshold: number): any[] {
       },
     },
     {
-      // Domain hub / center node — small Obsidian-style dot with label below.
+      // Domain hub / center node — the largest node in every graph.
       selector: 'node[kind="hub"]',
       style: {
-        width: 34,
-        height: 34,
+        width: 44,
+        height: 44,
         shape: 'ellipse',
         'background-color': 'data(color)',
         'border-width': 2,
@@ -139,15 +140,15 @@ function buildStyles(dark: boolean, threshold: number): any[] {
     {
       selector: 'node[kind="control"]',
       style: {
-        width: 17,
-        height: 17,
+        width: 22,
+        height: 22,
         shape: 'ellipse',
-        'background-color': dark ? '#252c27' : '#fffef9',
-        'border-width': 1.4,
-        'border-color': '#747a75',
+        'background-color': dark ? '#f4f4f0' : '#171916',
+        'border-width': 1.6,
+        'border-color': '#e0a000',
         label: 'data(label)',
-        color: labelColor,
-        'font-size': 12,
+        color: dark ? '#171916' : '#ffffff',
+        'font-size': 14,
         'font-weight': 700,
         'text-valign': 'center',
         'text-halign': 'center',
@@ -457,13 +458,32 @@ export class GraphAdapter {
     }
     this.renderPositions(now)
     if (!this.motionActive) {
-      // Settled → stop the rAF loop; breathing continues via its own timer.
+      // Settled → persist the settled layout, stop the rAF loop; breathing
+      // continues via its own timer.
+      this.persistSettled()
       this.phase = 'idle'
       this.raf = 0
       if (!this.reducedMotion) this.startBreathing()
       return
     }
     this.raf = requestAnimationFrame(this.frame)
+  }
+
+  // Save the settled positions as offsets relative to the structural base, so
+  // a refresh/return restores the same layout without a visible re-settle.
+  private persistSettled() {
+    let changed = false
+    this.basePos.forEach((base, id) => {
+      const p = this.simPos.get(id)
+      if (!p) return
+      const off = { x: +(p.x - base.x).toFixed(2), y: +(p.y - base.y).toFixed(2) }
+      const cur = this.offsets.get(id)
+      if (!cur || Math.abs(cur.x - off.x) > 0.05 || Math.abs(cur.y - off.y) > 0.05) {
+        this.offsets.set(id, off)
+        changed = true
+      }
+    })
+    if (changed) this.persistOffsets()
   }
 
   // --- graph building -------------------------------------------------------
