@@ -17,16 +17,18 @@ venv/
 !.env.example
 
 # Rebuildable index / cache / logs (SQLite lives here, Phase 2+)
-data/index/
-data/logs/
+**/data/index/
+**/data/logs/
 *.db
 *.db-journal
 *.db-wal
 *.db-shm
 
-# User data dirs (not source-controlled)
-data/pending/
-data/inbox/
+# User data dirs (not source-controlled); per-version folders use **/data/...
+**/data/pending/
+**/data/inbox/
+**/data/backups/
+*.bak
 
 # Editor / OS
 .vscode/

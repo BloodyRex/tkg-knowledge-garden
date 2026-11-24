@@ -1,0 +1,74 @@
+# Knowledge Garden 0.4 — Markdown 权威源（Phase 2A）
+
+本地优先、图谱驱动探索的个人知识管理系统。本版本把知识存储从 JSON 升级为 **Markdown 唯一权威源**：每个知识节点一个 `.md` 文件，人类可读、可 diff、可用任何编辑器修改。
+
+> 版本链：0.1（单文件原型，冻结）→ 0.2（React+Cytoscape+FastAPI）→ 0.3（JSON 持久化 MVP）→ **0.4（Markdown 权威源）**。旧版本均完整保留。
+
+## 一、核心能力
+
+- **Markdown 权威存储**：`data/knowledge/nodes/<id>.md`，YAML Frontmatter + Markdown 正文，原子写入。
+- **外部可编辑**：用任意编辑器改 `.md`，重启即生效；删文件即删节点；改标题不改 ID。
+- **数据可靠**：迁移往返校验、导入校验、父级环校验、恢复前自动备份、备份唯一名。
+- **图谱功能**：宇宙 / 分类树 / 局部网络、节点与 Hub 拖动、缩放平移、聚焦、布局持久化、中英切换。
+- **导入 / 导出 / 备份**：JSON 作为交换格式；一键备份、二次确认恢复。
+
+## 二、目录结构
+
+```
+TKG-0.4/
+├── frontend/        React + TS + Vite + Tailwind + Cytoscape
+├── backend/         FastAPI（uv，Python 3.12）
+│   └── app/
+│       ├── repository.py     Repository 抽象 + JsonRepository + MarkdownRepository
+│       ├── frontmatter.py    YAML Frontmatter 解析/渲染 + 字段映射
+│       ├── store.py          业务服务（CRUD/搜索/导入导出/备份/父级环校验）
+│       └── ...
+├── data/
+│   ├── knowledge/nodes/      ★ Markdown 权威源（每个词条一个 .md）
+│   ├── domains.json          领域配置
+│   ├── nodes.json            旧 JSON（保留，非权威）
+│   ├── queue.json            待整理队列（JSON，非权威状态）
+│   └── backups/              备份快照
+├── scripts/
+│   ├── start.bat             一键启动
+│   ├── backup.bat            文件级备份
+│   └── migrate_to_markdown.py  JSON→Markdown 迁移（dry-run / --apply）
+└── docs/                     架构与使用说明
+```
+
+## 三、首次准备（一次性）
+
+```bash
+cd backend && uv venv --python 3.12
+set UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+uv pip install -r requirements.txt
+cd ..\frontend && npm install
+```
+
+## 四、启动
+
+双击 `scripts/start.bat`，或手动：
+
+```bash
+# 后端（127.0.0.1:8000）
+cd backend && .venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+# 前端（http://localhost:5173）
+cd frontend && npm run dev
+```
+
+浏览器打开 **http://localhost:5173**。
+
+## 五、文档
+
+- `docs/Markdown_Frontmatter规范.md` — Frontmatter 字段规范。
+- `docs/JSON到Markdown迁移说明.md` — 迁移命令与回滚。
+- `docs/Repository架构说明.md` — 数据访问抽象。
+- `docs/数据存储说明.md` — 存储机制。
+- `docs/API接口说明.md` — REST 接口。
+- `docs/测试报告.md` — 真实测试结果。
+- `docs/已知问题.md` — 已知限制。
+- `docs/ADR-003_Markdown权威源.md` — 架构决策记录。
+
+## 六、本版本暂不实现（后续 Phase 2B/2C/2D）
+
+SQLite + FTS5 索引、Watchdog 文件监听、SSE 通知、AI 自动写入与 Review 工作流、Electron/Tauri 封装。架构上已通过 `Repository` 抽象为这些能力预留接口。
