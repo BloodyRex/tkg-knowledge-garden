@@ -1,0 +1,644 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "n-trans-fat",
+      "title": "反式脂肪酸",
+      "englishName": "Trans fatty acids",
+      "domainId": "natural-science",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "化学",
+        "营养科学"
+      ],
+      "relations": [
+        "n-photosynthesis",
+        "n-cognitive-bias"
+      ],
+      "content": "含有反式构型碳-碳双键的不饱和脂肪酸，常见于部分氢化植物油，在营养科学与公共卫生中被广泛研究。"
+    },
+    {
+      "id": "n-photosynthesis",
+      "title": "光合作用",
+      "englishName": "Photosynthesis",
+      "domainId": "natural-science",
+      "parentId": "n-trans-fat",
+      "stage": "常青",
+      "tags": [
+        "生物学",
+        "能量代谢"
+      ],
+      "relations": [
+        "n-trans-fat"
+      ],
+      "content": "绿色植物与部分微生物利用光能将二氧化碳和水转化为有机物并释放氧气的核心生化过程。"
+    },
+    {
+      "id": "n-llm",
+      "title": "LLM（大语言模型）",
+      "englishName": "Large Language Model",
+      "domainId": "technology-ai",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "Transformer",
+        "人工智能"
+      ],
+      "relations": [
+        "n-lora",
+        "n-rag",
+        "n-agent"
+      ],
+      "content": "基于大规模文本语料训练的深度神经网络模型，具备通用语言理解、推理与生成能力。"
+    },
+    {
+      "id": "n-lora",
+      "title": "LoRA",
+      "englishName": "Low-Rank Adaptation",
+      "domainId": "technology-ai",
+      "parentId": "n-llm",
+      "stage": "成长",
+      "tags": [
+        "参数高效微调",
+        "LLM"
+      ],
+      "relations": [
+        "n-llm"
+      ],
+      "content": "通过冻结主干权重并注入可训练低秩分解矩阵，大幅降低大模型领域适配的计算与显存成本。"
+    },
+    {
+      "id": "n-rag",
+      "title": "RAG",
+      "englishName": "Retrieval-Augmented Generation",
+      "domainId": "technology-ai",
+      "parentId": "n-llm",
+      "stage": "成长",
+      "tags": [
+        "知识检索",
+        "LLM"
+      ],
+      "relations": [
+        "n-llm",
+        "n-agent"
+      ],
+      "content": "在生成回答前动态检索外部权威知识库片段作为上下文，有效缓解模型幻觉并提升可溯源性。"
+    },
+    {
+      "id": "n-agent",
+      "title": "Agent（智能体）",
+      "englishName": "Autonomous Agent",
+      "domainId": "technology-ai",
+      "parentId": "n-llm",
+      "stage": "萌芽",
+      "tags": [
+        "工作流",
+        "工具调用"
+      ],
+      "relations": [
+        "n-llm",
+        "n-rag",
+        "n-cognitive-bias"
+      ],
+      "content": "具备环境感知、任务规划与工具执行能力的系统，在知识花园中作为辅助整理者受人工审核约束。"
+    },
+    {
+      "id": "n-silk-road",
+      "title": "丝绸之路",
+      "englishName": "Silk Road",
+      "domainId": "history-culture",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "欧亚贸易",
+        "文明交流"
+      ],
+      "relations": [
+        "n-renaissance"
+      ],
+      "content": "连接东亚、中亚、西亚与地中海世界的古代商贸与文化交流网络，促进了物产、技术与思想传播。"
+    },
+    {
+      "id": "n-renaissance",
+      "title": "文艺复兴",
+      "englishName": "Renaissance",
+      "domainId": "history-culture",
+      "parentId": "n-silk-road",
+      "stage": "成长",
+      "tags": [
+        "人文主义",
+        "艺术史"
+      ],
+      "relations": [
+        "n-silk-road"
+      ],
+      "content": "14至17世纪发源于意大利并席卷欧洲的思想文化运动，倡导人文主义精神与科学实证探索。"
+    },
+    {
+      "id": "n-inflation",
+      "title": "通货膨胀",
+      "englishName": "Inflation",
+      "domainId": "economics-finance",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "宏观经济",
+        "货币政策"
+      ],
+      "relations": [
+        "n-fed"
+      ],
+      "content": "一段时期内经济体物价总水平持续普遍上涨、货币购买力相应下降的宏观经济现象。"
+    },
+    {
+      "id": "n-fed",
+      "title": "美联储",
+      "englishName": "Federal Reserve System",
+      "domainId": "economics-finance",
+      "parentId": "n-inflation",
+      "stage": "成长",
+      "tags": [
+        "央行",
+        "利率政策"
+      ],
+      "relations": [
+        "n-inflation"
+      ],
+      "content": "美国中央银行体系，通过公开市场操作与基准利率调整调控货币供应与就业通胀目标。"
+    },
+    {
+      "id": "n-cognitive-bias",
+      "title": "认知偏差",
+      "englishName": "Cognitive Bias",
+      "domainId": "humanities-society",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "行为心理学",
+        "决策分析"
+      ],
+      "relations": [
+        "n-agent",
+        "n-trans-fat"
+      ],
+      "content": "人类在信息筛选与概率判断中偏离理性标准的系统性心理倾向，是知识审核中需警惕的盲区。"
+    },
+    {
+      "id": "n-chloroplast",
+      "title": "叶绿体",
+      "englishName": "Chloroplast",
+      "domainId": "natural-science",
+      "parentId": "n-photosynthesis",
+      "stage": "成长",
+      "tags": [
+        "细胞生物学",
+        "植物学"
+      ],
+      "relations": [
+        "n-chlorophyll",
+        "n-carbon-cycle"
+      ],
+      "content": "植物和藻类细胞中进行光合作用的主要细胞器，类囊体膜上的光合色素参与光能捕获与转化。"
+    },
+    {
+      "id": "n-chlorophyll",
+      "title": "叶绿素",
+      "englishName": "Chlorophyll",
+      "domainId": "natural-science",
+      "parentId": "n-photosynthesis",
+      "stage": "成长",
+      "tags": [
+        "光合色素",
+        "植物学"
+      ],
+      "relations": [
+        "n-chloroplast"
+      ],
+      "content": "一类能够吸收特定波长光能的绿色色素，是光合作用光反应的重要参与者。"
+    },
+    {
+      "id": "n-carbon-cycle",
+      "title": "碳循环",
+      "englishName": "Carbon Cycle",
+      "domainId": "natural-science",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "生态学",
+        "地球系统"
+      ],
+      "relations": [
+        "n-photosynthesis",
+        "n-climate"
+      ],
+      "content": "碳元素在大气圈、水圈、岩石圈和生物圈之间迁移与转化的过程，连接生命活动与地球气候系统。"
+    },
+    {
+      "id": "n-fatty-acid",
+      "title": "脂肪酸结构",
+      "englishName": "Fatty Acid Structure",
+      "domainId": "natural-science",
+      "parentId": "n-trans-fat",
+      "stage": "成长",
+      "tags": [
+        "有机化学",
+        "分子结构"
+      ],
+      "relations": [
+        "n-unsaturated-fat"
+      ],
+      "content": "脂肪酸通常由羧基和烃链构成；碳链长度及双键数量、位置和构型共同影响其物理化学性质。"
+    },
+    {
+      "id": "n-unsaturated-fat",
+      "title": "不饱和脂肪酸",
+      "englishName": "Unsaturated Fatty Acids",
+      "domainId": "natural-science",
+      "parentId": "n-fatty-acid",
+      "stage": "成长",
+      "tags": [
+        "脂质",
+        "化学键"
+      ],
+      "relations": [
+        "n-trans-fat"
+      ],
+      "content": "碳链中含有一个或多个碳碳双键的脂肪酸；双键可呈顺式或反式构型。"
+    },
+    {
+      "id": "n-climate",
+      "title": "气候系统",
+      "englishName": "Climate System",
+      "domainId": "natural-science",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "地球科学",
+        "气候变化"
+      ],
+      "relations": [
+        "n-carbon-cycle"
+      ],
+      "content": "由大气圈、水圈、冰冻圈、岩石圈和生物圈相互作用构成的复杂系统。"
+    },
+    {
+      "id": "n-deep-sea",
+      "title": "深海生态系统",
+      "englishName": "Deep-sea Ecosystem",
+      "domainId": "natural-science",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "海洋生物学",
+        "深海探索"
+      ],
+      "relations": [
+        "n-hydrothermal"
+      ],
+      "content": "阳光难以到达的深海环境中，由高压、低温和特殊能量来源塑造的生态系统。"
+    },
+    {
+      "id": "n-hydrothermal",
+      "title": "深海热液喷口",
+      "englishName": "Hydrothermal Vent",
+      "domainId": "natural-science",
+      "parentId": "n-deep-sea",
+      "stage": "成长",
+      "tags": [
+        "化能合成",
+        "海洋地质"
+      ],
+      "relations": [
+        "n-chemosynthesis"
+      ],
+      "content": "海底裂隙释放高温、富含矿物质流体的区域，周围常形成依赖化能合成的独特生物群落。"
+    },
+    {
+      "id": "n-chemosynthesis",
+      "title": "化能合成",
+      "englishName": "Chemosynthesis",
+      "domainId": "natural-science",
+      "parentId": "n-deep-sea",
+      "stage": "成长",
+      "tags": [
+        "微生物",
+        "能量代谢"
+      ],
+      "relations": [
+        "n-photosynthesis"
+      ],
+      "content": "部分微生物利用无机物氧化释放的化学能合成有机物，是某些无阳光生态系统的能量基础。"
+    },
+    {
+      "id": "n-evolution",
+      "title": "生物演化",
+      "englishName": "Biological Evolution",
+      "domainId": "natural-science",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "演化生物学",
+        "自然选择"
+      ],
+      "relations": [
+        "n-complex-life"
+      ],
+      "content": "种群遗传组成随世代发生变化的过程，突变、遗传漂变、基因流动和自然选择均可参与其中。"
+    },
+    {
+      "id": "n-complex-life",
+      "title": "复杂生命的演化",
+      "englishName": "Evolution of Complex Life",
+      "domainId": "natural-science",
+      "parentId": "n-evolution",
+      "stage": "成长",
+      "tags": [
+        "生命史",
+        "古生物学"
+      ],
+      "relations": [
+        "n-evolution"
+      ],
+      "content": "从早期生命到复杂多细胞生物的漫长演化历程，可通过化石、比较解剖和分子证据共同研究。"
+    },
+    {
+      "id": "n-cosmic-web",
+      "title": "宇宙网",
+      "englishName": "Cosmic Web",
+      "domainId": "natural-science",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "宇宙学",
+        "大尺度结构"
+      ],
+      "relations": [
+        "n-night-sky"
+      ],
+      "content": "星系在引力作用下沿丝状结构、片层和节点分布形成的宇宙大尺度网络。"
+    },
+    {
+      "id": "n-night-sky",
+      "title": "夜空与天体观测",
+      "englishName": "The Night Sky",
+      "domainId": "natural-science",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "天文学",
+        "观测科学"
+      ],
+      "relations": [
+        "n-cosmic-web"
+      ],
+      "content": "通过肉眼或望远镜观测月球、行星、恒星、星云和星系，是理解宇宙的直观入口。"
+    },
+    {
+      "id": "n-shanhaijing",
+      "title": "《山海经》",
+      "englishName": "Classic of Mountains and Seas",
+      "domainId": "history-culture",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "中国神话",
+        "古代地理"
+      ],
+      "relations": [
+        "n-jingwei",
+        "n-kuafu"
+      ],
+      "content": "中国先秦至汉初逐渐编纂形成的古籍，包含山川地理、物产、异兽与神话传说等丰富内容。"
+    },
+    {
+      "id": "n-jingwei",
+      "title": "精卫填海",
+      "englishName": "Jingwei Fills the Sea",
+      "domainId": "history-culture",
+      "parentId": "n-shanhaijing",
+      "stage": "成长",
+      "tags": [
+        "神话故事",
+        "自然想象"
+      ],
+      "relations": [
+        "n-shanhaijing"
+      ],
+      "content": "源自《山海经》的神话故事，讲述精卫鸟衔木石投入东海的传说，常被赋予坚韧不屈的象征意义。"
+    },
+    {
+      "id": "n-kuafu",
+      "title": "夸父追日",
+      "englishName": "Kuafu Chases the Sun",
+      "domainId": "history-culture",
+      "parentId": "n-shanhaijing",
+      "stage": "成长",
+      "tags": [
+        "神话故事",
+        "太阳意象"
+      ],
+      "relations": [
+        "n-shanhaijing"
+      ],
+      "content": "中国古代神话中夸父追逐太阳的故事，呈现先民对自然力量、极限与探索精神的想象。"
+    },
+    {
+      "id": "n-solar-terms",
+      "title": "二十四节气",
+      "englishName": "Twenty-Four Solar Terms",
+      "domainId": "history-culture",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "中国传统文化",
+        "天文历法"
+      ],
+      "relations": [
+        "n-agriculture"
+      ],
+      "content": "依据太阳周年视运动划分的时间知识体系，反映季节、气候与农业生产节律。"
+    },
+    {
+      "id": "n-agriculture",
+      "title": "农耕文明",
+      "englishName": "Agrarian Civilization",
+      "domainId": "history-culture",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "农业史",
+        "社会变迁"
+      ],
+      "relations": [
+        "n-solar-terms"
+      ],
+      "content": "以农业生产为重要基础的社会形态，深刻影响定居、城市、制度与文化的发展。"
+    },
+    {
+      "id": "n-children-media",
+      "title": "儿童科普叙事",
+      "englishName": "Science Communication for Children",
+      "domainId": "humanities-society",
+      "parentId": null,
+      "stage": "成长",
+      "tags": [
+        "科学传播",
+        "儿童教育"
+      ],
+      "relations": [
+        "n-science-literacy"
+      ],
+      "content": "面向儿童认知特点，将科学概念转化为故事、角色、问题和可观察证据的表达方式。"
+    },
+    {
+      "id": "n-science-literacy",
+      "title": "科学素养",
+      "englishName": "Scientific Literacy",
+      "domainId": "humanities-society",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "教育学",
+        "批判性思维"
+      ],
+      "relations": [
+        "n-children-media",
+        "n-cognitive-bias"
+      ],
+      "content": "理解科学知识、证据与方法，并能据此解释现象、评估信息和参与公共讨论的能力。"
+    },
+    {
+      "id": "n-memory",
+      "title": "海马体与记忆",
+      "englishName": "Hippocampus and Memory",
+      "domainId": "humanities-society",
+      "parentId": null,
+      "stage": "成长",
+      "tags": [
+        "神经科学",
+        "认知心理学"
+      ],
+      "relations": [
+        "n-cognitive-bias"
+      ],
+      "content": "海马体参与情景记忆形成与巩固，也参与空间记忆和记忆网络的组织。"
+    },
+    {
+      "id": "n-aesthetics",
+      "title": "实践美学",
+      "englishName": "Practical Aesthetics",
+      "domainId": "humanities-society",
+      "parentId": null,
+      "stage": "萌芽",
+      "tags": [
+        "哲学",
+        "美学"
+      ],
+      "relations": [
+        "n-cognitive-bias"
+      ],
+      "content": "从人的实践活动及其社会历史条件出发理解审美经验、艺术创造与审美价值的理论路径。"
+    },
+    {
+      "id": "n-transformer",
+      "title": "Transformer 架构",
+      "englishName": "Transformer Architecture",
+      "domainId": "technology-ai",
+      "parentId": "n-llm",
+      "stage": "常青",
+      "tags": [
+        "注意力机制",
+        "深度学习"
+      ],
+      "relations": [
+        "n-rag",
+        "n-lora"
+      ],
+      "content": "以注意力机制为核心的神经网络架构，支持并行处理序列信息，成为现代大语言模型的重要基础。"
+    },
+    {
+      "id": "n-comfyui",
+      "title": "ComfyUI 工作流",
+      "englishName": "ComfyUI Workflow",
+      "domainId": "technology-ai",
+      "parentId": null,
+      "stage": "成长",
+      "tags": [
+        "生成式图像",
+        "节点式编程"
+      ],
+      "relations": [
+        "n-lora",
+        "n-agent"
+      ],
+      "content": "以节点图方式组织模型、采样器、条件控制和后处理步骤的生成式图像工作流工具。"
+    },
+    {
+      "id": "n-faceid",
+      "title": "人脸身份一致性",
+      "englishName": "Face Identity Consistency",
+      "domainId": "technology-ai",
+      "parentId": "n-comfyui",
+      "stage": "成长",
+      "tags": [
+        "图像生成",
+        "身份保持"
+      ],
+      "relations": [
+        "n-lora"
+      ],
+      "content": "在改变人物姿态、服装或场景时，尽可能保持参考人物关键面部特征稳定的生成控制目标。"
+    },
+    {
+      "id": "n-knowledge-graph",
+      "title": "知识图谱",
+      "englishName": "Knowledge Graph",
+      "domainId": "technology-ai",
+      "parentId": null,
+      "stage": "常青",
+      "tags": [
+        "知识表示",
+        "语义关系"
+      ],
+      "relations": [
+        "n-rag",
+        "n-agent"
+      ],
+      "content": "以实体、属性和关系组织知识的结构化表示方式，强调概念之间可查询、可解释的连接。"
+    },
+    {
+      "id": "n-inflation-expectations",
+      "title": "通胀预期",
+      "englishName": "Inflation Expectations",
+      "domainId": "economics-finance",
+      "parentId": "n-inflation",
+      "stage": "成长",
+      "tags": [
+        "宏观经济",
+        "货币政策"
+      ],
+      "relations": [
+        "n-fed"
+      ],
+      "content": "家庭、企业和市场参与者对未来物价变化的预期，会影响工资谈判、定价和消费投资决策。"
+    },
+    {
+      "id": "n-interest-rate",
+      "title": "利率政策",
+      "englishName": "Interest Rate Policy",
+      "domainId": "economics-finance",
+      "parentId": "n-fed",
+      "stage": "成长",
+      "tags": [
+        "中央银行",
+        "金融条件"
+      ],
+      "relations": [
+        "n-inflation",
+        "n-inflation-expectations"
+      ],
+      "content": "中央银行通过政策利率影响融资成本、总需求、就业与通胀，是宏观调控的重要工具。"
+    }
+  ]
+}
