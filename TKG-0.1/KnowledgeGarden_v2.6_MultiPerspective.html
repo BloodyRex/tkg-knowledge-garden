@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KnowledgeGarden：多视角知识探索空间，以包豪斯几何、科学信息设计与克制动态组织知识。" />
+  <title>KnowledgeGarden 2.6 · Multi-perspective Knowledge Garden</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* KnowledgeGarden 2.6 — multi-perspective graph × semantic interaction */
+    :root {
+      --kg-ink:#202321; --kg-muted:#747a75; --kg-line:#c9cbc2; --kg-paper:#f2f0e8;
+      --kg-green:#087f5b; --kg-blue:#2457c5; --kg-ochre:#e0a000; --kg-violet:#7441a6; --kg-coral:#d9485f; --kg-black:#171916; --kg-red:#e23d28; --kg-yellow:#f2c230;
+      --kg-serif:'Noto Serif SC', 'Songti SC', serif;
+      --kg-sans:'DM Sans','Noto Sans SC',system-ui,sans-serif;
+    }
+    html,body { font-family:var(--kg-sans); }
+    body { background:var(--kg-paper)!important; color:var(--kg-ink)!important; }
+    .dark body { background:#171a18!important; color:#f0f0e9!important; }
+    h1,h2,h3,h4,h5,h6,button,input,textarea,select { font-family:var(--kg-sans); }
+    #drawerContent, #queueDrawer .text-zinc-600, .editorial-serif { font-family:var(--kg-serif); font-weight:400; letter-spacing:.015em; }
+    .ambient-orb,.ambient-orb-delay { display:none!important; }
+    .glass-panel { backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+    .node-pulse { opacity:.14; }
+    header { background:#f6f5f0!important; border-bottom:2px solid var(--kg-ink)!important; }
+    .dark header { background:#171a18!important; border-color:#353a36!important; }
+    #app header .max-w-\[1440px\] { min-height:72px; }
+    #domainNav { background:transparent!important; border:0!important; border-radius:0!important; gap:3px!important; }
+    #domainNav button, #mobileDomainNav button { border-radius:2px!important; padding:8px 11px!important; }
+    #domainNav button:hover { background:#e4e2d8!important; }
+    .dark #domainNav button:hover { background:#272c28!important; }
+    #domainNav button.bg-white, #domainNav button.dark\:bg-zinc-800 { box-shadow:inset 0 -3px var(--kg-green)!important; border-radius:2px!important; }
+    #openCaptureBtn { background:var(--kg-black)!important; border-radius:3px!important; box-shadow:none!important; padding:9px 14px!important; }
+    .dark #openCaptureBtn { background:var(--kg-green)!important; }
+    #toggleQueueBtn,#themeToggleBtn,#moreMenuBtn { border-radius:3px!important; box-shadow:none!important; }
+    #searchInput { border-radius:3px!important; background:#e8e6dc!important; border-color:#dedfd8!important; }
+    .dark #searchInput { background:#232824!important; border-color:#3a403b!important; }
+    #graphStage { border-radius:4px!important; background:#f8f7f1!important; border:1px solid #bfc2b8!important; box-shadow:none!important; position:relative; }
+    .dark #graphStage { background:#1d211e!important; border-color:#3a403b!important; }
+    #graphStage:before { content:''; position:absolute; left:0; top:0; width:7px; height:100%; background:linear-gradient(to bottom,#087f5b 0 20%,#2457c5 20% 40%,#e0a000 40% 60%,#7441a6 60% 80%,#d9485f 80%); z-index:2; pointer-events:none; }
+    #graphStage > div:first-child { opacity:.3!important; background-image:linear-gradient(#d8d8cf 1px,transparent 1px),linear-gradient(90deg,#d8d8cf 1px,transparent 1px)!important; background-size:32px 32px!important; }
+    .dark #graphStage > div:first-child { opacity:.14!important; }
+    #gardenGraphSvg { position:relative; z-index:1; touch-action:none; }
+    #graphNodesLayer text { font-family:'Noto Sans SC',sans-serif; letter-spacing:0.01em; }
+    /* Subtle breathing: nearly still at rest; interaction physics are handled in JS. */
+    #graphNodesLayer .kg-node { transform-box:fill-box; transform-origin:center; animation:kg-breathe var(--drift,9s) ease-in-out infinite; }
+    #graphNodesLayer .kg-node:nth-child(3n) { animation-delay:-2.7s; }
+    #graphNodesLayer .kg-node:nth-child(4n) { animation-delay:-4.1s; }
+    #graphNodesLayer .kg-node.kg-dragging { animation:none!important; cursor:grabbing!important; filter:drop-shadow(0 3px 5px #0002); }
+    @keyframes kg-breathe { 0%,100% { translate:0 0; } 50% { translate:0 -.38px; } }
+    #domainNav { min-width:0; }
+    #domainNav button { color:#252923!important; background:#f1f0e8!important; border:1px solid #c7c9bf!important; white-space:normal!important; overflow-wrap:anywhere; line-height:1.25; max-width:150px; }
+    .dark #domainNav button { color:#f4f5ef!important; background:#252c27!important; border-color:#58635b!important; }
+    #domainNav button[aria-current="page"], #domainNav button.bg-emerald-600 { color:#fff!important; background:#087f5b!important; border-color:#087f5b!important; }
+    #graphNodesLayer text { paint-order:stroke; }
+    #detailDrawer, #queueDrawer, #listStage, #listStage article, #listStage h3, #drawerTitle, #drawerContent { min-width:0; overflow-wrap:anywhere; word-break:break-word; }
+    #graphNodesLayer .kg-label-bg { pointer-events:none; }
+
+    #viewGraphBtn,#viewListBtn,#modeTreeBtn,#modeLocalBtn { border-radius:3px!important; }
+    #viewGraphBtn.bg-zinc-900,#viewListBtn.bg-zinc-900 { background:#171916!important; }
+    #modeTreeBtn.bg-emerald-600,#modeLocalBtn.bg-emerald-600 { background:#087f5b!important; border-radius:2px!important; }
+    #detailDrawer,#queueDrawer { border-radius:4px!important; background:#fbfaf6!important; border:1px solid #bfc2b8!important; box-shadow:0 12px 40px #1b241b18!important; transition:transform .25s ease, opacity .2s ease; }
+    .dark #detailDrawer,.dark #queueDrawer { background:#202521!important; border-color:#3b423d!important; }
+    #drawerTitle { font-size:26px!important; font-weight:700!important; letter-spacing:-.04em!important; }
+    #drawerEnglishName { font-size:11px!important; letter-spacing:.09em!important; text-transform:uppercase; }
+    #drawerContent { background:#f0efe8!important; border:0!important; border-left:3px solid var(--kg-green)!important; border-radius:0!important; padding:16px!important; line-height:1.95!important; font-size:14px!important; }
+    .dark #drawerContent { background:#292f2a!important; }
+    #detailDrawer button,#queueDrawer button { border-radius:3px!important; }
+    #listStage article { border-radius:4px!important; box-shadow:none!important; background:#fbfaf6!important; }
+    .dark #listStage article { background:#202521!important; }
+    #moreMenuPopover { border-radius:4px!important; box-shadow:0 12px 36px #1b241b18!important; }
+    #toastBox { border-radius:3px!important; }
+    @media (max-width:700px) { #graphStage:before { width:4px; } }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+  
+    #modeTreeBtn,#modeLocalBtn,#viewGraphBtn,#viewListBtn,#viewFavoritesBtn,#zoomInBtn,#zoomOutBtn,#zoomResetBtn { color:#303630; }
+    #modeTreeBtn.bg-emerald-600,#modeLocalBtn.bg-emerald-600 { color:#fff!important; background:#087f5b!important; }
+    #modeTreeBtn:focus-visible,#modeLocalBtn:focus-visible,#viewGraphBtn:focus-visible,#viewListBtn:focus-visible,#viewFavoritesBtn:focus-visible { outline:2px solid #e0a526; outline-offset:2px; }
+    #modeTreeBtn:not(.bg-emerald-600):not(:hover),#modeLocalBtn:not(.bg-emerald-600):not(:hover) { color:#303630!important; background:#f1f2ed!important; }
+    .dark #modeTreeBtn:not(.bg-emerald-600):not(:hover),.dark #modeLocalBtn:not(.bg-emerald-600):not(:hover) { color:#f3f5ef!important; background:#303832!important; }
+    #viewGraphBtn.bg-zinc-900,#viewListBtn.bg-zinc-900,#viewFavoritesBtn.bg-zinc-900 { color:#fff!important; }
+    .dark #viewGraphBtn.bg-zinc-100,.dark #viewListBtn.bg-zinc-100,.dark #viewFavoritesBtn.bg-zinc-100 { color:#171916!important; }
+    .dark #viewGraphBtn:not(.bg-zinc-100),.dark #viewListBtn:not(.bg-zinc-100),.dark #viewFavoritesBtn:not(.bg-zinc-100) { color:#e7ebe5!important; }
+    @media (prefers-reduced-motion: reduce) { #graphNodesLayer .kg-node { animation:none!important; } }
+
+    /* View controls use the same clear active/inactive treatment as Tree / Local. */
+    #viewGraphBtn,#viewListBtn,#viewFavoritesBtn,#modeTreeBtn,#modeLocalBtn {
+      border:1px solid #c7c9bf!important; border-radius:2px!important; font-weight:600!important;
+      text-shadow:none!important; opacity:1!important; filter:none!important;
+    }
+    #viewGraphBtn:not(.bg-zinc-900):not(.bg-zinc-100),#viewListBtn:not(.bg-zinc-900):not(.bg-zinc-100),#viewFavoritesBtn:not(.bg-zinc-900):not(.bg-zinc-100),
+    #modeTreeBtn:not(.bg-emerald-600),#modeLocalBtn:not(.bg-emerald-600) { color:#303630!important; background:#f1f2ed!important; }
+    #viewGraphBtn.bg-zinc-900,#viewListBtn.bg-zinc-900,#viewFavoritesBtn.bg-zinc-900,
+    #modeTreeBtn.bg-emerald-600,#modeLocalBtn.bg-emerald-600 { color:#fff!important; background:#087f5b!important; border-color:#087f5b!important; }
+    #viewGraphBtn.bg-zinc-900,#viewListBtn.bg-zinc-900,#viewFavoritesBtn.bg-zinc-900 { color:#fff!important; background:#087f5b!important; border-color:#087f5b!important; }
+    .dark #viewGraphBtn:not(.bg-zinc-900):not(.bg-zinc-100),.dark #viewListBtn:not(.bg-zinc-900):not(.bg-zinc-100),.dark #viewFavoritesBtn:not(.bg-zinc-900):not(.bg-zinc-100),
+    .dark #modeTreeBtn:not(.bg-emerald-600),.dark #modeLocalBtn:not(.bg-emerald-600) { color:#f3f5ef!important; background:#303832!important; border-color:#58635b!important; }
+    #viewGraphBtn:active,#viewListBtn:active,#viewFavoritesBtn:active,#modeTreeBtn:active,#modeLocalBtn:active { color:#fff!important; background:#087f5b!important; }
+
+
+    /* V2.6 — hybrid Bauhaus × scientific information design */
+    :root { --kg-green:#087F5B; --kg-blue:#2457C5; --kg-ochre:#E0A000; --kg-violet:#7441A6; --kg-coral:#D9485F; }
+    #graphStage { background-color:#F8F7F1!important; }
+    .dark #graphStage { background-color:#1D211E!important; }
+    #graphNodesLayer .kg-domain-hub { cursor:zoom-in; transition:opacity .18s ease; }
+    #graphNodesLayer .kg-domain-hub:hover { filter:drop-shadow(0 3px 7px #0003); }
+    #graphNodesLayer .kg-node:focus-visible { outline:none; filter:drop-shadow(0 0 4px #E0A000); }
+    #networkDepthControls button { border:1px solid #c7c9bf; padding:5px 9px; font-size:11px; font-weight:600; background:#f1f2ed; color:#303630; }
+    #networkDepthControls button[aria-pressed="true"] { background:#087F5B; color:white; border-color:#087F5B; }
+    .dark #networkDepthControls button { background:#303832; color:#f3f5ef; border-color:#58635b; }
+    .dark #networkDepthControls button[aria-pressed="true"] { background:#087F5B; color:white; border-color:#087F5B; }
+    #modeUniverseBtn,#modeTreeBtn,#modeLocalBtn { border:1px solid #c7c9bf!important; border-radius:2px!important; font-weight:600!important; }
+    #modeUniverseBtn[aria-pressed="true"],#modeTreeBtn[aria-pressed="true"],#modeLocalBtn[aria-pressed="true"] { background:#087F5B!important; color:#fff!important; border-color:#087F5B!important; }
+    #modeUniverseBtn:not([aria-pressed="true"]),#modeTreeBtn:not([aria-pressed="true"]),#modeLocalBtn:not([aria-pressed="true"]) { background:#f1f2ed!important; color:#303630!important; }
+    .dark #modeUniverseBtn:not([aria-pressed="true"]),.dark #modeTreeBtn:not([aria-pressed="true"]),.dark #modeLocalBtn:not([aria-pressed="true"]) { background:#303832!important; color:#f3f5ef!important; border-color:#58635b!important; }
+    .kg-collapse-control { cursor:pointer; }
+    .kg-collapse-control:hover circle { stroke-width:2.5; }
+    @media (prefers-reduced-motion: reduce) { #graphNodesLayer .kg-node { animation:none!important; } }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 antialiased selection:bg-emerald-500/20 overflow-x-hidden">
+  <div id="app" class="relative z-10 min-h-screen flex flex-col">
+    <!-- 一级顶栏：极简导航 + 领域胶囊 + 核心主动作 -->
+    <header class="sticky top-0 z-30 border-b border-zinc-200/70 dark:border-zinc-800/70 bg-white/75 dark:bg-zinc-950/75 glass-panel">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+        <!-- 品牌标识 -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="w-8 h-8 rounded-none bg-[#171916] text-white flex items-center justify-center shadow-none border-r-[5px] border-[#e23d28]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-13.5c3.5-2.5 7.5-1 7.5 2.5s-4 5-7.5 2.5m0 3c-3.5-2.5-7.5-1-7.5 2.5s4 5 7.5 2.5" />
+            </svg>
+          </div>
+          <span class="font-semibold text-sm sm:text-base tracking-tight">KnowledgeGarden</span>
+        </div>
+
+        <!-- 一级领域水平胶囊导航 -->
+        <nav id="domainNav" aria-label="知识领域导航" class="hidden md:flex items-center gap-1 p-1 overflow-x-auto no-scrollbar"></nav>
+
+        <!-- 右侧分级操作区 -->
+        <div class="flex items-center gap-2">
+          <!-- 紧凑搜索框 -->
+          <div class="relative hidden sm:block w-44 lg:w-60 focus-within:w-72 transition-all duration-300">
+            <svg class="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="搜索词条或别名 ( / )"
+              class="w-full pl-8 pr-3 py-1.5 text-xs border text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/35 focus:border-emerald-500 transition"
+            />
+          </div>
+
+          <!-- 二级入口：收集箱 & 待审核徽标 -->
+          <button
+            id="toggleQueueBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition cursor-pointer"
+          >
+            <span>待整理</span>
+            <span id="queueCountBadge" class="px-1.5 py-0.2 rounded-full text-[11px] bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold">0</span>
+          </button>
+
+          <!-- 一级主操作按钮 -->
+          <button
+            id="openCaptureBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 text-white text-xs font-medium transition cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>添加词条</span>
+          </button>
+
+          <button id="languageToggleBtn" type="button" class="px-2.5 py-2 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-[11px] font-semibold">中 / EN</button>
+          <!-- 主题切换 -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            aria-label="切换深浅色"
+            class="p-2 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <svg class="w-3.5 h-3.5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+
+          <!-- 三级更多工具触发器 -->
+          <div class="relative">
+            <button
+              id="moreMenuBtn"
+              type="button"
+              aria-label="更多工作台工具"
+              class="p-2 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM12.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM18.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+              </svg>
+            </button>
+
+            <!-- 三级工具下拉浮层 -->
+            <div id="moreMenuPopover" class="hidden absolute right-0 mt-2 w-72 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 space-y-4 z-40">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">按标签过滤</span>
+                  <button id="clearTagFilterBtn" type="button" class="text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline hidden cursor-pointer">清除</button>
+                </div>
+                <div id="tagFilterPool" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto"></div>
+              </div>
+
+              <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">工作台工具</span>
+                <button id="openAgentLogBtn" type="button" class="w-full flex items-center justify-between px-3 py-2 text-xs text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition cursor-pointer">
+                  <span>Local Agent 运行日志</span>
+                  <span id="agentLogCount" class="text-[11px] text-zinc-400">0</span>
+                </button>
+                <button id="resetDemoBtn" type="button" class="w-full text-left px-3 py-2 text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition cursor-pointer">
+                  恢复默认示例图谱
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 移动端领域横向滚动条 -->
+      <div id="mobileDomainNav" class="flex md:hidden items-center gap-1.5 px-4 pb-2.5 overflow-x-auto no-scrollbar"></div>
+    </header>
+
+    <!-- 轻量状态提示条（替代 alert） -->
+    <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none hidden">
+      <div id="toastBox" class="pointer-events-auto px-4 py-2 text-xs font-medium shadow-lg border bg-zinc-900 text-white border-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:border-zinc-200 flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 dark:bg-emerald-600"></span>
+        <span id="toastText">已更新</span>
+      </div>
+    </div>
+
+    <!-- 主舞台 -->
+    <main class="relative flex-1 flex flex-col max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4">
+      <!-- 悬浮控制胶囊栏 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2">
+          <div class="inline-flex p-1 bg-white/90 dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-zinc-800">
+            <button id="viewGraphBtn" type="button" class="px-3 py-1 text-xs font-medium bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 transition cursor-pointer">
+              动态图谱
+            </button>
+            <button id="viewListBtn" type="button" class="px-3 py-1 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition cursor-pointer">
+              精简列表
+            </button>
+            <button id="viewFavoritesBtn" type="button" class="px-3 py-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">★ 收藏 <span id="favoriteCount">0</span></button>
+          </div>
+
+          <!-- Hybrid 模式切换（Tree / Local Network） -->
+          <div id="hybridSwitchGroup" class="inline-flex p-1 bg-white/90 dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-zinc-800">
+            <button id="modeUniverseBtn" type="button" aria-pressed="true" class="px-3 py-1 text-xs font-medium transition cursor-pointer">知识宇宙</button>
+            <button id="modeTreeBtn" type="button" aria-pressed="false" class="px-3 py-1 text-xs font-medium transition cursor-pointer">分类树</button>
+            <button id="modeLocalBtn" type="button" aria-pressed="false" class="px-3 py-1 text-xs font-medium transition cursor-pointer">局部网络</button>
+          </div>
+          <div id="networkDepthControls" class="hidden items-center gap-1" aria-label="关联深度">
+            <span class="text-[10px] text-zinc-500 mr-1">关联深度</span>
+            <button type="button" data-depth="1" aria-pressed="true">1 阶</button>
+            <button type="button" data-depth="2" aria-pressed="false">2 阶</button>
+          </div>
+          <button id="crossDomainToggleBtn" type="button" aria-pressed="false" class="hidden px-2 py-1 text-[11px] border border-zinc-300 dark:border-zinc-700">跨领域关联</button>
+          <button id="focusToggleBtn" type="button" aria-pressed="false" class="px-2 py-1 text-[11px] border border-zinc-300 dark:border-zinc-700">聚焦当前节点</button>
+        </div>
+
+        <!-- 极简状态指标 -->
+        <div class="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+          <span id="activeFilterLabel" class="hidden sm:inline">全部领域</span>
+          <span class="hidden sm:inline text-zinc-300 dark:text-zinc-700">•</span>
+          <span id="nodeCountSummary">0 个知识节点</span>
+        </div>
+      </div>
+
+      <!-- 视图 A：动态交互知识图谱画布 -->
+      <section id="graphStage" class="relative flex-1 min-h-[560px] overflow-hidden select-none">
+        <!-- 点阵/网格背景 -->
+        <div class="absolute inset-0 pointer-events-none"></div>
+
+        <!-- 交互式 SVG 图谱（纯文字 + 几何节点，符合指南无图片规范） -->
+        <svg id="gardenGraphSvg" class="w-full h-[560px] sm:h-[620px] cursor-grab active:cursor-grabbing" viewBox="0 0 1120 620" preserveAspectRatio="xMidYMid meet">
+          <g id="graphViewport">
+            <g id="graphDomainHeadersLayer"></g>
+            <g id="graphEdgesLayer"></g>
+            <g id="graphNodesLayer"></g>
+          </g>
+        </svg>
+
+        <!-- 画布左下角微提示 -->
+        <div class="absolute bottom-4 left-4 flex items-center gap-2 px-3 py-1.5 bg-white/90 dark:bg-zinc-950/90 border border-zinc-200/80 dark:border-zinc-800 text-[11px] text-zinc-500 dark:text-zinc-400 z-10">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>点击节点查看详情 · 拖动画布平移 · 滚轮缩放</span>
+        </div>
+
+        <!-- 画布右下角缩放复位控件 -->
+        <div class="absolute bottom-4 right-4 flex items-center gap-1 p-1 bg-white/90 dark:bg-zinc-950/90 border border-zinc-200/80 dark:border-zinc-800 z-10">
+          <button id="zoomOutBtn" type="button" title="缩小" class="w-7 h-7 flex items-center justify-center text-xs text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer">−</button>
+          <button id="zoomResetBtn" type="button" title="重置视角" class="px-2 h-7 flex items-center justify-center text-[11px] text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer">100%</button>
+          <button id="zoomInBtn" type="button" title="放大" class="w-7 h-7 flex items-center justify-center text-xs text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer">+</button>
+        </div>
+      </section>
+
+      <!-- 视图 B：精简卡片列表 -->
+      <section id="listStage" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+    </main>
+
+    <!-- 二级抽屉 1：右侧节点详情滑出面板 -->
+    <aside id="detailDrawer" class="fixed top-20 right-4 bottom-4 w-[calc(100vw-2rem)] sm:w-96 p-5 z-30 flex flex-col justify-between translate-x-[115%] opacity-0 pointer-events-none">
+      <div class="space-y-4 overflow-y-auto pr-1">
+        <div class="flex items-start justify-between gap-2">
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="drawerDomainTag" class="px-2.5 py-0.5 text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">领域</span>
+              <span id="drawerStageTag" class="text-[11px] text-zinc-400">常青</span>
+            </div>
+            <h2 id="drawerTitle" class="text-lg font-bold tracking-tight text-zinc-900 dark:text-white break-words pt-1">节点标题</h2>
+            <p id="drawerEnglishName" class="text-xs text-zinc-400 hidden"></p>
+          </div>
+          <button id="closeDetailDrawerBtn" type="button" aria-label="关闭详情" class="p-1.5 text-zinc-400 hover:text-zinc-800 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <p id="drawerContent" class="text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed whitespace-pre-line"></p>
+
+        <div id="drawerTags" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- 关联关系跳转 -->
+        <div class="pt-2 border-t border-zinc-200/70 dark:border-zinc-800/80 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">关联节点</span>
+            <button id="drawerLocalExploreBtn" type="button" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer">
+              聚焦局部网络 →
+            </button>
+          </div>
+          <div id="drawerRelations" class="space-y-1.5"></div>
+        </div>
+      </div>
+
+      <!-- 底部精简动作条 -->
+      <div class="pt-4 mt-3 border-t border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between gap-2">
+        <button id="drawerAgentAnalyzeBtn" type="button" class="flex-1 py-2 px-3 text-xs font-medium bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 hover:opacity-90 transition cursor-pointer">
+          Agent 整理关联
+        </button>
+        <button id="drawerFavoriteBtn" type="button" class="py-2 px-3 text-xs font-medium border border-amber-400/70 text-amber-700 dark:text-amber-300">☆ 收藏</button>
+        <button id="drawerEditBtn" type="button" class="py-2 px-3 text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition cursor-pointer">
+          编辑
+        </button>
+        <button id="drawerDeleteBtn" type="button" class="py-2 px-2.5 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer">
+          移除
+        </button>
+      </div>
+    </aside>
+
+    <!-- 二级抽屉 2：待整理队列（Inbox 收集箱 + AI Review 待审核提案） -->
+    <aside id="queueDrawer" class="fixed top-20 right-4 bottom-4 w-[calc(100vw-2rem)] sm:w-96 p-5 z-30 flex flex-col translate-x-[115%] opacity-0 pointer-events-none">
+      <div class="flex items-center justify-between pb-3 border-b border-zinc-200/70 dark:border-zinc-800">
+        <div>
+          <h2 class="text-sm font-semibold">待整理与人工审核（Review）</h2>
+          <p class="text-[11px] text-zinc-400 mt-0.5">AI 建议需经人工确认后方可写入正式知识库</p>
+        </div>
+        <button id="closeQueueDrawerBtn" type="button" class="p-1.5 text-zinc-400 hover:text-zinc-800 dark:hover:text-white cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 快速收集输入框 -->
+      <form id="quickInboxForm" class="flex gap-2 mt-4">
+        <input id="quickInboxInput" type="text" placeholder="快速记录灵感词条..." class="flex-1 px-3 py-2 text-xs bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+        <button type="submit" class="px-3 py-2 bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-xs font-medium cursor-pointer shrink-0">暂存</button>
+      </form>
+
+      <div id="queueItemsContainer" class="flex-1 overflow-y-auto mt-4 space-y-3 pr-1"></div>
+    </aside>
+
+    <!-- 模态弹窗：添加/编辑词条 -->
+    <div id="captureModal" class="hidden fixed inset-0 z-40 bg-black/45 flex items-center justify-center p-4">
+      <div class="w-full max-w-lg rounded-md bg-[#fbfaf6] dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 shadow-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 id="captureModalTitle" class="text-base font-semibold">添加知识词条</h2>
+          <button id="closeCaptureModalBtn" type="button" class="p-1.5 text-zinc-400 hover:text-zinc-800 dark:hover:text-white cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="captureForm" class="space-y-3.5">
+          <input type="hidden" id="editNodeId" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-zinc-500 mb-1">词条名称 *</label>
+              <input id="inputTitle" type="text" required placeholder="例如：光合作用" class="w-full px-3.5 py-2 text-sm bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-zinc-500 mb-1">英文名（可选）</label>
+              <input id="inputEnglish" type="text" placeholder="Photosynthesis" class="w-full px-3.5 py-2 text-sm bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-zinc-500 mb-1">所属领域</label>
+              <select id="inputDomain" class="w-full px-3 py-2 text-sm bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-zinc-500 mb-1">标签（逗号分隔）</label>
+              <input id="inputTags" type="text" placeholder="生物学, 能量代谢" class="w-full px-3.5 py-2 text-sm bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-zinc-500 mb-1">核心简介 *</label>
+            <textarea id="inputContent" rows="3" required placeholder="输入词条核心概念、定义或来源备注..." class="w-full px-3.5 py-2 text-sm bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button id="submitAsProposalBtn" type="button" class="px-3.5 py-2 text-xs font-medium border border-amber-400 dark:border-amber-700/70 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition cursor-pointer">
+              先送入待审核队列
+            </button>
+            <button type="submit" class="px-4 py-2 text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
+              确认保存入库
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 模态弹窗：三级 Local Agent 运行日志 -->
+    <div id="agentLogModal" class="hidden fixed inset-0 z-40 bg-black/45 flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-md bg-[#fbfaf6] dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 shadow-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold">Local Agent 执行记录</h2>
+          <button id="closeAgentLogModalBtn" type="button" class="text-xs text-zinc-400 hover:text-zinc-800 dark:hover:text-white cursor-pointer">关闭</button>
+        </div>
+        <div id="agentLogList" class="space-y-2 max-h-72 overflow-y-auto"></div>
+      </div>
+    </div>
+
+    <!-- 模态弹窗：删除节点二次确认（替代 window.confirm） -->
+    <div id="confirmDeleteModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+      <div class="w-full max-w-sm rounded-md bg-[#fbfaf6] dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 shadow-xl p-5 space-y-4">
+        <div class="space-y-1.5">
+          <h3 class="text-sm font-bold text-zinc-900 dark:text-white">确认移除知识词条？</h3>
+          <p id="confirmDeleteDesc" class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">移除后其关联连线将同步解除。</p>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button id="cancelDeleteBtn" type="button" class="px-3 py-1.5 text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer">取消</button>
+          <button id="confirmDeleteBtn" type="button" class="px-3.5 py-1.5 text-xs font-medium bg-[#e23d28] text-white hover:opacity-90 cursor-pointer">确认移除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE = {
+        NODES: 'kg_v21_nodes',
+        QUEUE: 'kg_v21_queue',
+        LOGS: 'kg_v21_logs',
+        THEME: 'kg_v21_theme', FAVORITES: 'kg_v22_favorites', LAYOUT: 'kg_v26_graph_layout',
+      };
+
+      const DOMAINS = [
+        { id: 'all', label: '全部领域', color: '#555b60' },
+        { id: 'natural-science', label: '自然科学', color: '#087F5B' },
+        { id: 'technology-ai', label: '技术与 AI', color: '#2457C5' },
+        { id: 'history-culture', label: '历史与文化', color: '#E0A000' },
+        { id: 'economics-finance', label: '经济与金融', color: '#7441A6' },
+        { id: 'humanities-society', label: '人文与社会', color: '#D9485F' },
+      ];
+
+      const SEED_NODES = [
+        {
+          id: 'n-trans-fat',
+          title: '反式脂肪酸',
+          englishName: 'Trans fatty acids',
+          domainId: 'natural-science',
+          parentId: null,
+          stage: '常青',
+          tags: ['化学', '营养科学'],
+          relations: ['n-photosynthesis', 'n-cognitive-bias'],
+          content: '含有反式构型碳-碳双键的不饱和脂肪酸，常见于部分氢化植物油，在营养科学与公共卫生中被广泛研究。',
+        },
+        {
+          id: 'n-photosynthesis',
+          title: '光合作用',
+          englishName: 'Photosynthesis',
+          domainId: 'natural-science',
+          parentId: 'n-trans-fat',
+          stage: '常青',
+          tags: ['生物学', '能量代谢'],
+          relations: ['n-trans-fat'],
+          content: '绿色植物与部分微生物利用光能将二氧化碳和水转化为有机物并释放氧气的核心生化过程。',
+        },
+        {
+          id: 'n-llm',
+          title: 'LLM（大语言模型）',
+          englishName: 'Large Language Model',
+          domainId: 'technology-ai',
+          parentId: null,
+          stage: '常青',
+          tags: ['Transformer', '人工智能'],
+          relations: ['n-lora', 'n-rag', 'n-agent'],
+          content: '基于大规模文本语料训练的深度神经网络模型，具备通用语言理解、推理与生成能力。',
+        },
+        {
+          id: 'n-lora',
+          title: 'LoRA',
+          englishName: 'Low-Rank Adaptation',
+          domainId: 'technology-ai',
+          parentId: 'n-llm',
+          stage: '成长',
+          tags: ['参数高效微调', 'LLM'],
+          relations: ['n-llm'],
+          content: '通过冻结主干权重并注入可训练低秩分解矩阵，大幅降低大模型领域适配的计算与显存成本。',
+        },
+        {
+          id: 'n-rag',
+          title: 'RAG',
+          englishName: 'Retrieval-Augmented Generation',
+          domainId: 'technology-ai',
+          parentId: 'n-llm',
+          stage: '成长',
+          tags: ['知识检索', 'LLM'],
+          relations: ['n-llm', 'n-agent'],
+          content: '在生成回答前动态检索外部权威知识库片段作为上下文，有效缓解模型幻觉并提升可溯源性。',
+        },
+        {
+          id: 'n-agent',
+          title: 'Agent（智能体）',
+          englishName: 'Autonomous Agent',
+          domainId: 'technology-ai',
+          parentId: 'n-llm',
+          stage: '萌芽',
+          tags: ['工作流', '工具调用'],
+          relations: ['n-llm', 'n-rag', 'n-cognitive-bias'],
+          content: '具备环境感知、任务规划与工具执行能力的系统，在知识花园中作为辅助整理者受人工审核约束。',
+        },
+        {
+          id: 'n-silk-road',
+          title: '丝绸之路',
+          englishName: 'Silk Road',
+          domainId: 'history-culture',
+          parentId: null,
+          stage: '常青',
+          tags: ['欧亚贸易', '文明交流'],
+          relations: ['n-renaissance'],
+          content: '连接东亚、中亚、西亚与地中海世界的古代商贸与文化交流网络，促进了物产、技术与思想传播。',
+        },
+        {
+          id: 'n-renaissance',
+          title: '文艺复兴',
+          englishName: 'Renaissance',
+          domainId: 'history-culture',
+          parentId: 'n-silk-road',
+          stage: '成长',
+          tags: ['人文主义', '艺术史'],
+          relations: ['n-silk-road'],
+          content: '14至17世纪发源于意大利并席卷欧洲的思想文化运动，倡导人文主义精神与科学实证探索。',
+        },
+        {
+          id: 'n-inflation',
+          title: '通货膨胀',
+          englishName: 'Inflation',
+          domainId: 'economics-finance',
+          parentId: null,
+          stage: '常青',
+          tags: ['宏观经济', '货币政策'],
+          relations: ['n-fed'],
+          content: '一段时期内经济体物价总水平持续普遍上涨、货币购买力相应下降的宏观经济现象。',
+        },
+        {
+          id: 'n-fed',
+          title: '美联储',
+          englishName: 'Federal Reserve System',
+          domainId: 'economics-finance',
+          parentId: 'n-inflation',
+          stage: '成长',
+          tags: ['央行', '利率政策'],
+          relations: ['n-inflation'],
+          content: '美国中央银行体系，通过公开市场操作与基准利率调整调控货币供应与就业通胀目标。',
+        },
+        {
+          id: 'n-cognitive-bias',
+          title: '认知偏差',
+          englishName: 'Cognitive Bias',
+          domainId: 'humanities-society',
+          parentId: null,
+          stage: '常青',
+          tags: ['行为心理学', '决策分析'],
+          relations: ['n-agent', 'n-trans-fat'],
+          content: '人类在信息筛选与概率判断中偏离理性标准的系统性心理倾向，是知识审核中需警惕的盲区。',
+        },
+        { id:'n-chloroplast', title:'叶绿体', englishName:'Chloroplast', domainId:'natural-science', parentId:'n-photosynthesis', stage:'成长', tags:['细胞生物学','植物学'], relations:['n-chlorophyll','n-carbon-cycle'], content:'植物和藻类细胞中进行光合作用的主要细胞器，类囊体膜上的光合色素参与光能捕获与转化。' },
+        { id:'n-chlorophyll', title:'叶绿素', englishName:'Chlorophyll', domainId:'natural-science', parentId:'n-photosynthesis', stage:'成长', tags:['光合色素','植物学'], relations:['n-chloroplast'], content:'一类能够吸收特定波长光能的绿色色素，是光合作用光反应的重要参与者。' },
+        { id:'n-carbon-cycle', title:'碳循环', englishName:'Carbon Cycle', domainId:'natural-science', parentId:null, stage:'常青', tags:['生态学','地球系统'], relations:['n-photosynthesis','n-climate'], content:'碳元素在大气圈、水圈、岩石圈和生物圈之间迁移与转化的过程，连接生命活动与地球气候系统。' },
+        { id:'n-fatty-acid', title:'脂肪酸结构', englishName:'Fatty Acid Structure', domainId:'natural-science', parentId:'n-trans-fat', stage:'成长', tags:['有机化学','分子结构'], relations:['n-unsaturated-fat'], content:'脂肪酸通常由羧基和烃链构成；碳链长度及双键数量、位置和构型共同影响其物理化学性质。' },
+        { id:'n-unsaturated-fat', title:'不饱和脂肪酸', englishName:'Unsaturated Fatty Acids', domainId:'natural-science', parentId:'n-fatty-acid', stage:'成长', tags:['脂质','化学键'], relations:['n-trans-fat'], content:'碳链中含有一个或多个碳碳双键的脂肪酸；双键可呈顺式或反式构型。' },
+        { id:'n-climate', title:'气候系统', englishName:'Climate System', domainId:'natural-science', parentId:null, stage:'常青', tags:['地球科学','气候变化'], relations:['n-carbon-cycle'], content:'由大气圈、水圈、冰冻圈、岩石圈和生物圈相互作用构成的复杂系统。' },
+        { id:'n-deep-sea', title:'深海生态系统', englishName:'Deep-sea Ecosystem', domainId:'natural-science', parentId:null, stage:'常青', tags:['海洋生物学','深海探索'], relations:['n-hydrothermal'], content:'阳光难以到达的深海环境中，由高压、低温和特殊能量来源塑造的生态系统。' },
+        { id:'n-hydrothermal', title:'深海热液喷口', englishName:'Hydrothermal Vent', domainId:'natural-science', parentId:'n-deep-sea', stage:'成长', tags:['化能合成','海洋地质'], relations:['n-chemosynthesis'], content:'海底裂隙释放高温、富含矿物质流体的区域，周围常形成依赖化能合成的独特生物群落。' },
+        { id:'n-chemosynthesis', title:'化能合成', englishName:'Chemosynthesis', domainId:'natural-science', parentId:'n-deep-sea', stage:'成长', tags:['微生物','能量代谢'], relations:['n-photosynthesis'], content:'部分微生物利用无机物氧化释放的化学能合成有机物，是某些无阳光生态系统的能量基础。' },
+        { id:'n-evolution', title:'生物演化', englishName:'Biological Evolution', domainId:'natural-science', parentId:null, stage:'常青', tags:['演化生物学','自然选择'], relations:['n-complex-life'], content:'种群遗传组成随世代发生变化的过程，突变、遗传漂变、基因流动和自然选择均可参与其中。' },
+        { id:'n-complex-life', title:'复杂生命的演化', englishName:'Evolution of Complex Life', domainId:'natural-science', parentId:'n-evolution', stage:'成长', tags:['生命史','古生物学'], relations:['n-evolution'], content:'从早期生命到复杂多细胞生物的漫长演化历程，可通过化石、比较解剖和分子证据共同研究。' },
+        { id:'n-cosmic-web', title:'宇宙网', englishName:'Cosmic Web', domainId:'natural-science', parentId:null, stage:'常青', tags:['宇宙学','大尺度结构'], relations:['n-night-sky'], content:'星系在引力作用下沿丝状结构、片层和节点分布形成的宇宙大尺度网络。' },
+        { id:'n-night-sky', title:'夜空与天体观测', englishName:'The Night Sky', domainId:'natural-science', parentId:null, stage:'常青', tags:['天文学','观测科学'], relations:['n-cosmic-web'], content:'通过肉眼或望远镜观测月球、行星、恒星、星云和星系，是理解宇宙的直观入口。' },
+        { id:'n-shanhaijing', title:'《山海经》', englishName:'Classic of Mountains and Seas', domainId:'history-culture', parentId:null, stage:'常青', tags:['中国神话','古代地理'], relations:['n-jingwei','n-kuafu'], content:'中国先秦至汉初逐渐编纂形成的古籍，包含山川地理、物产、异兽与神话传说等丰富内容。' },
+        { id:'n-jingwei', title:'精卫填海', englishName:'Jingwei Fills the Sea', domainId:'history-culture', parentId:'n-shanhaijing', stage:'成长', tags:['神话故事','自然想象'], relations:['n-shanhaijing'], content:'源自《山海经》的神话故事，讲述精卫鸟衔木石投入东海的传说，常被赋予坚韧不屈的象征意义。' },
+        { id:'n-kuafu', title:'夸父追日', englishName:'Kuafu Chases the Sun', domainId:'history-culture', parentId:'n-shanhaijing', stage:'成长', tags:['神话故事','太阳意象'], relations:['n-shanhaijing'], content:'中国古代神话中夸父追逐太阳的故事，呈现先民对自然力量、极限与探索精神的想象。' },
+        { id:'n-solar-terms', title:'二十四节气', englishName:'Twenty-Four Solar Terms', domainId:'history-culture', parentId:null, stage:'常青', tags:['中国传统文化','天文历法'], relations:['n-agriculture'], content:'依据太阳周年视运动划分的时间知识体系，反映季节、气候与农业生产节律。' },
+        { id:'n-agriculture', title:'农耕文明', englishName:'Agrarian Civilization', domainId:'history-culture', parentId:null, stage:'常青', tags:['农业史','社会变迁'], relations:['n-solar-terms'], content:'以农业生产为重要基础的社会形态，深刻影响定居、城市、制度与文化的发展。' },
+        { id:'n-children-media', title:'儿童科普叙事', englishName:'Science Communication for Children', domainId:'humanities-society', parentId:null, stage:'成长', tags:['科学传播','儿童教育'], relations:['n-science-literacy'], content:'面向儿童认知特点，将科学概念转化为故事、角色、问题和可观察证据的表达方式。' },
+        { id:'n-science-literacy', title:'科学素养', englishName:'Scientific Literacy', domainId:'humanities-society', parentId:null, stage:'常青', tags:['教育学','批判性思维'], relations:['n-children-media','n-cognitive-bias'], content:'理解科学知识、证据与方法，并能据此解释现象、评估信息和参与公共讨论的能力。' },
+        { id:'n-memory', title:'海马体与记忆', englishName:'Hippocampus and Memory', domainId:'humanities-society', parentId:null, stage:'成长', tags:['神经科学','认知心理学'], relations:['n-cognitive-bias'], content:'海马体参与情景记忆形成与巩固，也参与空间记忆和记忆网络的组织。' },
+        { id:'n-aesthetics', title:'实践美学', englishName:'Practical Aesthetics', domainId:'humanities-society', parentId:null, stage:'萌芽', tags:['哲学','美学'], relations:['n-cognitive-bias'], content:'从人的实践活动及其社会历史条件出发理解审美经验、艺术创造与审美价值的理论路径。' },
+        { id:'n-transformer', title:'Transformer 架构', englishName:'Transformer Architecture', domainId:'technology-ai', parentId:'n-llm', stage:'常青', tags:['注意力机制','深度学习'], relations:['n-rag','n-lora'], content:'以注意力机制为核心的神经网络架构，支持并行处理序列信息，成为现代大语言模型的重要基础。' },
+        { id:'n-comfyui', title:'ComfyUI 工作流', englishName:'ComfyUI Workflow', domainId:'technology-ai', parentId:null, stage:'成长', tags:['生成式图像','节点式编程'], relations:['n-lora','n-agent'], content:'以节点图方式组织模型、采样器、条件控制和后处理步骤的生成式图像工作流工具。' },
+        { id:'n-faceid', title:'人脸身份一致性', englishName:'Face Identity Consistency', domainId:'technology-ai', parentId:'n-comfyui', stage:'成长', tags:['图像生成','身份保持'], relations:['n-lora'], content:'在改变人物姿态、服装或场景时，尽可能保持参考人物关键面部特征稳定的生成控制目标。' },
+        { id:'n-knowledge-graph', title:'知识图谱', englishName:'Knowledge Graph', domainId:'technology-ai', parentId:null, stage:'常青', tags:['知识表示','语义关系'], relations:['n-rag','n-agent'], content:'以实体、属性和关系组织知识的结构化表示方式，强调概念之间可查询、可解释的连接。' },
+        { id:'n-inflation-expectations', title:'通胀预期', englishName:'Inflation Expectations', domainId:'economics-finance', parentId:'n-inflation', stage:'成长', tags:['宏观经济','货币政策'], relations:['n-fed'], content:'家庭、企业和市场参与者对未来物价变化的预期，会影响工资谈判、定价和消费投资决策。' },
+        { id:'n-interest-rate', title:'利率政策', englishName:'Interest Rate Policy', domainId:'economics-finance', parentId:'n-fed', stage:'成长', tags:['中央银行','金融条件'], relations:['n-inflation','n-inflation-expectations'], content:'中央银行通过政策利率影响融资成本、总需求、就业与通胀，是宏观调控的重要工具。' }
+      ];
+
+      const SEED_QUEUE = [
+        {
+          id: 'q-1',
+          kind: 'proposal',
+          title: '注意力机制（Self-Attention）',
+          englishName: 'Self-Attention Mechanism',
+          domainId: 'technology-ai',
+          tags: ['Transformer', '深度学习'],
+          relations: ['n-transformer'],
+          content: '通过计算序列内部不同位置之间的相关性权重，使模型能够动态捕捉长距离依赖关系。',
+          reason: 'AI 建议归入「技术与 AI」，与已有词条「Transformer 架构」存在前置基础关联。',
+        },
+        {
+          id: 'q-2',
+          kind: 'inbox',
+          title: '黑洞信息悖论',
+          domainId: 'natural-science',
+          tags: ['待补充'],
+          relations: [],
+          content: '来自快速收集箱，尚未补充完整简介。',
+          reason: 'Inbox 快速收集词条',
+        },
+      ];
+
+      const state = {
+        nodes: [],
+        queue: [],
+        logs: [],
+        domain: 'all',
+        tag: '',
+        query: '',
+        view: 'graph', // 'graph' | 'list'
+        mode: 'tree',  // 'tree' | 'local'; tree + all domains is Universe
+        networkDepth: 1, collapsedNodes: new Set(), showCrossDomain: false, focusMode: false, motionActive: false, motionFrame: 0,
+        selectedId: 'n-llm',
+        drawerOpen: false,
+        queueOpen: false,
+        pan: { x: 0, y: 0 },
+        zoom: 1,
+        favorites: new Set(), language: 'zh',
+        dragging: false,
+        dragStart: { x: 0, y: 0 },
+        nodeOffsets: new Map(), nodeDrag: null, suppressNodeClick: false, forcePositions: new Map(), forceVelocity: new Map(), forceFrame: 0, layoutPositions: new Map(),
+      };
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const val = JSON.parse(raw);
+          return Array.isArray(val) ? val : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+      function loadObject(key, fallback) {
+        try { const raw=localStorage.getItem(key); if(!raw)return fallback; const val=JSON.parse(raw); return val && typeof val==='object' && !Array.isArray(val) ? val : fallback; } catch(e) { return fallback; }
+      }
+
+      function saveFavorites() { saveJson(STORAGE.FAVORITES, Array.from(state.favorites)); }
+      function saveGraphLayout() {
+        const data = Object.fromEntries(state.layoutPositions);
+        const visible=getVisibleNodes(); const base=computeLayout(visible).positions;
+        visible.forEach(n=>{const p=state.forcePositions.get(n.id),b=base.get(n.id);if(p&&b)data[n.id]={x:+(p.x-b.x).toFixed(2),y:+(p.y-b.y).toFixed(2)};});
+        state.layoutPositions=new Map(Object.entries(data));
+        saveJson(STORAGE.LAYOUT, data);
+      }
+      function toggleFavorite(id) {
+        if (state.favorites.has(id)) state.favorites.delete(id); else state.favorites.add(id);
+        saveFavorites(); renderAll();
+        const n = state.nodes.find(x => x.id === id);
+        notify(state.favorites.has(id) ? `已收藏「${n?.title || ''}」` : `已取消收藏「${n?.title || ''}」`);
+      }
+      const I18N = {'知识宇宙':'Universe','分类树':'Tree','关联深度':'Link depth','跨领域关联':'Cross-domain links','聚焦当前节点':'Focus current node','1 阶':'1 hop','2 阶':'2 hops','局部关联网络':'Local network','全部领域':'All domains','自然科学':'Natural science','技术与 AI':'Technology & AI','历史与文化':'History & culture','经济与金融':'Economics & finance','人文与社会':'Humanities & society','动态图谱':'Graph','精简列表':'List','树状层级':'Tree','局部网络':'Local network','添加词条':'Add note','待整理':'Inbox','编辑':'Edit','移除':'Delete','关联节点':'Connections','聚焦局部网络 →':'Explore local graph →','暂无匹配的知识词条':'No matching notes','暂无直接关联词条':'No direct connections','收藏':'Starred','常青':'Evergreen','成长':'Growing','萌芽':'Seed','点击节点查看详情 · 拖动画布平移 · 滚轮缩放':'Select a node · Drag to pan · Scroll to zoom','Agent 整理关联':'Agent: analyze links','先送入待审核队列':'Send to review queue','确认保存入库':'Save to garden','词条名称 *':'Title *','英文名（可选）':'English name (optional)','所属领域':'Domain','标签（逗号分隔）':'Tags (comma separated)','核心简介 *':'Summary *','待整理与人工审核（Review）':'Inbox & review','AI 建议需经人工确认后方可写入正式知识库':'AI suggestions require human approval before entering the garden','按标签过滤':'Filter by tag','工作台工具':'Workspace tools','恢复默认示例图谱':'Restore demo graph','快速记录灵感词条...':'Capture a quick idea...','暂存':'Save to inbox','确认移除知识词条？':'Delete this note?','取消':'Cancel','确认移除':'Confirm delete','查看':'Open'};
+      function applyLanguage() {
+        document.documentElement.lang = state.language === 'en' ? 'en' : 'zh-CN';
+        document.getElementById('languageToggleBtn').textContent = state.language === 'en' ? 'EN / 中' : '中 / EN';
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), list=[];
+        while(walker.nextNode()) list.push(walker.currentNode);
+        list.forEach(n => { const v=n.nodeValue.trim(); const key=I18N[v]?v:Object.keys(I18N).find(k=>I18N[k]===v); if(key) n.nodeValue=n.nodeValue.replace(v,state.language==='en'?I18N[key]:key); });
+      }
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      let toastTimer = null;
+      function notify(msg) {
+        const box = document.getElementById('toastContainer');
+        document.getElementById('toastText').textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+      }
+
+      function getDomainMeta(domainId) {
+        return DOMAINS.find((d) => d.id === domainId) || DOMAINS[1];
+      }
+
+      function getVisibleNodes() {
+        const q = state.query.trim().toLowerCase();
+        const focusNode = state.nodes.find((n) => n.id === state.selectedId);
+
+        if (state.mode === 'local' && focusNode) {
+          const depthMap = new Map([[focusNode.id, 0]]);
+          const queue = [focusNode.id];
+          while (queue.length) {
+            const id = queue.shift();
+            const depth = depthMap.get(id) || 0;
+            if (depth >= Math.max(1, state.networkDepth || 1)) continue;
+            const current = state.nodes.find(n => n.id === id);
+            if (!current) continue;
+            const neighbors = new Set([...(current.relations || []), ...(current.parentId ? [current.parentId] : [])]);
+            state.nodes.forEach(n => { if (n.parentId === id || (n.relations || []).includes(id)) neighbors.add(n.id); });
+            neighbors.forEach(nextId => {
+              if (!depthMap.has(nextId)) { depthMap.set(nextId, depth + 1); queue.push(nextId); }
+            });
+          }
+          return state.nodes.filter(n => {
+            const depth = depthMap.get(n.id);
+            const okNeighbor = depth !== undefined;
+            const okDomain = true; // Local Network may cross domain boundaries.
+            const okTag = !state.tag || (n.tags || []).includes(state.tag);
+            const okQuery = !q || n.title.toLowerCase().includes(q) || (n.englishName || '').toLowerCase().includes(q) || (n.tags || []).some(t => t.toLowerCase().includes(q));
+            return okNeighbor && okDomain && okTag && okQuery;
+          });
+        }
+
+        return state.nodes.filter((n) => {
+          // Hide descendants of collapsed Tree branches while preserving the collapsed parent.
+          let ancestor = n.parentId, hiddenByCollapse = false, guard = 0;
+          while (ancestor && guard++ < 100) {
+            if (state.collapsedNodes.has(ancestor)) { hiddenByCollapse = true; break; }
+            const parent = state.nodes.find(x => x.id === ancestor); ancestor = parent?.parentId || null;
+          }
+          if (hiddenByCollapse) return false;
+          const okDomain = state.domain === 'all' || n.domainId === state.domain;
+          const okTag = !state.tag || (n.tags || []).includes(state.tag);
+          const okQuery =
+            !q ||
+            n.title.toLowerCase().includes(q) ||
+            (n.englishName || '').toLowerCase().includes(q) ||
+            (n.tags || []).some((t) => t.toLowerCase().includes(q));
+          return okDomain && okTag && okQuery;
+        });
+      }
+
+      // 计算图谱节点坐标（真实有向父子树布局 vs 局部放射布局）
+      function computeLayout(visibleNodes) {
+        const width = 1120;
+        const height = 620;
+        const positions = new Map();
+        const domainHeaders = [];
+        if (visibleNodes.length === 0) return { positions, domainHeaders };
+
+        // 1. 局部网络模式：焦点词条居中，一阶关联节点按角度环绕
+        if (state.mode === 'local' && state.selectedId) {
+          const centerX = width / 2;
+          const centerY = height / 2;
+          positions.set(state.selectedId, { x: centerX, y: centerY });
+          const others = visibleNodes.filter((n) => n.id !== state.selectedId);
+          const depth = new Map([[state.selectedId, 0]]), queue = [state.selectedId];
+          while (queue.length) { const id=queue.shift(), d=depth.get(id)||0; const cur=visibleNodes.find(n=>n.id===id); if(!cur)continue;
+            const next=new Set([...(cur.relations||[]),...(cur.parentId?[cur.parentId]:[])]); visibleNodes.forEach(n=>{if(n.parentId===id||(n.relations||[]).includes(id))next.add(n.id);});
+            next.forEach(x=>{if(!depth.has(x)){depth.set(x,d+1);queue.push(x);}});
+          }
+          const groups = new Map(); others.forEach(n=>{const d=Math.min(2,depth.get(n.id)||1); if(!groups.has(d))groups.set(d,[]);groups.get(d).push(n);});
+          groups.forEach((arr,d)=>arr.forEach((node,idx)=>{const angle=(idx/Math.max(arr.length,1))*Math.PI*2-Math.PI/2+(d===2?.16:0);const radius=d===1?158:258;positions.set(node.id,{x:centerX+Math.cos(angle)*radius,y:centerY+Math.sin(angle)*radius});}));
+          return { positions, domainHeaders };
+        }
+
+        // 2. 树状层级模式：按领域分区 + 依据 parentId 构建真实层级树（自上而下按子树叶子权重分配横向空间）
+        const activeDomains =
+          state.domain === 'all'
+            ? DOMAINS.filter((d) => d.id !== 'all')
+            : DOMAINS.filter((d) => d.id === state.domain);
+
+        const laneCount = Math.max(activeDomains.length, 1);
+        const padX = state.domain === 'all' ? 24 : 56;
+        const usableWidth = width - padX * 2;
+        const laneWidth = usableWidth / laneCount;
+
+        activeDomains.forEach((dom, laneIdx) => {
+          const laneLeft = padX + laneIdx * laneWidth;
+          const laneCenterX = laneLeft + laneWidth / 2;
+          const domNodes = visibleNodes.filter((n) => n.domainId === dom.id);
+
+          domainHeaders.push({
+            id: dom.id,
+            label: dom.label,
+            color: dom.color,
+            x: laneCenterX,
+            y: 36,
+            laneLeft,
+            laneWidth,
+            count: domNodes.length,
+          });
+
+          if (domNodes.length === 0) return;
+          // Universe uses compact radial clusters around the domain hub; Tree keeps true hierarchy.
+          if (state.domain === 'all') {
+            const ordered=[...domNodes].sort((a,b)=>a.id.localeCompare(b.id));
+            const rings=[ordered.slice(0,8),ordered.slice(8,20),ordered.slice(20)];
+            rings.forEach((ring,ri)=>{
+              if(!ring.length)return;
+              const rx=[76,102,125][ri], ry=[82,142,205][ri];
+              ring.forEach((node,idx)=>{
+                const angle=(idx/Math.max(ring.length,1))*Math.PI*2-Math.PI/2+(ri*.19);
+                positions.set(node.id,{x:laneCenterX+Math.cos(angle)*rx,y:310+Math.sin(angle)*ry});
+              });
+            });
+            return;
+          }
+
+          const nodeSet = new Set(domNodes.map((n) => n.id));
+          const childrenMap = new Map(domNodes.map((n) => [n.id, []]));
+          const roots = [];
+
+          domNodes.forEach((n) => {
+            if (n.parentId && nodeSet.has(n.parentId) && n.parentId !== n.id) {
+              childrenMap.get(n.parentId).push(n);
+            } else {
+              roots.push(n);
+            }
+          });
+
+          const weightCache = new Map();
+          const visiting = new Set();
+          function getSubtreeWeight(nodeId) {
+            if (weightCache.has(nodeId)) return weightCache.get(nodeId);
+            if (visiting.has(nodeId)) return 1;
+            visiting.add(nodeId);
+            const kids = childrenMap.get(nodeId) || [];
+            const w = kids.length === 0 ? 1 : kids.reduce((sum, k) => sum + getSubtreeWeight(k.id), 0);
+            visiting.delete(nodeId);
+            weightCache.set(nodeId, w);
+            return w;
+          }
+
+          const totalWeight = roots.reduce((sum, r) => sum + getSubtreeWeight(r.id), 0) || 1;
+          const innerPad = state.domain === 'all' ? 12 : 28;
+          const treeSpan = Math.max(80, laneWidth - innerPad * 2);
+          const startY = 92;
+          const levelGapY = state.domain === 'all' ? 122 : 138;
+
+          function placeSubtree(node, depth, xStart, xEnd) {
+            const x = (xStart + xEnd) / 2;
+            const y = startY + depth * levelGapY;
+            positions.set(node.id, { x, y });
+
+            const kids = childrenMap.get(node.id) || [];
+            if (kids.length === 0) return;
+
+            const parentWeight = getSubtreeWeight(node.id);
+            let cursor = xStart;
+            kids.forEach((kid) => {
+              const kw = getSubtreeWeight(kid.id);
+              const share = (kw / parentWeight) * (xEnd - xStart);
+              placeSubtree(kid, depth + 1, cursor, cursor + share);
+              cursor += share;
+            });
+          }
+
+          let rootCursor = laneLeft + innerPad;
+          roots.forEach((root) => {
+            const rw = getSubtreeWeight(root.id);
+            const share = (rw / totalWeight) * treeSpan;
+            placeSubtree(root, 0, rootCursor, rootCursor + share);
+            rootCursor += share;
+          });
+        });
+
+        return { positions, domainHeaders };
+      }
+
+      // 渲染 SVG 动态知识图谱
+      function renderGraph() {
+        const headersLayer = document.getElementById('graphDomainHeadersLayer');
+        const edgesLayer = document.getElementById('graphEdgesLayer');
+        const nodesLayer = document.getElementById('graphNodesLayer');
+        const viewport = document.getElementById('graphViewport');
+        viewport.setAttribute('transform', `translate(${state.pan.x}, ${state.pan.y}) scale(${state.zoom})`);
+
+        const visible = getVisibleNodes();
+        const localDepths = new Map();
+        if(state.mode==='local' && state.selectedId){
+          localDepths.set(state.selectedId,0); const q=[state.selectedId];
+          while(q.length){const id=q.shift(),d=localDepths.get(id)||0;if(d>=2)continue;const cur=state.nodes.find(n=>n.id===id);if(!cur)continue;
+            const next=new Set([...(cur.relations||[]),...(cur.parentId?[cur.parentId]:[])]);state.nodes.forEach(n=>{if(n.parentId===id||(n.relations||[]).includes(id))next.add(n.id);});
+            next.forEach(x=>{if(!localDepths.has(x)){localDepths.set(x,d+1);q.push(x);}});
+          }
+        }
+        const { positions: basePositions, domainHeaders } = computeLayout(visible);
+        const posMap = new Map();
+        const overviewMode = state.domain === 'all' && state.mode === 'tree';
+        const hubs = new Map();
+        if (overviewMode) {
+          const ds = DOMAINS.filter(d => d.id !== 'all');
+          ds.forEach((d,i) => hubs.set(d.id,{x:domainHeaders.find(h=>h.id===d.id)?.x ?? (24+(1072/ds.length)*(i+.5)),y:310}));
+        }
+        // Initialize persistent force positions from the current structural layout.
+        const visibleIds = new Set(visible.map(n=>n.id));
+        for (const id of state.forcePositions.keys()) if (!visibleIds.has(id)) { state.forcePositions.delete(id); state.forceVelocity.delete(id); }
+        visible.forEach((n,i) => {
+          const base=basePositions.get(n.id); if(!base)return;
+          const off=state.nodeOffsets.get(n.id)||{x:0,y:0};
+          if(!state.forcePositions.has(n.id)) { const saved=state.layoutPositions.get(n.id)||{x:0,y:0}; state.forcePositions.set(n.id,{x:base.x+saved.x+off.x,y:base.y+saved.y+off.y}); }
+          const fp=state.forcePositions.get(n.id);
+          posMap.set(n.id,{x:fp.x,y:fp.y});
+        });
+        // A few stable physics iterations per frame: repulsion + link springs + domain gravity.
+        if (visible.length && !state.nodeDrag) {
+          const forces=new Map(visible.map(n=>[n.id,{x:0,y:0}]));
+          for(let i=0;i<visible.length;i++) for(let j=i+1;j<visible.length;j++) {
+            const a=visible[i],b=visible[j],pa=posMap.get(a.id),pb=posMap.get(b.id); if(!pa||!pb)continue;
+            let dx=pa.x-pb.x,dy=pa.y-pb.y,d2=dx*dx+dy*dy+1,dist=Math.sqrt(d2);
+            const min=overviewMode?52:66, f=Math.min(0.42,Math.max(0,(min-dist)*0.006));
+            forces.get(a.id).x+=dx/dist*f; forces.get(a.id).y+=dy/dist*f;
+            forces.get(b.id).x-=dx/dist*f; forces.get(b.id).y-=dy/dist*f;
+          }
+          visible.forEach(n=>{
+            const pos=posMap.get(n.id),f=forces.get(n.id),base=basePositions.get(n.id);
+            const hub=overviewMode?hubs.get(n.domainId):null;
+            const target=base;
+            f.x+=(target.x-pos.x)*0.00055; f.y+=(target.y-pos.y)*0.00055;
+            const links=[n.parentId,...(n.relations||[])].filter(id=>visibleIds.has(id));
+            links.forEach(id=>{const q=posMap.get(id);if(!q)return;const dx=q.x-pos.x,dy=q.y-pos.y,d=Math.hypot(dx,dy)||1;const pull=(d-(overviewMode?104:126))*0.00038;f.x+=dx/d*pull;f.y+=dy/d*pull;});
+            const v=state.forceVelocity.get(n.id)||{x:0,y:0}; v.x=(v.x+f.x)*0.66;v.y=(v.y+f.y)*0.66;
+            if(Math.abs(v.x)<0.018)v.x=0;if(Math.abs(v.y)<0.018)v.y=0;
+            const fp=state.forcePositions.get(n.id);fp.x+=Math.max(-0.85,Math.min(0.85,v.x));fp.y+=Math.max(-0.85,Math.min(0.85,v.y));state.forceVelocity.set(n.id,v);
+          });
+          // refresh rendered coordinates after integration
+          visible.forEach(n=>{const fp=state.forcePositions.get(n.id),off=state.nodeOffsets.get(n.id)||{x:0,y:0};posMap.set(n.id,{x:fp.x+off.x,y:fp.y+off.y});});
+        }
+        const visibleSet = new Set(visible.map((n) => n.id));
+        const isDark = document.documentElement.classList.contains('dark');
+
+        headersLayer.innerHTML = '';
+        edgesLayer.innerHTML = '';
+        nodesLayer.innerHTML = '';
+
+        const overview = state.domain === 'all' && state.mode === 'tree';
+        // Category hubs are true top-level graph nodes, not detached header badges.
+        if (overview) {
+          const ds=DOMAINS.filter(d=>d.id!=='all');
+          ds.forEach((d,i)=>{
+            const cx=domainHeaders.find(h=>h.id===d.id)?.x ?? (24+(1072/ds.length)*(i+.5)), cy=310;
+            const members=visible.filter(n=>n.domainId===d.id);
+            const hub=document.createElementNS('http://www.w3.org/2000/svg','g');
+            hub.setAttribute('transform',`translate(${cx},${cy})`);hub.dataset.domainHub=d.id;hub.style.cursor='zoom-in';hub.setAttribute('class','kg-domain-hub');hub.setAttribute('role','button');hub.setAttribute('tabindex','0');hub.setAttribute('aria-label',`${d.label}，${members.length} 个知识节点，进入分类图谱`);
+            const halo=document.createElementNS('http://www.w3.org/2000/svg','circle');halo.setAttribute('r','59');halo.setAttribute('fill',d.color);halo.setAttribute('fill-opacity','.10');hub.appendChild(halo);
+            const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r','47');c.setAttribute('fill',d.color);c.setAttribute('fill-opacity','.98');c.setAttribute('stroke',isDark?'#f4f4f0':'#202520');c.setAttribute('stroke-width','2.2');hub.appendChild(c);
+            const hubTextColor=d.id==='history-culture'?'#202321':'#ffffff';
+            const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('text-anchor','middle');t.setAttribute('y','-3');t.setAttribute('font-size','11');t.setAttribute('font-weight','700');t.setAttribute('fill',hubTextColor);t.textContent=state.language==='en'?(I18N[d.label]||d.label):d.label;hub.appendChild(t);
+            const count=document.createElementNS('http://www.w3.org/2000/svg','text');count.setAttribute('text-anchor','middle');count.setAttribute('y','14');count.setAttribute('font-size','9.5');count.setAttribute('font-weight','600');count.setAttribute('fill',hubTextColor);count.textContent=`${members.length} ${state.language==='en'?'nodes':'个节点'}`;hub.appendChild(count);
+            hub.addEventListener('click',e=>{e.stopPropagation();state.domain=d.id;state.mode='tree';state.zoom=1;state.pan={x:0,y:0};state.forcePositions.clear();state.forceVelocity.clear();renderAll();});
+            hub.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hub.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+            nodesLayer.appendChild(hub);
+          });
+        }
+
+        // Overview remains a clean constellation; labels progressively emerge on zoom.
+        const showHeaders = !overview || state.zoom >= 1.18;
+        const showLabels = state.mode === 'local' ? state.zoom >= .78 : (overview ? state.zoom >= 1.32 : state.zoom >= .82);
+        const focusNode=visible.find(n=>n.id===state.selectedId);
+        const focusIds = new Set([state.selectedId, ...(focusNode?.relations||[])]);
+        if(focusNode) visible.forEach(n=>{if(n.parentId===focusNode.id||focusNode.parentId===n.id)focusIds.add(n.id);});
+        if (!overview) domainHeaders.forEach((hdr, idx) => {
+          if (!showHeaders) return;
+          if (idx > 0 && state.domain === 'all') {
+            const divider = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            divider.setAttribute('x1', String(hdr.laneLeft));
+            divider.setAttribute('y1', '18');
+            divider.setAttribute('x2', String(hdr.laneLeft));
+            divider.setAttribute('y2', '596');
+            divider.setAttribute('stroke', isDark ? '#2e3430' : '#dcdcd3');
+            divider.setAttribute('stroke-width', '1');
+            divider.setAttribute('stroke-dasharray', '3 5');
+            headersLayer.appendChild(divider);
+          }
+
+          const pillW = Math.min(132, hdr.laneWidth - 16);
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', String(hdr.x - pillW / 2));
+          rect.setAttribute('y', '16');
+          rect.setAttribute('width', String(pillW));
+          rect.setAttribute('height', '24');
+          rect.setAttribute('rx', '2');
+          rect.setAttribute('fill', isDark ? '#252b27' : '#eceae1');
+          rect.setAttribute('stroke', hdr.color);
+          rect.setAttribute('stroke-width', '1.2');
+          headersLayer.appendChild(rect);
+
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('x', String(hdr.x));
+          text.setAttribute('y', '32');
+          text.setAttribute('text-anchor', 'middle');
+          text.setAttribute('font-size', '11');
+          text.setAttribute('font-weight', '700');
+          text.setAttribute('fill', isDark ? '#e5e7eb' : '#202321');
+          text.textContent = `${state.language==='en' ? (I18N[hdr.label] || hdr.label) : hdr.label} · ${hdr.count}`;
+          headersLayer.appendChild(text);
+        });
+
+        // 1. 绘制连线（父子层级树枝线 vs 跨分支关联虚线）
+        const drawnPairs = new Set();
+        if (overview) {
+          DOMAINS.filter(d=>d.id!=='all').forEach((d,i)=>{
+            const hub={x:domainHeaders.find(h=>h.id===d.id)?.x ?? (24+(1072/(DOMAINS.length-1))*(i+.5)),y:310};
+            visible.filter(n=>n.domainId===d.id).forEach(n=>{
+              const p=posMap.get(n.id); if(!p)return;
+              const dx=p.x-hub.x,dy=p.y-hub.y,dist=Math.hypot(dx,dy)||1;
+              const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+              line.setAttribute('x1',String(hub.x+dx/dist*47));line.setAttribute('y1',String(hub.y+dy/dist*47));
+              line.setAttribute('x2',String(p.x));line.setAttribute('y2',String(p.y));
+              line.setAttribute('stroke',d.color);line.setAttribute('stroke-opacity',isDark?'.38':'.32');line.setAttribute('stroke-width','1.35');
+              edgesLayer.appendChild(line);
+            });
+          });
+        }
+        visible.forEach((node) => {
+          const from = posMap.get(node.id);
+          if (!from) return;
+
+          if (node.parentId && visibleSet.has(node.parentId)) {
+            const to = posMap.get(node.parentId);
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            const midY = to.y + (from.y - to.y) * 0.52;
+            path.setAttribute('d', `M ${to.x} ${to.y} C ${to.x} ${midY}, ${from.x} ${midY}, ${from.x} ${from.y}`);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', getDomainMeta(node.domainId).color);
+            path.setAttribute('stroke-opacity', isDark ? '0.85' : '0.78');
+            path.setAttribute('stroke-width', '2');
+            path.setAttribute('stroke-linecap', 'round');
+            edgesLayer.appendChild(path);
+          }
+
+          (node.relations || []).forEach((targetId) => {
+            if (!visibleSet.has(targetId) || targetId === node.parentId || node.parentId === targetId) return;
+            const targetNode=state.nodes.find(n=>n.id===targetId);
+            const crossDomain=!!targetNode && targetNode.domainId!==node.domainId;
+            if(overview && crossDomain && !state.showCrossDomain) return;
+            const pairKey = [node.id, targetId].sort().join('::');
+            if (drawnPairs.has(pairKey)) return;
+            drawnPairs.add(pairKey);
+
+            const to = posMap.get(targetId);
+            const isHighlighted = state.selectedId === node.id || state.selectedId === targetId;
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            if(state.focusMode && !isHighlighted && !focusIds.has(node.id) && !focusIds.has(targetId)) line.setAttribute('opacity','.12');
+            const dx = to.x - from.x;
+            const dy = to.y - from.y;
+            const bend = Math.max(-65, Math.min(65, dx * 0.2));
+            line.setAttribute('d', `M ${from.x} ${from.y} C ${from.x + bend} ${from.y + dy * 0.3}, ${to.x - bend} ${to.y - dy * 0.3}, ${to.x} ${to.y}`);
+            line.setAttribute('fill', 'none');
+            line.setAttribute('stroke', crossDomain ? '#D9485F' : isHighlighted ? getDomainMeta(node.domainId).color : isDark ? '#58605a' : '#b4b7ad');
+            line.setAttribute('stroke-width', crossDomain ? '2' : isHighlighted ? '2.2' : '1.2');
+            line.setAttribute('stroke-linecap', 'round');
+            if (!isHighlighted && !crossDomain) line.setAttribute('stroke-dasharray', '3 5');
+            line.style.pointerEvents='stroke'; line.style.cursor='pointer';
+            const title=document.createElementNS('http://www.w3.org/2000/svg','title'); title.textContent=`普通关联：${node.title} ↔ ${state.nodes.find(n=>n.id===targetId)?.title||targetId}`; line.appendChild(title);
+            line.addEventListener('click',e=>{e.stopPropagation();state.selectedId=node.id;state.drawerOpen=true;renderAll();notify(`普通关联：${node.title} ↔ ${state.nodes.find(n=>n.id===targetId)?.title||targetId}`);});
+            edgesLayer.appendChild(line);
+          });
+        });
+
+        // 2. 绘制节点（纯几何 + 高对比胶囊文字标签）
+        visible.forEach((node) => {
+          const pos = posMap.get(node.id);
+          if (!pos) return;
+          const dom = getDomainMeta(node.domainId);
+          const isSelected = node.id === state.selectedId;
+          const isRoot = !node.parentId;
+          const hop=localDepths.get(node.id)||0;
+          const radius = isSelected ? 19 : (state.mode==='local' && hop>1 ? 9 : isRoot ? 15 : 12);
+
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('transform', `translate(${pos.x}, ${pos.y})`);
+          g.style.cursor = 'grab';
+          if(state.mode==='local' && hop>1) g.setAttribute('opacity','.68');
+          if(state.focusMode && !focusIds.has(node.id)) g.setAttribute('opacity','.16');
+          g.classList.add('kg-node');
+          g.style.setProperty('--drift', `${5.8 + (Array.from(node.id).reduce((a,c)=>a+c.charCodeAt(0),0)%45)/10}s`);
+          g.dataset.nodeId = node.id;
+          g.setAttribute('role','button'); g.setAttribute('tabindex','0'); g.setAttribute('aria-label',`${node.title}，打开知识详情`);
+
+          if (isSelected) {
+            const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            halo.setAttribute('r', String(radius + 8));
+            halo.setAttribute('fill', dom.color);
+            halo.setAttribute('class', 'node-pulse');
+            g.appendChild(halo);
+          }
+
+          const shapeName =
+            node.domainId === 'technology-ai'
+              ? 'polygon'
+              : node.domainId === 'history-culture'
+              ? 'rect'
+              : node.domainId === 'economics-finance'
+              ? 'polygon'
+              : 'circle';
+          const shape = document.createElementNS('http://www.w3.org/2000/svg', shapeName);
+          if (shapeName === 'circle') shape.setAttribute('r', String(radius));
+          if (shapeName === 'rect') {
+            shape.setAttribute('x', String(-radius));
+            shape.setAttribute('y', String(-radius));
+            shape.setAttribute('width', String(radius * 2));
+            shape.setAttribute('height', String(radius * 2));
+            shape.setAttribute('rx', '2');
+          }
+          if (shapeName === 'polygon') {
+            const points =
+              node.domainId === 'technology-ai'
+                ? `0,${-radius - 2} ${radius + 2},0 0,${radius + 2} ${-radius - 2},0`
+                : `0,${-radius - 2} ${radius + 2},${radius} ${-radius - 2},${radius}`;
+            shape.setAttribute('points', points);
+          }
+          shape.setAttribute('fill', dom.color);
+          shape.setAttribute('stroke', isSelected ? (isDark ? '#ffffff' : '#171916') : (isDark ? '#1d211e' : '#f8f7f1'));
+          shape.setAttribute('stroke-width', isSelected ? '3' : '1.5');
+          g.appendChild(shape);
+
+          const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          dot.setAttribute('r', isSelected ? '4.5' : '3');
+          dot.setAttribute('fill', '#ffffff');
+          g.appendChild(dot);
+
+          if (showLabels || isSelected || (state.mode==='local' && focusIds.has(node.id))) {
+            const titleStr = (state.language==='en' ? (node.englishName || node.title) : node.title) || '';
+            const fs = (isSelected ? 11.5 : 10) / state.zoom;
+            const maxChars = state.zoom < 1.2 ? 11 : 18;
+            const displayTitle = titleStr.length > maxChars ? titleStr.slice(0,maxChars-1)+'…' : titleStr;
+            const units = Array.from(displayTitle).reduce((a,ch)=>a+(ch.charCodeAt(0)>255?1.8:1),0);
+            const bw = Math.min(170/state.zoom, Math.max(48/state.zoom, units*fs*.56+14/state.zoom));
+            const bh = 19/state.zoom;
+            const labelIndex = visible.findIndex(n=>n.id===node.id);
+            const side = labelIndex%4;
+            const lx = side===2 ? -radius-10/state.zoom-bw/2 : side===3 ? radius+10/state.zoom+bw/2 : 0;
+            const ly = side===0 ? radius+7/state.zoom : side===1 ? -radius-7/state.zoom-bh : 0;
+            const bg = document.createElementNS('http://www.w3.org/2000/svg','rect');
+            bg.setAttribute('x',lx-bw/2); bg.setAttribute('y',ly-bh/2); bg.setAttribute('width',bw); bg.setAttribute('height',bh);
+            bg.setAttribute('rx',3/state.zoom); bg.setAttribute('fill',isSelected?(isDark?'#f4f4f0':'#171916'):(isDark?'#202722':'#fffef9'));
+            bg.setAttribute('stroke',isSelected?dom.color:(isDark?'#68736b':'#aeb4a9')); bg.setAttribute('stroke-width',1/state.zoom); bg.setAttribute('class','kg-label-bg'); g.appendChild(bg);
+            const label=document.createElementNS('http://www.w3.org/2000/svg','text');
+            label.setAttribute('x',lx); label.setAttribute('y',ly+fs*.34); label.setAttribute('text-anchor','middle'); label.setAttribute('font-size',fs);
+            label.setAttribute('font-weight',isSelected?'700':'600'); label.setAttribute('fill',isSelected?(isDark?'#171916':'#fff'):(isDark?'#f6f7f2':'#202520'));
+            label.setAttribute('textLength',Math.max(10,bw-10/state.zoom)); label.setAttribute('lengthAdjust','spacingAndGlyphs');
+            label.textContent=displayTitle; g.appendChild(label);
+          }
+
+          const childCount = state.nodes.filter(n=>n.parentId===node.id).length;
+          if (childCount && state.mode==='tree' && !overview) {
+            const control=document.createElementNS('http://www.w3.org/2000/svg','g'); control.setAttribute('class','kg-collapse-control'); control.setAttribute('transform',`translate(${radius+7},${-radius-5})`); control.dataset.collapseNode=node.id;
+            const cc=document.createElementNS('http://www.w3.org/2000/svg','circle'); cc.setAttribute('r','7'); cc.setAttribute('fill',isDark?'#252c27':'#fffef9'); cc.setAttribute('stroke',dom.color); cc.setAttribute('stroke-width','1.4'); control.appendChild(cc);
+            const mark=document.createElementNS('http://www.w3.org/2000/svg','text'); mark.setAttribute('text-anchor','middle'); mark.setAttribute('y','3.5'); mark.setAttribute('font-size','10'); mark.setAttribute('font-weight','700'); mark.setAttribute('fill',isDark?'#f4f4ef':'#202321'); mark.textContent=state.collapsedNodes.has(node.id)?'+':'−'; control.appendChild(mark);
+            control.setAttribute('role','button'); control.setAttribute('tabindex','0'); control.setAttribute('aria-label',state.collapsedNodes.has(node.id)?'展开子节点':'折叠子节点');
+            control.addEventListener('pointerdown',e=>e.stopPropagation());
+            control.addEventListener('click',e=>{e.stopPropagation();if(state.collapsedNodes.has(node.id))state.collapsedNodes.delete(node.id);else state.collapsedNodes.add(node.id);renderAll();});
+            control.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();control.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+            g.appendChild(control);
+          }
+
+          g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+          g.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if(state.suppressNodeClick){state.suppressNodeClick=false;return;}
+            state.selectedId = node.id;
+            state.drawerOpen = true;
+            state.queueOpen = false;
+            renderAll();
+          });
+
+          nodesLayer.appendChild(g);
+        });
+      }
+
+      // 渲染精简列表视图
+      function renderListStage() {
+        const listEl = document.getElementById('listStage');
+        const visible = state.view === 'favorites' ? state.nodes.filter(n=>state.favorites.has(n.id)) : getVisibleNodes();
+        listEl.innerHTML = '';
+        if (state.view === 'favorites') {
+          const h=document.createElement('div'); h.className='col-span-full border-b-2 border-zinc-900 dark:border-zinc-100 pb-3';
+          h.innerHTML=`<div class="text-[10px] tracking-[.2em] text-zinc-400">RESEARCH SHELF</div><h2 class="text-xl font-bold">${state.language==='en'?'Starred notes':'收藏词条'}</h2>`;
+          listEl.appendChild(h);
+        }
+        if (visible.length === 0) {
+          listEl.innerHTML = `<div class="col-span-full border border-dashed border-zinc-300 dark:border-zinc-800 p-12 text-center text-sm text-zinc-400">暂无匹配的知识词条</div>`;
+          return;
+        }
+
+        visible.forEach((node) => {
+          const dom = getDomainMeta(node.domainId);
+          const card = document.createElement('article');
+          card.className = `group border p-4 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
+            node.id === state.selectedId
+              ? 'border-emerald-600 ring-1 ring-emerald-500/20'
+              : 'border-zinc-200/90 dark:border-zinc-800'
+          }`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                <span class="w-2 h-2 rounded-full" style="background:${dom.color}"></span>
+                ${escapeHtml(dom.label)}
+              </span>
+              <span class="text-[11px] text-zinc-400">${escapeHtml(node.stage)}</span>
+            </div>
+            <h3 class="text-sm font-semibold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">${escapeHtml(state.language==='en' ? (node.englishName || node.title) : node.title)}</h3>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-2 mt-1.5 leading-relaxed">${escapeHtml(node.content)}</p>
+            <div class="flex justify-end pt-2"><button data-fav type="button" class="text-xs text-amber-700 dark:text-amber-300">${state.favorites.has(node.id)?'★':'☆'} ${state.language==='en'?'Star':'收藏'}</button></div>
+          `;
+          card.querySelector('[data-fav]').addEventListener('click',e=>{e.stopPropagation();toggleFavorite(node.id);});
+          card.addEventListener('click', () => {
+            state.selectedId = node.id;
+            state.drawerOpen = true;
+            state.queueOpen = false;
+            renderAll();
+          });
+          listEl.appendChild(card);
+        });
+      }
+
+      // 渲染领域胶囊导航
+      function renderDomains() {
+        const navDesktop = document.getElementById('domainNav');
+        const navMobile = document.getElementById('mobileDomainNav');
+        navDesktop.innerHTML = '';
+        navMobile.innerHTML = '';
+
+        DOMAINS.forEach((dom) => {
+          const active = state.domain === dom.id && state.mode === 'tree';
+          const makeBtn = (isMobile) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = isMobile
+              ? `px-3 py-1 text-xs font-medium shrink-0 transition cursor-pointer ${
+                  active ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900' : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400'
+                }`
+              : `px-3 py-1 text-xs font-medium transition cursor-pointer ${
+                  active ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                }`;
+            btn.textContent = state.language==='en' ? (I18N[dom.label] || dom.label) : dom.label;
+            btn.addEventListener('click', () => {
+              state.domain = dom.id; state.mode = 'tree'; state.view='graph'; state.zoom=1; state.pan={x:0,y:0}; state.collapsedNodes.clear(); state.forcePositions.clear(); state.forceVelocity.clear();
+              renderAll();
+            });
+            return btn;
+          };
+          navDesktop.appendChild(makeBtn(false));
+          navMobile.appendChild(makeBtn(true));
+        });
+      }
+
+      // 渲染右侧详情抽屉
+      function renderDetailDrawer() {
+        const drawer = document.getElementById('detailDrawer');
+        const node = state.nodes.find((n) => n.id === state.selectedId);
+
+        if (!state.drawerOpen || !node) {
+          drawer.classList.add('translate-x-[115%]', 'opacity-0', 'pointer-events-none');
+          return;
+        }
+        drawer.classList.remove('translate-x-[115%]', 'opacity-0', 'pointer-events-none');
+
+        const dom = getDomainMeta(node.domainId);
+        document.getElementById('drawerDomainTag').textContent = dom.label;
+        document.getElementById('drawerStageTag').textContent = node.stage;
+        document.getElementById('drawerTitle').textContent = node.englishName ? (state.language==='en' ? `${node.englishName} (${node.title})` : `${node.title} (${node.englishName})`) : node.title;
+        document.getElementById('drawerFavoriteBtn').textContent = state.favorites.has(node.id) ? (state.language==='en'?'★ Unstar':'★ 已收藏') : (state.language==='en'?'☆ Star':'☆ 收藏');
+
+        const enEl = document.getElementById('drawerEnglishName');
+        if (node.englishName) {
+          enEl.textContent = node.englishName;
+          enEl.classList.remove('hidden');
+        } else {
+          enEl.classList.add('hidden');
+        }
+
+        document.getElementById('drawerContent').textContent = node.content;
+
+        const tagsEl = document.getElementById('drawerTags');
+        tagsEl.innerHTML = (node.tags || [])
+          .map((t) => `<span class="px-2.5 py-0.5 text-[11px] bg-zinc-200/60 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">#${escapeHtml(t)}</span>`)
+          .join('');
+
+        const relIds = new Set(node.relations || []);
+        state.nodes.forEach((n) => {
+          if ((n.relations || []).includes(node.id) || n.parentId === node.id || node.parentId === n.id) {
+            relIds.add(n.id);
+          }
+        });
+        relIds.delete(node.id);
+
+        const relEl = document.getElementById('drawerRelations');
+        const relNodes = state.nodes.filter((n) => relIds.has(n.id));
+        if (relNodes.length === 0) {
+          relEl.innerHTML = '<p class="text-xs text-zinc-400">暂无直接关联词条</p>';
+        } else {
+          relEl.innerHTML = '';
+          relNodes.forEach((rn) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'w-full flex items-center justify-between px-3 py-2 text-xs bg-zinc-100/80 dark:bg-zinc-800/70 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-zinc-700 dark:text-zinc-200 transition cursor-pointer';
+            btn.innerHTML = `<span class="truncate font-medium">${escapeHtml(rn.title)}</span><span class="text-[11px] text-zinc-400 shrink-0">查看</span>`;
+            btn.addEventListener('click', () => {
+              state.selectedId = rn.id;
+              renderAll();
+            });
+            relEl.appendChild(btn);
+          });
+        }
+      }
+
+      // 渲染待整理与 Review 抽屉
+      function renderQueueDrawer() {
+        const drawer = document.getElementById('queueDrawer');
+        document.getElementById('queueCountBadge').textContent = String(state.queue.length);
+
+        if (!state.queueOpen) {
+          drawer.classList.add('translate-x-[115%]', 'opacity-0', 'pointer-events-none');
+          return;
+        }
+        drawer.classList.remove('translate-x-[115%]', 'opacity-0', 'pointer-events-none');
+
+        const container = document.getElementById('queueItemsContainer');
+        if (state.queue.length === 0) {
+          container.innerHTML = '<p class="text-xs text-zinc-400 text-center py-8">当前没有待审核提案或收集箱词条</p>';
+          return;
+        }
+
+        container.innerHTML = '';
+        state.queue.forEach((item) => {
+          const dom = getDomainMeta(item.domainId);
+          const card = document.createElement('div');
+          card.className = 'border border-zinc-200/90 dark:border-zinc-800 bg-zinc-100/60 dark:bg-zinc-950/60 p-3.5 space-y-2';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-[10px] font-semibold ${
+                item.kind === 'proposal'
+                  ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                  : 'bg-zinc-200/80 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300'
+              }">${item.kind === 'proposal' ? 'AI Proposal 待审' : 'Inbox 收集'}</span>
+              <span class="text-[11px] text-zinc-400">${escapeHtml(dom.label)}</span>
+            </div>
+            <h4 class="text-xs font-semibold text-zinc-900 dark:text-white">${escapeHtml(item.title)}</h4>
+            <p class="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">${escapeHtml(item.reason || item.content)}</p>
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button type="button" data-act="reject" class="px-2.5 py-1 text-[11px] text-zinc-500 hover:text-rose-600 cursor-pointer">驳回</button>
+              <button type="button" data-act="approve" class="px-3 py-1 text-[11px] font-medium bg-emerald-600 text-white hover:bg-emerald-500 cursor-pointer">审核入库</button>
+            </div>
+          `;
+
+          card.querySelector('[data-act="reject"]').addEventListener('click', () => {
+            state.queue = state.queue.filter((q) => q.id !== item.id);
+            saveJson(STORAGE.QUEUE, state.queue);
+            renderAll();
+            notify(`已驳回「${item.title}」，未写入正式知识库。`);
+          });
+
+          card.querySelector('[data-act="approve"]').addEventListener('click', () => {
+            const created = {
+              id: `n-${Date.now()}`,
+              title: item.title,
+              englishName: item.englishName || '',
+              domainId: item.domainId || 'natural-science',
+              parentId: null,
+              stage: '萌芽',
+              tags: item.tags || ['新入库'],
+              relations: item.relations || [],
+              content: item.content || '经人工审核入库的知识词条。',
+            };
+            state.nodes.push(created);
+            state.queue = state.queue.filter((q) => q.id !== item.id);
+            state.selectedId = created.id;
+            state.queueOpen = false;
+            state.drawerOpen = true;
+            saveJson(STORAGE.NODES, state.nodes);
+            saveJson(STORAGE.QUEUE, state.queue);
+            renderAll();
+            notify(`「${created.title}」已通过审核并写入图谱。`);
+          });
+
+          container.appendChild(card);
+        });
+      }
+
+      // 渲染三级菜单中的标签池与 Agent 日志
+      function renderSecondaryTools() {
+        const pool = document.getElementById('tagFilterPool');
+        const clearBtn = document.getElementById('clearTagFilterBtn');
+        const tags = Array.from(new Set(state.nodes.flatMap((n) => n.tags || [])));
+        clearBtn.classList.toggle('hidden', !state.tag);
+
+        pool.innerHTML = '';
+        tags.forEach((t) => {
+          const active = state.tag === t;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `px-2 py-1 text-[11px] transition cursor-pointer ${
+            active ? 'bg-emerald-600 text-white' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300'
+          }`;
+          b.textContent = `#${t}`;
+          b.addEventListener('click', () => {
+            state.tag = active ? '' : t;
+            renderAll();
+          });
+          pool.appendChild(b);
+        });
+
+        document.getElementById('agentLogCount').textContent = String(state.logs.length);
+        const logList = document.getElementById('agentLogList');
+        if (state.logs.length === 0) {
+          logList.innerHTML = '<p class="text-xs text-zinc-400 text-center py-6">暂无执行记录，可在节点详情抽屉中触发 Agent 整理。</p>';
+        } else {
+          logList.innerHTML = state.logs
+            .map(
+              (l) => `
+              <div class="p-3 bg-zinc-100/80 dark:bg-zinc-800/70 text-xs space-y-1">
+                <div class="flex justify-between text-[11px] text-zinc-400">
+                  <span class="font-medium text-emerald-600 dark:text-emerald-400">${escapeHtml(l.title)}</span>
+                  <span>${escapeHtml(l.time)}</span>
+                </div>
+                <p class="text-zinc-600 dark:text-zinc-300">${escapeHtml(l.detail)}</p>
+              </div>`
+            )
+            .join('');
+        }
+      }
+
+      function renderAll() {
+        renderDomains();
+
+        const visible = getVisibleNodes();
+        const domMeta = getDomainMeta(state.domain);
+        document.getElementById('activeFilterLabel').textContent =
+          state.mode === 'local' ? `局部关联网络 · ${state.networkDepth} 阶` : (state.domain==='all' ? '知识宇宙' : `${domMeta.label} · 分类树`) + (state.tag ? ` · #${state.tag}` : '');
+        document.getElementById('nodeCountSummary').textContent = `${visible.length} 个知识节点`;
+
+        const isGraph = state.view === 'graph';
+        document.getElementById('favoriteCount').textContent = state.favorites.size;
+        document.getElementById('viewFavoritesBtn').className = `px-3 py-1 text-xs font-medium ${state.view==='favorites'?'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900':'text-zinc-600 dark:text-zinc-400'}`;
+        document.getElementById('graphStage').classList.toggle('hidden', !isGraph);
+        document.getElementById('listStage').classList.toggle('hidden', isGraph);
+        document.getElementById('hybridSwitchGroup').classList.toggle('hidden', !isGraph);
+
+        document.getElementById('viewGraphBtn').className = `px-3 py-1 text-xs font-medium transition cursor-pointer ${
+          isGraph ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900' : 'text-zinc-600 dark:text-zinc-400'
+        }`;
+        document.getElementById('viewListBtn').className = `px-3 py-1 text-xs font-medium transition cursor-pointer ${
+          state.view === 'list' ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900' : 'text-zinc-600 dark:text-zinc-400'
+        }`;
+
+        const isLocal = state.mode === 'local', isUniverse = state.domain === 'all' && state.mode === 'tree';
+        const universeBtn=document.getElementById('modeUniverseBtn'), treeBtn=document.getElementById('modeTreeBtn'), localBtn=document.getElementById('modeLocalBtn');
+        universeBtn.setAttribute('aria-pressed',String(isUniverse)); treeBtn.setAttribute('aria-pressed',String(!isLocal&&!isUniverse)); localBtn.setAttribute('aria-pressed',String(isLocal));
+        document.getElementById('networkDepthControls').classList.toggle('hidden',!isGraph || !isLocal);
+        document.getElementById('networkDepthControls').classList.toggle('flex',isGraph && isLocal);
+        const crossBtn=document.getElementById('crossDomainToggleBtn'); crossBtn.classList.toggle('hidden',!isGraph || !isUniverse); crossBtn.setAttribute('aria-pressed',String(state.showCrossDomain)); crossBtn.classList.toggle('bg-emerald-700',state.showCrossDomain); crossBtn.classList.toggle('text-white',state.showCrossDomain);
+        const focusBtn=document.getElementById('focusToggleBtn'); focusBtn.classList.toggle('hidden',!isGraph); focusBtn.setAttribute('aria-pressed',String(state.focusMode)); focusBtn.classList.toggle('bg-emerald-700',state.focusMode); focusBtn.classList.toggle('text-white',state.focusMode);
+        document.querySelectorAll('#networkDepthControls [data-depth]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.depth)===state.networkDepth)));
+        treeBtn.disabled=false;
+
+        if (isGraph) renderGraph();
+        else renderListStage();
+        applyLanguage();
+        renderDetailDrawer();
+        renderQueueDrawer();
+        renderSecondaryTools();
+        if(window.__kgWakeMotion) window.__kgWakeMotion();
+      }
+
+      function openCaptureModal(node = null) {
+        const modal = document.getElementById('captureModal');
+        const sel = document.getElementById('inputDomain');
+        sel.innerHTML = DOMAINS.filter((d) => d.id !== 'all')
+          .map((d) => `<option value="${d.id}">${escapeHtml(d.label)}</option>`)
+          .join('');
+
+        if (node) {
+          document.getElementById('captureModalTitle').textContent = '编辑知识词条';
+          document.getElementById('editNodeId').value = node.id;
+          document.getElementById('inputTitle').value = node.title;
+          document.getElementById('inputEnglish').value = node.englishName || '';
+          sel.value = node.domainId;
+          document.getElementById('inputTags').value = (node.tags || []).join(', ');
+          document.getElementById('inputContent').value = node.content;
+        } else {
+          document.getElementById('captureModalTitle').textContent = '添加知识词条';
+          document.getElementById('editNodeId').value = '';
+          document.getElementById('captureForm').reset();
+          if (state.domain !== 'all') sel.value = state.domain;
+        }
+        modal.classList.remove('hidden');
+        document.getElementById('inputTitle').focus();
+      }
+
+      function initTheme() {
+        const saved = localStorage.getItem(STORAGE.THEME);
+        const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      }
+
+      function bindEvents() {
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          const dark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem(STORAGE.THEME, dark ? 'dark' : 'light');
+          renderGraph();
+        });
+
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', (e) => {
+          state.query = e.target.value;
+          renderAll();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+            e.preventDefault();
+            searchInput.focus();
+          }
+          if (e.key === 'Escape') {
+            state.drawerOpen = false;
+            state.queueOpen = false;
+            document.getElementById('captureModal').classList.add('hidden');
+            document.getElementById('moreMenuPopover').classList.add('hidden');
+            document.getElementById('agentLogModal').classList.add('hidden');
+            document.getElementById('confirmDeleteModal').classList.add('hidden');
+            renderAll();
+          }
+        });
+
+        document.getElementById('viewGraphBtn').addEventListener('click', () => { state.view = 'graph'; renderAll(); });
+        document.getElementById('viewListBtn').addEventListener('click', () => { state.view = 'list'; renderAll(); });
+        document.getElementById('viewFavoritesBtn').addEventListener('click',()=>{state.view='favorites';state.drawerOpen=false;renderAll();});
+        document.getElementById('drawerFavoriteBtn').addEventListener('click',()=>{if(state.selectedId)toggleFavorite(state.selectedId);});
+        document.getElementById('languageToggleBtn').addEventListener('click',()=>{state.language=state.language==='zh'?'en':'zh';renderAll();});
+        document.getElementById('modeUniverseBtn').addEventListener('click', () => { state.domain='all'; state.mode='tree'; state.zoom=1; state.pan={x:0,y:0}; state.collapsedNodes.clear(); state.forcePositions.clear(); state.forceVelocity.clear(); renderAll(); });
+        document.getElementById('modeTreeBtn').addEventListener('click', () => { if(state.domain==='all') state.domain=state.nodes.find(n=>n.id===state.selectedId)?.domainId || 'natural-science'; state.mode='tree'; state.zoom=1; state.pan={x:0,y:0}; state.forcePositions.clear(); state.forceVelocity.clear(); renderAll(); });
+        document.getElementById('modeLocalBtn').addEventListener('click', () => { state.mode = 'local'; state.networkDepth=1; state.forcePositions.clear(); state.forceVelocity.clear(); renderAll(); });
+        document.querySelectorAll('#networkDepthControls [data-depth]').forEach(btn=>btn.addEventListener('click',()=>{state.networkDepth=Number(btn.dataset.depth);state.forcePositions.clear();state.forceVelocity.clear();renderAll();}));
+        document.getElementById('crossDomainToggleBtn').addEventListener('click',()=>{state.showCrossDomain=!state.showCrossDomain;renderAll();});
+        document.getElementById('focusToggleBtn').addEventListener('click',()=>{state.focusMode=!state.focusMode;renderAll();});
+
+        const svg = document.getElementById('gardenGraphSvg');
+        const svgPoint = (e) => { const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
+        svg.addEventListener('pointerdown', (e) => {
+          const hub=e.target.closest('g[data-domain-hub]');
+          if(hub){e.preventDefault();e.stopPropagation();state.hubTarget=hub.dataset.domainHub;return;}
+          const nodeGroup=e.target.closest('g[data-node-id]');
+          if(nodeGroup){
+            e.preventDefault(); e.stopPropagation();
+            const pt=svgPoint(e); state.nodeDrag={id:nodeGroup.dataset.nodeId,start:pt,last:pt,moved:false};
+            nodeGroup.classList.add('kg-dragging'); svg.setPointerCapture?.(e.pointerId); return;
+          }
+          state.dragging = true; const pt=svgPoint(e); state.dragStart={x:pt.x-state.pan.x,y:pt.y-state.pan.y};
+        });
+        window.addEventListener('pointermove',(e)=>{
+          if(state.nodeDrag){ const pt=svgPoint(e); const d=state.nodeDrag; const dx=(pt.x-d.last.x)/state.zoom, dy=(pt.y-d.last.y)/state.zoom; if(Math.abs(pt.x-d.start.x)+Math.abs(pt.y-d.start.y)>3)d.moved=true; const fp=state.forcePositions.get(d.id)||{x:pt.x,y:pt.y}; fp.x+=dx;fp.y+=dy;state.forcePositions.set(d.id,fp); d.last=pt; renderGraph(); if(window.__kgWakeMotion)window.__kgWakeMotion(); const active=document.querySelector(`[data-node-id="${d.id}"]`); if(active)active.classList.add('kg-dragging'); return; }
+          if(state.dragging){const pt=svgPoint(e);state.pan={x:pt.x-state.dragStart.x,y:pt.y-state.dragStart.y};renderGraph();}
+        });
+        const finishPointer=()=>{if(state.nodeDrag){
+          const d=state.nodeDrag; state.suppressNodeClick=d.moved;
+          if(d.moved){
+            const p=state.forcePositions.get(d.id); if(p){
+              // A short, damped reaction in nearby nodes makes the network feel elastic without prolonged wobble.
+              state.nodes.forEach(n=>{if(n.id===d.id)return;const q=state.forcePositions.get(n.id);if(!q)return;const dx=q.x-p.x,dy=q.y-p.y,dist=Math.hypot(dx,dy)||1;if(dist<170){const v=state.forceVelocity.get(n.id)||{x:0,y:0};const k=(1-dist/170)*.16;v.x+=dx/dist*k;v.y+=dy/dist*k;state.forceVelocity.set(n.id,v);}});
+            }
+            saveGraphLayout(); if(window.__kgWakeMotion)window.__kgWakeMotion();
+          }
+          state.nodeDrag=null;
+        }state.dragging=false;};
+        window.addEventListener('pointerup',()=>{finishPointer(); if(state.suppressNodeClick)setTimeout(()=>state.suppressNodeClick=false,0);}); window.addEventListener('pointercancel',finishPointer);
+        svg.addEventListener(
+          'wheel',
+          (e) => {
+            e.preventDefault();
+            const delta = e.deltaY < 0 ? .12 : -.12;
+            state.zoom = Math.max(.55, Math.min(2.8, +(state.zoom + delta).toFixed(2)));
+            const hub=e.target.closest('[data-domain-hub]');
+            if (state.domain === 'all' && state.mode === 'tree' && hub && state.zoom >= 1.72) {
+              const dom=DOMAINS.find(d=>d.id===hub.dataset.domainHub);
+              if(dom){const ds=DOMAINS.filter(d=>d.id!=='all'),di=ds.findIndex(d=>d.id===dom.id),cx=24+(1072/ds.length)*(di+.5);state.domain=dom.id;state.zoom=1.08;state.pan={x:560-cx*1.08,y:310-310*1.08};state.forcePositions.clear();state.forceVelocity.clear();notify(`已进入「${dom.label}」分类图谱`);renderAll();return;}
+            }
+            renderGraph();
+          },
+          { passive: false }
+        );
+
+        document.getElementById('zoomInBtn').addEventListener('click', () => {
+          state.zoom = Math.min(2.8, +(state.zoom + 0.15).toFixed(2));
+          renderGraph();
+        });
+        document.getElementById('zoomOutBtn').addEventListener('click', () => {
+          state.zoom = Math.max(0.55, +(state.zoom - 0.15).toFixed(2));
+          renderGraph();
+        });
+        document.getElementById('zoomResetBtn').addEventListener('click', () => {
+          state.zoom = 1;
+          state.pan = { x: 0, y: 0 };
+          renderGraph();
+        });
+
+        document.getElementById('closeDetailDrawerBtn').addEventListener('click', () => {
+          state.drawerOpen = false;
+          renderAll();
+        });
+        document.getElementById('drawerLocalExploreBtn').addEventListener('click', () => {
+          state.view = 'graph';
+          state.mode = 'local';
+          renderAll();
+          notify('已聚焦当前节点的局部关联网络');
+        });
+        document.getElementById('drawerEditBtn').addEventListener('click', () => {
+          const node = state.nodes.find((n) => n.id === state.selectedId);
+          if (node) openCaptureModal(node);
+        });
+        document.getElementById('drawerDeleteBtn').addEventListener('click', () => {
+          const node = state.nodes.find((n) => n.id === state.selectedId);
+          if (!node) return;
+          document.getElementById('confirmDeleteDesc').textContent = `确定移除「${node.title}」？其子节点将提升为根节点，关联连线也会同步解除。`;
+          document.getElementById('confirmDeleteModal').classList.remove('hidden');
+        });
+        document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+          document.getElementById('confirmDeleteModal').classList.add('hidden');
+        });
+        document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+          const node = state.nodes.find((n) => n.id === state.selectedId);
+          document.getElementById('confirmDeleteModal').classList.add('hidden');
+          if (!node) return;
+          state.nodes = state.nodes
+            .filter((n) => n.id !== node.id)
+            .map((n) => ({
+              ...n,
+              parentId: n.parentId === node.id ? null : n.parentId,
+              relations: (n.relations || []).filter((id) => id !== node.id),
+            }));
+          state.drawerOpen = false;
+          state.favorites.delete(node.id); saveFavorites();
+          saveJson(STORAGE.NODES, state.nodes);
+          renderAll();
+          notify(`已移除词条「${node.title}」`);
+        });
+        document.getElementById('drawerAgentAnalyzeBtn').addEventListener('click', () => {
+          const node = state.nodes.find((n) => n.id === state.selectedId);
+          if (!node) return;
+          const now = new Date().toTimeString().slice(0, 5);
+          state.logs.unshift({
+            title: node.title,
+            time: now,
+            detail: '已完成上下文检索，生成 1 条跨领域关联建议并送入待审核队列。',
+          });
+          saveJson(STORAGE.LOGS, state.logs);
+          renderSecondaryTools();
+          notify('演示记录已生成；当前尚未连接真实 Agent');
+        });
+
+        document.getElementById('toggleQueueBtn').addEventListener('click', () => {
+          state.queueOpen = !state.queueOpen;
+          if (state.queueOpen) state.drawerOpen = false;
+          renderAll();
+        });
+        document.getElementById('closeQueueDrawerBtn').addEventListener('click', () => {
+          state.queueOpen = false;
+          renderAll();
+        });
+        document.getElementById('quickInboxForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('quickInboxInput');
+          const term = inp.value.trim();
+          if (!term) return;
+          state.queue.unshift({
+            id: `q-${Date.now()}`,
+            kind: 'inbox',
+            title: term,
+            domainId: state.domain === 'all' ? 'natural-science' : state.domain,
+            tags: ['Inbox'],
+            relations: [],
+            content: '通过快速收集箱暂存，待补充定义后审核入库。',
+            reason: 'Inbox 快速收集词条',
+          });
+          inp.value = '';
+          saveJson(STORAGE.QUEUE, state.queue);
+          renderAll();
+          notify(`已暂存「${term}」至收集箱`);
+        });
+
+        document.getElementById('openCaptureBtn').addEventListener('click', () => openCaptureModal(null));
+        document.getElementById('closeCaptureModalBtn').addEventListener('click', () => {
+          document.getElementById('captureModal').classList.add('hidden');
+        });
+        document.getElementById('captureForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('editNodeId').value;
+          const title = document.getElementById('inputTitle').value.trim();
+          const englishName = document.getElementById('inputEnglish').value.trim();
+          const domainId = document.getElementById('inputDomain').value;
+          const tags = document.getElementById('inputTags').value
+            .split(/[,，]/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+          const content = document.getElementById('inputContent').value.trim();
+          if (!title || !content) return;
+
+          if (editId) {
+            const idx = state.nodes.findIndex((n) => n.id === editId);
+            if (idx !== -1) {
+              state.nodes[idx] = { ...state.nodes[idx], title, englishName, domainId, tags: tags.length ? tags : ['未分类'], content };
+              notify(`已更新「${title}」`);
+            }
+          } else {
+            const newNode = {
+              id: `n-${Date.now()}`,
+              title,
+              englishName,
+              domainId,
+              parentId: null,
+              stage: '萌芽',
+              tags: tags.length ? tags : ['新词条'],
+              relations: [],
+              content,
+            };
+            state.nodes.push(newNode);
+            state.selectedId = newNode.id;
+            state.drawerOpen = true;
+            notify(`已保存「${title}」至知识花园`);
+          }
+          saveJson(STORAGE.NODES, state.nodes);
+          document.getElementById('captureModal').classList.add('hidden');
+          renderAll();
+        });
+
+        document.getElementById('submitAsProposalBtn').addEventListener('click', () => {
+          const title = document.getElementById('inputTitle').value.trim();
+          const englishName = document.getElementById('inputEnglish').value.trim();
+          const domainId = document.getElementById('inputDomain').value;
+          const tags = document.getElementById('inputTags').value
+            .split(/[,，]/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+          const content = document.getElementById('inputContent').value.trim();
+          if (!title) {
+            notify('请至少输入词条名称');
+            return;
+          }
+          state.queue.unshift({
+            id: `q-${Date.now()}`,
+            kind: 'proposal',
+            title,
+            englishName,
+            domainId,
+            tags: tags.length ? tags : ['待审'],
+            relations: [],
+            content: content || '待审核补充内容',
+            reason: '手动提交至 Pending Review 队列等待复核。',
+          });
+          saveJson(STORAGE.QUEUE, state.queue);
+          document.getElementById('captureModal').classList.add('hidden');
+          state.queueOpen = true;
+          state.drawerOpen = false;
+          renderAll();
+          notify(`已将「${title}」送入待审核队列`);
+        });
+
+        const moreBtn = document.getElementById('moreMenuBtn');
+        const morePop = document.getElementById('moreMenuPopover');
+        moreBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          morePop.classList.toggle('hidden');
+        });
+        document.addEventListener('click', (e) => {
+          if (!morePop.contains(e.target) && e.target !== moreBtn) morePop.classList.add('hidden');
+        });
+        document.getElementById('clearTagFilterBtn').addEventListener('click', () => {
+          state.tag = '';
+          renderAll();
+        });
+        document.getElementById('openAgentLogBtn').addEventListener('click', () => {
+          morePop.classList.add('hidden');
+          document.getElementById('agentLogModal').classList.remove('hidden');
+        });
+        document.getElementById('closeAgentLogModalBtn').addEventListener('click', () => {
+          document.getElementById('agentLogModal').classList.add('hidden');
+        });
+        document.getElementById('resetDemoBtn').addEventListener('click', () => {
+          state.nodes = JSON.parse(JSON.stringify(SEED_NODES));
+          state.queue = JSON.parse(JSON.stringify(SEED_QUEUE));
+          state.logs = [];
+          state.domain = 'all';
+          state.tag = '';
+          state.query = '';
+          state.mode = 'tree';
+          state.drawerOpen = false;
+          state.queueOpen = false;
+          saveJson(STORAGE.NODES, state.nodes);
+          saveJson(STORAGE.QUEUE, state.queue);
+          saveJson(STORAGE.LOGS, state.logs);
+          morePop.classList.add('hidden');
+          renderAll();
+          notify('已恢复初始示例知识花园');
+        });
+      }
+
+      function init() {
+        initTheme();
+        state.nodes = loadJson(STORAGE.NODES, JSON.parse(JSON.stringify(SEED_NODES)));
+        state.queue = loadJson(STORAGE.QUEUE, JSON.parse(JSON.stringify(SEED_QUEUE)));
+        state.logs = loadJson(STORAGE.LOGS, []);
+        state.favorites = new Set(loadJson(STORAGE.FAVORITES, []));
+        const savedLayout=loadObject(STORAGE.LAYOUT,loadObject('kg_v25_graph_layout',{})); state.layoutPositions=new Map(Object.entries(savedLayout).filter(([id,p])=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)).map(([id,p])=>[id,{x:p.x,y:p.y}]));
+        bindEvents();
+        renderAll();
+        let lastMotion=0, idleMotionFrames=0, motionStartedAt=0;
+        const motionTick=(t)=>{
+          if(!state.motionActive){state.motionFrame=0;return;}
+          if(t-lastMotion>40 && state.view==='graph' && !document.hidden){lastMotion=t;renderGraph();}
+          let moving=false; state.forceVelocity.forEach(v=>{if(Math.abs(v.x)>.025||Math.abs(v.y)>.025)moving=true;});
+          if(!moving&&!state.nodeDrag) idleMotionFrames++; else idleMotionFrames=0;
+          // Hard safety cap: never keep a physics loop alive indefinitely.
+          if((idleMotionFrames>=8 || t-motionStartedAt>2200) && !state.nodeDrag){state.motionActive=false;state.motionFrame=0;return;}
+          state.motionFrame=requestAnimationFrame(motionTick);
+        };
+        function wakeGraphMotion(){ if(state.view!=='graph'||document.hidden)return; state.motionActive=true; idleMotionFrames=0; motionStartedAt=performance.now(); if(!state.motionFrame)state.motionFrame=requestAnimationFrame(motionTick); }
+        document.addEventListener('visibilitychange',()=>{if(document.hidden){state.motionActive=false;if(state.motionFrame)cancelAnimationFrame(state.motionFrame);state.motionFrame=0;}else wakeGraphMotion();});
+        window.addEventListener('resize',()=>{state.forcePositions.clear();state.forceVelocity.clear();renderAll();});
+        window.__kgWakeMotion=wakeGraphMotion;
+        wakeGraphMotion();
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+  </script>
+</body>
+</html>

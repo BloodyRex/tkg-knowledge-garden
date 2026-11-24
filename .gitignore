@@ -1,0 +1,35 @@
+# Node
+node_modules/
+dist/
+build/
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.uv/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Rebuildable index / cache / logs (SQLite lives here, Phase 2+)
+data/index/
+data/logs/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# User data dirs (not source-controlled)
+data/pending/
+data/inbox/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

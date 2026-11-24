@@ -1,0 +1,30 @@
+[
+  {
+    "id": "q-1",
+    "kind": "proposal",
+    "title": "注意力机制（Self-Attention）",
+    "englishName": "Self-Attention Mechanism",
+    "domainId": "technology-ai",
+    "tags": [
+      "Transformer",
+      "深度学习"
+    ],
+    "relations": [
+      "n-transformer"
+    ],
+    "content": "通过计算序列内部不同位置之间的相关性权重，使模型能够动态捕捉长距离依赖关系。",
+    "reason": "AI 建议归入「技术与 AI」，与已有词条「Transformer 架构」存在前置基础关联。"
+  },
+  {
+    "id": "q-2",
+    "kind": "inbox",
+    "title": "黑洞信息悖论",
+    "domainId": "natural-science",
+    "tags": [
+      "待补充"
+    ],
+    "relations": [],
+    "content": "来自快速收集箱，尚未补充完整简介。",
+    "reason": "Inbox 快速收集词条"
+  }
+]

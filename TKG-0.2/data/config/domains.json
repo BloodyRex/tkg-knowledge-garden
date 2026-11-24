@@ -1,0 +1,32 @@
+[
+  {
+    "id": "all",
+    "label": "全部领域",
+    "color": "#555b60"
+  },
+  {
+    "id": "natural-science",
+    "label": "自然科学",
+    "color": "#087F5B"
+  },
+  {
+    "id": "technology-ai",
+    "label": "技术与 AI",
+    "color": "#2457C5"
+  },
+  {
+    "id": "history-culture",
+    "label": "历史与文化",
+    "color": "#E0A000"
+  },
+  {
+    "id": "economics-finance",
+    "label": "经济与金融",
+    "color": "#7441A6"
+  },
+  {
+    "id": "humanities-society",
+    "label": "人文与社会",
+    "color": "#D9485F"
+  }
+]
