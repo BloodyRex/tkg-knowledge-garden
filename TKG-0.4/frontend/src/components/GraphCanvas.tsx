@@ -70,6 +70,12 @@ export default function GraphCanvas() {
     adapterRef.current?.setGraph(spec, { domain, focusMode, dark: theme === 'dark', language })
   }, [spec, domain, focusMode, theme, language])
 
+  const handleResetLayout = () => {
+    if (window.confirm(t('确定要清除当前布局的手动位置偏移，恢复默认布局吗', language))) {
+      adapterRef.current?.resetLayout()
+    }
+  }
+
   return (
     <div className="relative h-full min-h-[560px] overflow-hidden select-none rounded border kg-canvas">
       {/* Cytoscape container: must be normal-flow with explicit size — cytoscape
@@ -104,6 +110,24 @@ export default function GraphCanvas() {
           className="w-7 h-7 flex items-center justify-center text-xs text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
         >
           +
+        </button>
+      </div>
+
+      {/* layout restore / reset controls */}
+      <div className="absolute bottom-16 right-4 flex items-center gap-1 p-1 bg-white/90 dark:bg-zinc-950/90 border border-zinc-200/80 dark:border-zinc-800 z-10 rounded-sm">
+        <button
+          type="button"
+          onClick={() => adapterRef.current?.restoreLayout()}
+          className="px-2 h-7 flex items-center justify-center text-[11px] text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+        >
+          {t('恢复布局', language)}
+        </button>
+        <button
+          type="button"
+          onClick={handleResetLayout}
+          className="px-2 h-7 flex items-center justify-center text-[11px] text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+        >
+          {t('重置布局', language)}
         </button>
       </div>
     </div>

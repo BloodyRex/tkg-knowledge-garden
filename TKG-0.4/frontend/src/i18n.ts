@@ -56,6 +56,10 @@ const I18N: Record<string, string> = {
   中: 'EN',
   个节点: 'nodes',
   个知识节点: 'knowledge notes',
+  恢复布局: 'Restore layout',
+  重置布局: 'Reset layout',
+  确定重置当前布局: 'Reset current layout',
+  '确定要清除当前布局的手动位置偏移，恢复默认布局吗': 'Clear manual offsets for this layout and restore the default?',
 }
 
 export function t(zh: string, lang: Language): string {

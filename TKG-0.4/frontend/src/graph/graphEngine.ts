@@ -30,6 +30,14 @@ function domainMeta(domains: Domain[], id: string): Domain {
   return domains.find((d) => d.id === id) ?? domains[1] ?? { id, label: id, color: '#555b60' }
 }
 
+// Unique layout identity — the single place that derives a layoutKey so the
+// adapter and any consumer agree without duplicating the string.
+export function layoutKeyFor(st: EngineState, view: GraphSpec['view']): string {
+  if (view === 'universe') return 'universe:all'
+  if (view === 'tree') return `tree:${st.domain}`
+  return `local:${st.domain}:${st.selectedId ?? ''}:${st.networkDepth ?? 1}`
+}
+
 function matchesQuery(n: KnowledgeNode, q: string): boolean {
   const ql = q.trim().toLowerCase()
   if (!ql) return true
@@ -275,6 +283,7 @@ export function buildGraphSpec(
 ): GraphSpec {
   const view: GraphSpec['view'] =
     st.domain === 'all' && st.mode === 'tree' ? 'universe' : st.mode === 'local' ? 'local' : 'tree'
+  const layoutKey = layoutKeyFor(st, view)
 
   const visible = getVisibleNodes(nodes, st)
   const { positions, hubs } = computeLayout(visible, domains, st)
@@ -428,5 +437,5 @@ export function buildGraphSpec(
     }
   }
 
-  return { view, hubs, nodes: nodeDTOs, controls, edges }
+  return { view, layoutKey, hubs, nodes: nodeDTOs, controls, edges }
 }

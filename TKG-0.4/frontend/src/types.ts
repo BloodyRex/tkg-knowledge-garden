@@ -85,6 +85,7 @@ export interface GraphEdgeDTO {
 
 export interface GraphSpec {
   view: 'universe' | 'tree' | 'local'
+  layoutKey: string // unique layout identity (universe:all / tree:{domain} / local:{domain}:{selectedId}:{depth})
   hubs: HubDTO[]
   nodes: GraphNodeDTO[]
   controls: CollapseControlDTO[]

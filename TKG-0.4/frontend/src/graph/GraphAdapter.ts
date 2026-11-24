@@ -27,11 +27,11 @@ export interface GraphOptions {
   language: 'zh' | 'en'
 }
 
-// Layout persistence (versioned) + V2.6 migration sources.
-const LS_OFFSETS = 'kg_layout_offsets'
-const LS_LAYOUT_V26 = 'kg_v26_graph_layout'
-const LS_LAYOUT_V25 = 'kg_v25_graph_layout'
-const LAYOUT_VERSION = 1
+// Layout persistence: per-layout offsets isolated by layoutKey (version 2).
+// The old global `kg_layout_offsets` (v1) had no layout attribution, so it is
+// deliberately NOT migrated — stale offsets must not pollute new layouts.
+const LS_OFFSETS_V2 = 'kg_layout_offsets_v2'
+const LAYOUT_VERSION = 2
 
 const PHYS_STEP_MS = 20
 const IDLE_MAX_FRAMES = 8
@@ -188,7 +188,8 @@ export class GraphAdapter {
   private restPos = new Map<string, Vec>()
   private simPos = new Map<string, Vec>()
   private vel = new Map<string, Vec>()
-  private offsets = new Map<string, Vec>()
+  private layoutOffsets = new Map<string, Map<string, Vec>>() // layoutKey → (nodeId → Vec)
+  private currentKey = ''
   private breathe = new Map<string, { amp: number; phase: number; freq: number }>()
   private adj = new Map<string, AdjEntry[]>()
 
@@ -208,12 +209,11 @@ export class GraphAdapter {
   private focusIndex = -1
 
   private lastStyleKey = ''
-  private lastViewKey = ''
 
   constructor(container: HTMLElement, cb: GraphCallbacks) {
     this.cb = cb
     this.container = container
-    this.offsets = this.loadOffsets()
+    this.layoutOffsets = this.loadLayoutOffsets()
     this.reducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -317,45 +317,47 @@ export class GraphAdapter {
     return m
   }
 
-  private writeOffsets(m: Map<string, Vec>) {
-    const offsets: Record<string, Vec> = {}
-    m.forEach((v, k) => {
-      offsets[k] = v
-    })
-    localStorage.setItem(LS_OFFSETS, JSON.stringify({ version: LAYOUT_VERSION, offsets }))
+  private currentOffsets(): Map<string, Vec> {
+    let m = this.layoutOffsets.get(this.currentKey)
+    if (!m) {
+      m = new Map()
+      this.layoutOffsets.set(this.currentKey, m)
+    }
+    return m
   }
 
-  private loadOffsets(): Map<string, Vec> {
+  private loadLayoutOffsets(): Map<string, Map<string, Vec>> {
+    const store = new Map<string, Map<string, Vec>>()
     try {
-      const raw = localStorage.getItem(LS_OFFSETS)
+      const raw = localStorage.getItem(LS_OFFSETS_V2)
       if (raw) {
         const obj = JSON.parse(raw)
-        if (obj && obj.version === LAYOUT_VERSION && obj.offsets) {
-          return this.offsetsFromObj(obj.offsets)
+        if (obj && obj.version === LAYOUT_VERSION && obj.layouts) {
+          for (const [key, entries] of Object.entries(obj.layouts as Record<string, unknown>)) {
+            store.set(key, this.offsetsFromObj(entries))
+          }
         }
       }
     } catch {
-      /* fall through to migration */
+      /* corrupt store → safe default */
     }
-    // Migrate from V2.6 (relative offsets keyed by node id), then V2.5.
-    for (const key of [LS_LAYOUT_V26, LS_LAYOUT_V25]) {
-      try {
-        const raw = localStorage.getItem(key)
-        if (!raw) continue
-        const offsets = this.offsetsFromObj(JSON.parse(raw))
-        if (offsets.size > 0) {
-          this.writeOffsets(offsets)
-          return offsets
-        }
-      } catch {
-        /* corrupt old data → safe default */
-      }
-    }
-    return new Map()
+    return store
   }
 
-  private persistOffsets() {
-    this.writeOffsets(this.offsets)
+  private persistLayoutOffsets() {
+    const layouts: Record<string, Record<string, Vec>> = {}
+    this.layoutOffsets.forEach((m, key) => {
+      const entries: Record<string, Vec> = {}
+      m.forEach((v, id) => {
+        entries[id] = v
+      })
+      layouts[key] = entries
+    })
+    try {
+      localStorage.setItem(LS_OFFSETS_V2, JSON.stringify({ version: LAYOUT_VERSION, layouts }))
+    } catch {
+      /* ignore quota errors */
+    }
   }
 
   // --- events -------------------------------------------------------------
@@ -389,9 +391,9 @@ export class GraphAdapter {
       const p = node.position()
       const base = this.basePos.get(id)
       if (base) {
-        this.offsets.set(id, { x: p.x - base.x, y: p.y - base.y })
+        this.currentOffsets().set(id, { x: p.x - base.x, y: p.y - base.y })
         this.restPos.set(id, { x: p.x, y: p.y })
-        this.persistOffsets()
+        this.persistLayoutOffsets()
       }
       this.simPos.set(id, { x: p.x, y: p.y })
       this.vel.set(id, { x: 0, y: 0 })
@@ -469,17 +471,18 @@ export class GraphAdapter {
   // a refresh/return restores the same layout without a visible re-settle.
   private persistSettled() {
     let changed = false
+    const offs = this.currentOffsets()
     this.basePos.forEach((base, id) => {
       const p = this.simPos.get(id)
       if (!p) return
       const off = { x: +(p.x - base.x).toFixed(2), y: +(p.y - base.y).toFixed(2) }
-      const cur = this.offsets.get(id)
+      const cur = offs.get(id)
       if (!cur || Math.abs(cur.x - off.x) > 0.05 || Math.abs(cur.y - off.y) > 0.05) {
-        this.offsets.set(id, off)
+        offs.set(id, off)
         changed = true
       }
     })
-    if (changed) this.persistOffsets()
+    if (changed) this.persistLayoutOffsets()
   }
 
   // --- graph building -------------------------------------------------------
@@ -495,12 +498,14 @@ export class GraphAdapter {
 
     this.overview = spec.view === 'universe'
 
-    const viewKey = `${spec.view}|${opts.domain}`
-    const structural = viewKey !== this.lastViewKey
+    const structural = spec.layoutKey !== this.currentKey
     if (structural) {
       this.simPos.clear()
       this.vel.clear()
+      this.dragging = null
+      this.currentKey = spec.layoutKey
     }
+    const offs = this.currentOffsets()
 
     const els: ElementDefinition[] = []
     const simIds = new Set<string>()
@@ -510,7 +515,7 @@ export class GraphAdapter {
       simIds.add(h.id)
       const base = { x: h.x, y: h.y }
       this.basePos.set(h.id, base)
-      const off = this.offsets.get(h.id) ?? { x: 0, y: 0 }
+      const off = offs.get(h.id) ?? { x: 0, y: 0 }
       const rest = { x: base.x + off.x, y: base.y + off.y }
       this.restPos.set(h.id, rest)
       if (!this.simPos.has(h.id)) {
@@ -536,7 +541,7 @@ export class GraphAdapter {
       simIds.add(n.id)
       const base = { x: n.x, y: n.y }
       this.basePos.set(n.id, base)
-      const off = this.offsets.get(n.id) ?? { x: 0, y: 0 }
+      const off = offs.get(n.id) ?? { x: 0, y: 0 }
       const rest = { x: base.x + off.x, y: base.y + off.y }
       this.restPos.set(n.id, rest)
       if (!this.simPos.has(n.id)) {
@@ -642,7 +647,6 @@ export class GraphAdapter {
     if (structural && cy.elements().length) {
       cy.fit(undefined, 46)
     }
-    this.lastViewKey = viewKey
 
     // Rebuild keyboard focusables (insertion order: hubs, nodes, controls).
     this.focusables = cy.nodes().map((n) => n.id())
@@ -803,6 +807,42 @@ export class GraphAdapter {
       level: 1,
       renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 },
     })
+  }
+
+  // --- layout restore / reset ---------------------------------------------
+  private rebuildFromOffsets() {
+    const offs = this.currentOffsets()
+    this.simPos.clear()
+    this.vel.clear()
+    this.cy.nodes('[kind="node"], [kind="hub"]').forEach((n) => {
+      const id = n.id()
+      const base = this.basePos.get(id)
+      if (!base) return
+      const off = offs.get(id) ?? { x: 0, y: 0 }
+      const rest = { x: base.x + off.x, y: base.y + off.y }
+      this.restPos.set(id, rest)
+      this.simPos.set(id, { ...rest })
+      this.vel.set(id, { x: 0, y: 0 })
+      n.position({ x: rest.x, y: rest.y })
+    })
+  }
+
+  restoreLayout() {
+    // Reload the saved offsets for the current layout, discarding unsaved edits.
+    const fresh = this.loadLayoutOffsets()
+    const snapshot = fresh.get(this.currentKey) ?? new Map()
+    this.layoutOffsets.set(this.currentKey, new Map(snapshot))
+    this.rebuildFromOffsets()
+    this.wake()
+  }
+
+  resetLayout() {
+    // Clear the current layout's manual offsets only; keep the default algorithm.
+    this.layoutOffsets.set(this.currentKey, new Map())
+    this.persistLayoutOffsets()
+    this.rebuildFromOffsets()
+    if (this.cy.elements().length) this.cy.fit(undefined, 46)
+    this.wake()
   }
 
   destroy() {
