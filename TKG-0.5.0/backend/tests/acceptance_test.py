@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 """TKG-0.3 验收测试（非重启部分）：CRUD + 导出导入 + 搜索 + 非法导入安全。"""
 import json
+import os
 import urllib.request
 import urllib.error
 import urllib.parse
 
-BASE = "http://127.0.0.1:8000"
+BASE = os.environ.get("KG_TEST_BASE", "http://127.0.0.1:8000")
 
 
 def call(method, path, body=None):

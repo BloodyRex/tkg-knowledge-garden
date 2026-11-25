@@ -43,6 +43,7 @@ const I18N: Record<string, string> = {
   '点击节点查看详情 · 拖动画布平移 · 滚轮缩放':
     'Select a node · Drag to pan · Scroll to zoom',
   'Agent 整理关联': 'Agent: analyze links',
+  'AI 辅助（下一阶段接入）': 'AI assist (next phase)',
   先送入待审核队列: 'Send to review queue',
   确认保存入库: 'Save to garden',
   '词条名称 *': 'Title *',

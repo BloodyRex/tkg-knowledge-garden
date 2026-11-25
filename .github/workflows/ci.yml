@@ -1,0 +1,58 @@
+name: CI
+
+# Phase 3 轻量 CI：只跑受影响的后端测试与前端生产构建。
+# 不引入 E2E 框架，不做全量历史验收重跑。
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  backend:
+    name: Backend tests (isolated data dir)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: TKG-0.5.0/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Phase 3 store tests (no server, temp KG_DATA_DIR)
+        run: python tests/test_phase3_store.py
+      - name: Boot the app and poll /readyz
+        env:
+          KG_DATA_DIR: ${{ runner.temp }}/kg-data
+        run: |
+          mkdir -p "$KG_DATA_DIR/knowledge/nodes"
+          echo '[]' > "$KG_DATA_DIR/domains.json"
+          echo '{"version":1,"items":[]}' > "$KG_DATA_DIR/queue.json"
+          python -m uvicorn app.main:app --host 127.0.0.1 --port 8123 --log-level warning &
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8123/readyz; then echo " -> readyz ok"; break; fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:8123/api/health
+
+  frontend:
+    name: Frontend build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: TKG-0.5.0/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: TKG-0.5.0/frontend/package-lock.json
+      - name: Install (npm ci)
+        run: npm ci
+      - name: Typecheck + build
+        run: npm run build

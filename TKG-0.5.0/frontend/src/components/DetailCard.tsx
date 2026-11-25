@@ -127,12 +127,14 @@ export default function DetailCard() {
       </div>
 
       <div className="pt-4 mt-3 border-t border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between gap-2">
+        {/* Phase 3：真实 AI 尚未接入，这里是明确禁用的占位，不再假装执行成功。 */}
         <button
           type="button"
-          onClick={() => showToast('演示记录已生成；当前尚未连接真实 Agent')}
-          className="flex-1 py-2 px-3 text-xs font-medium bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 hover:opacity-90 rounded-sm cursor-pointer"
+          disabled
+          title="AI 辅助将在下一阶段接入"
+          className="flex-1 py-2 px-3 text-xs font-medium bg-zinc-200 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500 rounded-sm cursor-not-allowed"
         >
-          {t('Agent 整理关联', language)}
+          {t('AI 辅助（下一阶段接入）', language)}
         </button>
         <button
           type="button"

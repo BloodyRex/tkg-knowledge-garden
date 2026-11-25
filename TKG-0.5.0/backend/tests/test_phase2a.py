@@ -4,14 +4,17 @@
 在真实后端运行。验证 Markdown 是权威源（CRUD 后 .md 文件真实变化）。
 """
 import json
+import os
 import urllib.request
 import urllib.error
 import urllib.parse
 from pathlib import Path
 
-BASE = "http://127.0.0.1:8000"
+BASE = os.environ.get("KG_TEST_BASE", "http://127.0.0.1:8000")
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-KNOWLEDGE_NODES = PROJECT_ROOT / "data" / "knowledge" / "nodes"
+# 与后端保持一致：优先用 KG_TEST_DATA（隔离目录），未设置则用仓库内 data/
+DATA_ROOT = Path(os.environ.get("KG_TEST_DATA", str(PROJECT_ROOT / "data")))
+KNOWLEDGE_NODES = DATA_ROOT / "knowledge" / "nodes"
 
 ok = fail = 0
 

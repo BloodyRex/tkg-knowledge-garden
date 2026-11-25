@@ -1,25 +1,27 @@
 @echo off
+chcp 65001 >nul
 REM ============================================================
-REM  Knowledge Garden 0.3 — 手动备份（文件级复制，无需运行程序）
-REM  将 data 下的知识数据复制到 data/backups/manual-<时间戳>/
+REM  Knowledge Garden — 完整备份
+REM  复用后端 Store.backup()，备份内容：
+REM    data\backups\<时间戳>\
+REM      knowledge\nodes\*.md    ← Markdown 权威知识文件（之前漏掉的就是它）
+REM      domains.json / queue.json / nodes.json / manifest.json
+REM  不会覆盖或删除任何现有数据。
 REM ============================================================
 setlocal
 cd /d "%~dp0.."
 
-if not exist "data" (
-    echo [错误] 未找到 data 目录
+if not exist "backend\.venv\Scripts\python.exe" (
+    echo [错误] 未找到后端环境 backend\.venv，请先按 README 初始化。
     pause
     exit /b 1
 )
 
-set TS=%date:~0,4%%date:~5,2%%date:~8,2%-%time:~0,2%%time:~3,2%%time:~6,2%
-set TS=%TS: =0%
-set TARGET=data\backups\manual-%TS%
+if "%~1"=="" (
+    backend\.venv\Scripts\python.exe scripts\backup.py
+) else (
+    backend\.venv\Scripts\python.exe scripts\backup.py --data-dir "%~1"
+)
 
-if not exist "%TARGET%" mkdir "%TARGET%"
-copy /Y "data\nodes.json" "%TARGET%\nodes.json" >nul
-copy /Y "data\queue.json" "%TARGET%\queue.json" >nul
-copy /Y "data\domains.json" "%TARGET%\domains.json" >nul
-
-echo 已备份到 %TARGET%
+echo.
 pause

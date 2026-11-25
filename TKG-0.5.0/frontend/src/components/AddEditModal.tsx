@@ -23,6 +23,9 @@ function ModalForm({ editingId }: { editingId: string | null }) {
   const [relations, setRelations] = useState<string[]>(editing?.relations ?? [])
   const [tags, setTags] = useState((editing?.tags ?? []).join(', '))
   const [content, setContent] = useState(editing?.content ?? '')
+  // Phase 3：提交中状态 + 错误反馈。失败时保留输入、不关闭弹窗。
+  const [pending, setPending] = useState<'save' | 'review' | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
   const parseTags = (s: string) =>
     s
@@ -51,43 +54,71 @@ function ModalForm({ editingId }: { editingId: string | null }) {
   // Relation candidates: all nodes except self.
   const relationCandidates = nodes.filter((n) => n.id !== editingId)
 
-  const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!title.trim() || !content.trim()) return
-    const payload = {
-      title: title.trim(),
-      englishName: englishName.trim(),
-      domainId,
-      parentId: parentId || null,
-      relations,
-      tags: parseTags(tags),
-      content: content.trim(),
+  const buildPayload = () => ({
+    title: title.trim(),
+    englishName: englishName.trim(),
+    domainId,
+    parentId: parentId || null,
+    relations,
+    tags: parseTags(tags),
+    content: content.trim(),
+  })
+
+  // 唯一的提交入口：防重复点击、失败保留输入、成功后关闭。
+  const submit = async (action: 'save' | 'review') => {
+    if (pending) return
+    setError(null)
+    if (!title.trim()) {
+      setError('词条名称不能为空')
+      return
     }
-    if (editingId) await updateNode(editingId, payload)
-    else await createNode(payload)
-    closeCapture()
+    if (action === 'save' && !content.trim()) {
+      setError('核心简介不能为空')
+      return
+    }
+    setPending(action)
+    try {
+      if (action === 'save') {
+        const payload = buildPayload()
+        if (editingId) await updateNode(editingId, payload)
+        else await createNode(payload)
+      } else {
+        const payload = buildPayload()
+        await addQueueItem({
+          kind: 'proposal',
+          title: payload.title,
+          englishName: payload.englishName,
+          domainId: payload.domainId,
+          tags: payload.tags,
+          content: payload.content || '待审核补充内容',
+          reason: '手动提交至 Pending Review 队列等待复核。',
+        })
+      }
+      closeCapture()
+    } catch (e) {
+      // 保留表单内容，弹窗不关闭，让用户可以修改后重试。
+      setError((e as Error)?.message || '操作失败，请重试')
+    } finally {
+      setPending(null)
+    }
   }
 
-  const sendToReview = async () => {
-    if (!title.trim()) return
-    await addQueueItem({
-      kind: 'proposal',
-      title: title.trim(),
-      englishName: englishName.trim(),
-      domainId,
-      tags: parseTags(tags),
-      content: content.trim() || '待审核补充内容',
-      reason: '手动提交至 Pending Review 队列等待复核。',
-    })
-    closeCapture()
+  const onSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    void submit('save')
   }
+
+  const sendToReview = () => {
+    void submit('review')
+  }
+  const busy = pending !== null
 
   return (
     <div className="fixed inset-0 z-40 bg-black/45 flex items-center justify-center p-4">
       <div className="w-full max-w-lg rounded-md bg-[#fbfaf6] dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 shadow-2xl p-6 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-semibold">{editingId ? t('编辑知识词条', language) : t('添加知识词条', language)}</h2>
-          <button type="button" onClick={closeCapture} className="p-1.5 text-zinc-400 hover:text-zinc-800 dark:hover:text-white cursor-pointer">
+          <button type="button" onClick={closeCapture} disabled={busy} className="p-1.5 text-zinc-400 hover:text-zinc-800 dark:hover:text-white cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
             <Icon name="x" className="w-4 h-4" />
           </button>
         </div>
@@ -189,19 +220,30 @@ function ModalForm({ editingId }: { editingId: string | null }) {
             />
           </div>
 
+          {error && (
+            <div
+              role="alert"
+              className="px-3 py-2 text-xs text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-sm"
+            >
+              {error}
+            </div>
+          )}
+
           <div className="flex items-center justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={sendToReview}
-              className="px-3.5 py-2 text-xs font-medium border border-amber-400 dark:border-amber-700/70 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 rounded-sm cursor-pointer"
+              disabled={busy}
+              className="px-3.5 py-2 text-xs font-medium border border-amber-400 dark:border-amber-700/70 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 rounded-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {t('先送入待审核队列', language)}
+              {pending === 'review' ? '提交中…' : t('先送入待审核队列', language)}
             </button>
             <button
               type="submit"
-              className="px-4 py-2 text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white rounded-sm cursor-pointer"
+              disabled={busy}
+              className="px-4 py-2 text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white rounded-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {t('确认保存入库', language)}
+              {pending === 'save' ? '保存中…' : t('确认保存入库', language)}
             </button>
           </div>
         </form>

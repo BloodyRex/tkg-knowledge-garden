@@ -16,20 +16,54 @@ export default function QueueDrawer() {
   const rejectQueueItem = useStore((s) => s.rejectQueueItem)
 
   const [term, setTerm] = useState('')
+  // Phase 3：快速收集与单条审核各自的 pending 锁 + 错误反馈。
+  const [adding, setAdding] = useState(false)
+  const [pendingIds, setPendingIds] = useState<Set<string>>(new Set())
+  const [error, setError] = useState<string | null>(null)
 
-  const quickAdd = (e: React.FormEvent) => {
+  const quickAdd = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (adding) return
     const title = term.trim()
-    if (!title) return
-    void addQueueItem({
-      kind: 'inbox',
-      title,
-      domainId: domain === 'all' ? 'natural-science' : domain,
-      tags: ['Inbox'],
-      content: '通过快速收集箱暂存，待补充定义后审核入库。',
-      reason: 'Inbox 快速收集词条',
-    })
-    setTerm('')
+    if (!title) {
+      setError('请输入词条名称')
+      return
+    }
+    setError(null)
+    setAdding(true)
+    try {
+      await addQueueItem({
+        kind: 'inbox',
+        title,
+        domainId: domain === 'all' ? 'natural-science' : domain,
+        tags: ['Inbox'],
+        content: '通过快速收集箱暂存，待补充定义后审核入库。',
+        reason: 'Inbox 快速收集词条',
+      })
+      setTerm('') // 只有成功才清空输入
+    } catch (err) {
+      setError((err as Error)?.message || '暂存失败，请重试')
+    } finally {
+      setAdding(false)
+    }
+  }
+
+  const act = async (id: string, action: 'approve' | 'reject') => {
+    if (pendingIds.has(id)) return
+    setError(null)
+    setPendingIds((prev) => new Set(prev).add(id))
+    try {
+      if (action === 'approve') await approveQueueItem(id)
+      else await rejectQueueItem(id)
+    } catch (err) {
+      setError((err as Error)?.message || '操作失败，请重试')
+    } finally {
+      setPendingIds((prev) => {
+        const next = new Set(prev)
+        next.delete(id)
+        return next
+      })
+    }
   }
 
   return (
@@ -52,13 +86,20 @@ export default function QueueDrawer() {
         <input
           value={term}
           onChange={(e) => setTerm(e.target.value)}
+          disabled={adding}
           placeholder={t('快速记录灵感词条...', language)}
-          className="flex-1 px-3 py-2 text-xs bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+          className="flex-1 px-3 py-2 text-xs bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40 disabled:opacity-60"
         />
-        <button type="submit" className="px-3 py-2 bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-xs font-medium rounded-sm cursor-pointer shrink-0">
-          {t('暂存', language)}
+        <button type="submit" disabled={adding} className="px-3 py-2 bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-xs font-medium rounded-sm cursor-pointer shrink-0 disabled:opacity-60 disabled:cursor-not-allowed">
+          {adding ? '暂存中…' : t('暂存', language)}
         </button>
       </form>
+
+      {error && (
+        <div role="alert" className="mt-3 px-3 py-2 text-[11px] text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-sm">
+          {error}
+        </div>
+      )}
 
       <div className="flex-1 overflow-y-auto mt-4 space-y-3 pr-1 kg-scroll">
         {queue.length === 0 ? (
@@ -85,17 +126,19 @@ export default function QueueDrawer() {
                 <div className="flex items-center justify-end gap-2 pt-1">
                   <button
                     type="button"
-                    onClick={() => void rejectQueueItem(item.id)}
-                    className="px-2.5 py-1 text-[11px] text-zinc-500 hover:text-rose-600 cursor-pointer"
+                    onClick={() => void act(item.id, 'reject')}
+                    disabled={pendingIds.has(item.id)}
+                    className="px-2.5 py-1 text-[11px] text-zinc-500 hover:text-rose-600 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    驳回
+                    {pendingIds.has(item.id) ? '处理中…' : '驳回'}
                   </button>
                   <button
                     type="button"
-                    onClick={() => void approveQueueItem(item.id)}
-                    className="px-3 py-1 text-[11px] font-medium bg-emerald-600 text-white hover:bg-emerald-500 rounded-sm cursor-pointer"
+                    onClick={() => void act(item.id, 'approve')}
+                    disabled={pendingIds.has(item.id)}
+                    className="px-3 py-1 text-[11px] font-medium bg-emerald-600 text-white hover:bg-emerald-500 rounded-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    审核入库
+                    {pendingIds.has(item.id) ? '处理中…' : '审核入库'}
                   </button>
                 </div>
               </div>

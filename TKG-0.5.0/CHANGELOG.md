@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## Phase 3 — 必要缺陷修复与桌面化准备（2026-11-25）
+
+**数据一致性**：领域/父级/同领域/环/关联引用的后端强校验；显式 `parentId: null` 真正生效；
+create/update/delete/approve 改为「先落盘再提交内存」，队列批准不再产生重复节点。
+**交互可靠性**：新增/编辑与队列操作均有 pending 锁、防重复提交、错误反馈，失败保留输入。
+**移除假 AI**：详情卡不再假装「演示记录已生成」，改为明确禁用的占位。
+**工程准备**：`KG_DATA_DIR` 等环境变量、lifespan 初始化 Store、`/readyz`、基础日志、
+`schema_version: 1`、`requirements.lock`、轻量 GitHub Actions。
+**备份修复**：备份包现在包含 `knowledge/nodes/*.md` 与 `manifest.json`（之前只有 JSON）。
+
+详见 `docs/Phase3_交付报告.md`。
+
 ## 0.5.0 — 九大知识领域（2026-11-25）
 
 一级分类体系从 5 个升级为 9 个，知识图谱从 39 个词条扩充到 **126 个**，总览由「一字排开的泳道」改为 **3×3 九宫格**，连线粗细改为按**离中心的远近**分级。

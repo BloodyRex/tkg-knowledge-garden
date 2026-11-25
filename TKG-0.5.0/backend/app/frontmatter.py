@@ -31,6 +31,8 @@ FM_TO_NODE = {
 NODE_TO_FM = {v: k for k, v in FM_TO_NODE.items()}
 
 DEFAULT_TYPE = "concept"
+# 轻量 schema 标记：写盘时固定写 1，读取时缺失也能用（旧文件无需迁移）。
+SCHEMA_VERSION = 1
 
 
 class _StringLoader(yaml.SafeLoader):
@@ -108,7 +110,7 @@ def parse(text: str) -> Dict:
 
 def render(node: Dict) -> str:
     """Render a camelCase node dict into a Markdown file (frontmatter + body)."""
-    meta: Dict = {}
+    meta: Dict = {"schema_version": SCHEMA_VERSION}
     for fm_key, node_key in FM_TO_NODE.items():
         if node_key == "content":
             continue

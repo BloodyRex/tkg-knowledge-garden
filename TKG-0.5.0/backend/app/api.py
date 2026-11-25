@@ -1,8 +1,15 @@
-"""REST API routes for the Knowledge Garden backend."""
-from fastapi import APIRouter, HTTPException, Query
+"""REST API routes for the Knowledge Garden backend.
 
-from .config import DOMAINS_FILE, KNOWLEDGE_NODES_DIR, QUEUE_FILE
-from .repository import MarkdownRepository
+Phase 3 改动：
+
+- Store 不再用模块级惰性全局，而是由 lifespan 创建并挂在 `app.state.store`；
+  路由通过 `request.app.state.store` 取用，避免首请求并发初始化。
+- 写入类接口统一做业务校验（领域/父级/环/关联），ValueError → 400。
+- 更新接口用 `model_fields_set` 构造 patch，显式 `parentId: null` 会被真正提交，
+  不再被 `exclude_none=True` 丢掉。
+"""
+from fastapi import APIRouter, HTTPException, Query, Request
+
 from .schemas import (
     BackupList,
     BackupResult,
@@ -24,15 +31,12 @@ from .store import Store
 
 router = APIRouter(prefix="/api")
 
-# Single shared Store instance (loaded lazily at first request).
-_STORE: Store | None = None
 
-
-def _store() -> Store:
-    global _STORE
-    if _STORE is None:
-        _STORE = Store(MarkdownRepository(KNOWLEDGE_NODES_DIR, QUEUE_FILE), DOMAINS_FILE)
-    return _STORE
+def _store(request: Request) -> Store:
+    store = getattr(request.app.state, "store", None)
+    if store is None:  # pragma: no cover - 只会在启动失败时出现
+        raise HTTPException(status_code=503, detail="知识库尚未就绪")
+    return store
 
 
 def _domain_color(store: Store, domain_id: str) -> str:
@@ -93,55 +97,62 @@ def _build_graph(store: Store, nodes: list[dict]) -> GraphResponse:
 
 
 @router.get("/health", response_model=HealthResponse)
-def health() -> HealthResponse:
-    s = _store()
+def health(request: Request) -> HealthResponse:
+    s = _store(request)
     return HealthResponse(
         status="ok", nodes=len(s.nodes), domains=len(s.domains), queue=len(s.queue)
     )
 
 
 @router.get("/domains", response_model=list[Domain])
-def list_domains() -> list[Domain]:
-    return [Domain(**d) for d in _store().get_domains()]
+def list_domains(request: Request) -> list[Domain]:
+    return [Domain(**d) for d in _store(request).get_domains()]
 
 
 @router.get("/nodes", response_model=list[KnowledgeNode])
-def list_nodes(domain: str = Query(default="all")) -> list[KnowledgeNode]:
-    return [KnowledgeNode(**n) for n in _store().get_nodes(domain)]
+def list_nodes(
+    request: Request, domain: str = Query(default="all")
+) -> list[KnowledgeNode]:
+    return [KnowledgeNode(**n) for n in _store(request).get_nodes(domain)]
 
 
 @router.get("/graph/{domain_id}", response_model=GraphResponse)
-def graph(domain_id: str) -> GraphResponse:
-    store = _store()
+def graph(domain_id: str, request: Request) -> GraphResponse:
+    store = _store(request)
     return _build_graph(store, store.get_nodes(domain_id))
 
 
 @router.get("/knowledge/search", response_model=list[KnowledgeNode])
-def search(q: str = Query(min_length=1)) -> list[KnowledgeNode]:
-    return [KnowledgeNode(**n) for n in _store().search(q)]
+def search(request: Request, q: str = Query(min_length=1)) -> list[KnowledgeNode]:
+    return [KnowledgeNode(**n) for n in _store(request).search(q)]
 
 
 @router.get("/knowledge/{node_id}", response_model=KnowledgeNode)
-def get_knowledge(node_id: str) -> KnowledgeNode:
-    node = _store().get_node(node_id)
+def get_knowledge(node_id: str, request: Request) -> KnowledgeNode:
+    node = _store(request).get_node(node_id)
     if node is None:
         raise HTTPException(status_code=404, detail="节点不存在")
     return KnowledgeNode(**node)
 
 
 @router.post("/knowledge", response_model=KnowledgeNode, status_code=201)
-def create_knowledge(payload: NodeCreate) -> KnowledgeNode:
-    store = _store()
-    if not store.domain_exists(payload.domainId):
-        raise HTTPException(status_code=400, detail="领域不存在")
-    node = store.create_node(payload.model_dump())
+def create_knowledge(payload: NodeCreate, request: Request) -> KnowledgeNode:
+    try:
+        node = _store(request).create_node(payload.model_dump())
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     return KnowledgeNode(**node)
 
 
 @router.put("/knowledge/{node_id}", response_model=KnowledgeNode)
-def update_knowledge(node_id: str, payload: NodeUpdate) -> KnowledgeNode:
+def update_knowledge(
+    node_id: str, payload: NodeUpdate, request: Request
+) -> KnowledgeNode:
+    # 只对「客户端显式提交过的字段」做更新：显式 null 会清空字段，
+    # 未提交的字段保持不变。
+    patch = {name: getattr(payload, name) for name in payload.model_fields_set}
     try:
-        node = _store().update_node(node_id, payload.model_dump(exclude_none=True))
+        node = _store(request).update_node(node_id, patch)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     if node is None:
@@ -150,77 +161,83 @@ def update_knowledge(node_id: str, payload: NodeUpdate) -> KnowledgeNode:
 
 
 @router.delete("/knowledge/{node_id}", status_code=204)
-def delete_knowledge(node_id: str) -> None:
-    if not _store().delete_node(node_id):
+def delete_knowledge(node_id: str, request: Request) -> None:
+    if not _store(request).delete_node(node_id):
         raise HTTPException(status_code=404, detail="节点不存在")
 
 
 @router.get("/queue", response_model=list[QueueItem])
-def list_queue() -> list[QueueItem]:
-    return [QueueItem(**q) for q in _store().get_queue()]
+def list_queue(request: Request) -> list[QueueItem]:
+    return [QueueItem(**q) for q in _store(request).get_queue()]
 
 
 @router.post("/queue", response_model=QueueItem, status_code=201)
-def add_queue(payload: QueueCreate) -> QueueItem:
-    item = _store().add_queue_item(payload.model_dump())
+def add_queue(payload: QueueCreate, request: Request) -> QueueItem:
+    try:
+        item = _store(request).add_queue_item(payload.model_dump())
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     return QueueItem(**item)
 
 
 @router.post("/queue/{item_id}/approve", response_model=KnowledgeNode)
-def approve_queue(item_id: str) -> KnowledgeNode:
-    node = _store().approve_queue_item(item_id)
+def approve_queue(item_id: str, request: Request) -> KnowledgeNode:
+    try:
+        node = _store(request).approve_queue_item(item_id)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     if node is None:
         raise HTTPException(status_code=404, detail="待审核项不存在")
     return KnowledgeNode(**node)
 
 
 @router.post("/queue/{item_id}/reject", status_code=204)
-def reject_queue(item_id: str) -> None:
-    if not _store().reject_queue_item(item_id):
+def reject_queue(item_id: str, request: Request) -> None:
+    if not _store(request).reject_queue_item(item_id):
         raise HTTPException(status_code=404, detail="待审核项不存在")
 
 
 @router.post("/system/reset", status_code=204)
-def reset_system() -> None:
-    _store().reset()
+def reset_system(request: Request) -> None:
+    _store(request).reset()
 
 
 # --- import / export / backup ----------------------------------------------
 @router.get("/export")
-def export_data() -> dict:
+def export_data(request: Request) -> dict:
     """Full data export (domains + nodes + queue) as JSON."""
-    return _store().export_data()
+    return _store(request).export_data()
 
 
 @router.post("/import", response_model=ImportResult)
-def import_data(payload: ImportRequest) -> ImportResult:
+def import_data(payload: ImportRequest, request: Request) -> ImportResult:
     """Import JSON data. Invalid input leaves the current data untouched."""
     try:
-        n = _store().import_data(payload.model_dump())
+        n = _store(request).import_data(payload.model_dump())
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     return ImportResult(imported=n)
 
 
 @router.post("/backup", response_model=BackupResult)
-def create_backup() -> BackupResult:
-    """Snapshot the current data into data/backups/<timestamp>/."""
-    name = _store().backup()
+def create_backup(request: Request) -> BackupResult:
+    """Snapshot Markdown + domains + queue into data/backups/<timestamp>/."""
+    name = _store(request).backup()
     return BackupResult(name=name)
 
 
 @router.get("/backups", response_model=BackupList)
-def list_backups() -> BackupList:
-    return BackupList(backups=_store().list_backups())
+def list_backups(request: Request) -> BackupList:
+    return BackupList(backups=_store(request).list_backups())
 
 
 @router.post("/backups/{name}/restore", response_model=RestoreResult)
-def restore_backup(name: str) -> RestoreResult:
+def restore_backup(name: str, request: Request) -> RestoreResult:
     """Restore a previously created backup by its name."""
     try:
-        ok = _store().restore(name)
+        ok = _store(request).restore(name)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     if not ok:
         raise HTTPException(status_code=404, detail="备份不存在")
-    return RestoreResult(restored=True, nodes=len(_store().nodes))
+    return RestoreResult(restored=True, nodes=len(_store(request).nodes))
