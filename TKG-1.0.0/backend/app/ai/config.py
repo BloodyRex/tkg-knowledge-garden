@@ -33,7 +33,9 @@ PROVIDER_PRESETS: Dict[str, Dict[str, str]] = {
     },
     "openrouter": {
         "base_url": "https://openrouter.ai/api/v1",
-        "model": "openai/gpt-4o-mini",
+        # 默认用免费模型：gpt-4o-mini 等付费模型在部分网络/地区会 403（地区限制），
+        # 免费模型里的 nvidia/nemotron-3.5-lightning 实测可用且不产生费用。
+        "model": "nvidia/nemotron-3.5-lightning:free",
         "label": "OpenRouter",
     },
     "anthropic": {

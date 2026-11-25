@@ -381,6 +381,10 @@ async def ai_test(payload: Optional[AISettingsUpdate] = None) -> AITestResult:
         return AITestResult(ok=False, provider=settings.provider, model=settings.model,
                             code=e.code, message=f"{e.message}｜诊断：{hint}" if hint else e.message)
     latency = int((time.perf_counter() - started) * 1000)
-    snippet = str(data)[:80]
-    return AITestResult(ok=True, provider=settings.provider, model=settings.model,
-                        latency_ms=latency, message=f"连接成功（{latency} ms）：{snippet}")
+    snippet = str({k: v for k, v in data.items() if not str(k).startswith("__")})[:80] if isinstance(data, dict) else str(data)[:80]
+    used = str(data.get("__fallback_model") or settings.model)
+    note = ""
+    if used != settings.model:
+        note = f"（配置的 {settings.model} 不可用，已自动改用 {used}，建议在下方把它设为模型）"
+    return AITestResult(ok=True, provider=settings.provider, model=used,
+                        latency_ms=latency, message=f"连接成功（{latency} ms）：{snippet}{note}", code="fallback" if note else "")

@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## 修复：AI 403「This model is not available in your region」（2026-11-26）
+
+现象：Key 有效，但推理请求返回 403 地区不可用。
+
+根因：用户配置里 `model` 为空 → 落回 OpenRouter 预设的 `openai/gpt-4o-mini`，该模型在国内网络出口被地区限制。
+实测同一 Key 走代理：`nvidia/nemotron-3.5-lightning:free` 200 / 1.2s 正常返回，`gpt-4o-mini` 系付费模型 403。
+另外 8 个 `:free` 模型里已有 6 个返回 "unavailable for free"（免费额度被取消）。
+
+改动：
+- OpenRouter 预设默认模型 → `nvidia/nemotron-3.5-lightning:free`（免费、免地区限制）
+- 错误分类新增 `model_region_blocked` / `model_unavailable`，消息直接说明「不是 Key 的问题，换模型或换代理节点」
+- 模型不可用时自动回退到内置免费模型重试一次（`KG_AI_NO_FALLBACK=1` 可关闭）
+- `/api/ai/test` 返回实际回答的模型（`model` 字段）并在 message 里提示「已自动改用 X，建议设为模型」
+
+验证（scripts/smoke_ai_region.py，真实网络，8/8）：
+- 故意配置已下架的 `deepseek/deepseek-chat-v3-0324:free` → 自动回退 nemotron，测试连接 1.7s 通过
+- 真实「敦煌壁画」一键填充：3.0s 返回 历史与文明 / 古代文明 父级 / 敦煌壁画主题 / Dunhuang Murals / 摘要
+- 换回默认模型后直连 2.2s 通过；全程密钥不回显
+- 既有测试全绿：store 33 / ai 32 / settings 33 / models 17 / fill 24 / candidates 17
+
+
 ## 修复：双击后窗口显示 ERR_CONNECTION_REFUSED（2026-11-26）
 
 现象：双击 TKG.exe，Edge 应用窗口打开但页面连不上，日志显示后端已就绪（`ready: 167 nodes`）后立刻消失。

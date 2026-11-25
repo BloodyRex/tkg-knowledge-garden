@@ -48,6 +48,31 @@ def _upstream_reason(detail: str) -> str:
     return f" · {clean}" if clean else ""
 
 
+DEFAULT_FREE_MODEL = "nvidia/nemotron-3.5-lightning:free"
+# 这些错误说明「不是你的问题，是这个模型对你不可用」，可以自动换个模型重试
+RETRY_ON_MODEL_ERRORS = {"model_region_blocked", "model_unavailable", "model_not_found"}
+
+
+def _looks_region_blocked(code: int, detail: str) -> bool:
+    d = (detail or "").lower()
+    return code == 403 and any(k in d for k in ("region", "地区", "country", "territory"))
+
+
+def _looks_model_gone(code: int, detail: str) -> bool:
+    d = (detail or "").lower()
+    return code in (403, 404) and any(
+        k in d
+        for k in ("unavailable for free", "no longer available", "not available for free", "deprecat", "does not exist")
+    )
+
+
+def _fallback_model(settings: AISettings) -> str:
+    """OpenRouter 上免费模型下架很频繁，失败时回退到内置可用的免费模型。"""
+    if "openrouter.ai" not in (settings.base_url or ""):
+        return ""
+    return "" if settings.model == DEFAULT_FREE_MODEL else DEFAULT_FREE_MODEL
+
+
 def _probe_openrouter_key(settings: AISettings) -> Dict[str, Any]:
     """OpenRouter 专用：GET /key 判断密钥类型。失败返回 {'__status': code} 或 {}。"""
     base = settings.base_url.rstrip("/")
@@ -185,6 +210,19 @@ def _post_json(url: str, payload: Dict[str, Any], api_key: str, timeout_s: float
         except Exception:  # pragma: no cover
             pass
         reason = _upstream_reason(detail)
+        if _looks_region_blocked(e.code, detail):
+            raise AIError(
+                "model_region_blocked",
+                f"该模型在你当前网络所在地区不可用（HTTP {e.code}{reason}）。"
+                f"这不是 Key 的问题：换一个模型（「AI 配置」有模型下拉），或开启/更换代理节点后再试。",
+                502,
+            ) from e
+        if _looks_model_gone(e.code, detail):
+            raise AIError(
+                "model_unavailable",
+                f"该模型已不可用（HTTP {e.code}{reason}）：免费额度取消或已下架。请在「AI 配置」换一个模型。",
+                502,
+            ) from e
         if e.code in (401, 403):
             raise AIError("auth_failed", f"AI 鉴权失败（HTTP {e.code}{reason}），请检查 API Key 是否正确/有权限", 502) from e
         if e.code == 404:
@@ -260,8 +298,7 @@ async def chat_json(
     if not url:
         raise AIError("not_configured", "AI 尚未配置：缺少 KG_AI_BASE_URL", 503)
 
-    payload = {
-        "model": settings.model,
+    base_payload: Dict[str, Any] = {
         "messages": [
             {"role": "system", "content": system},
             {"role": "user", "content": user},
@@ -275,21 +312,39 @@ async def chat_json(
     import os as _os
 
     if "openrouter.ai" in (settings.base_url or "") and _os.environ.get("KG_AI_REASONING", "0") not in ("1", "true", "yes"):
-        payload["reasoning"] = {"enabled": False}
+        base_payload["reasoning"] = {"enabled": False}
+
+    async def _once(model_name: str) -> Dict[str, Any]:
+        payload = dict(base_payload, model=model_name)
+        try:
+            return await asyncio.wait_for(
+                asyncio.to_thread(_post_json, url, payload, settings.api_key, settings.timeout_s),
+                timeout=settings.timeout_s + 3,
+            )
+        except asyncio.TimeoutError:
+            raise AIError(
+                "timeout",
+                f"AI 超过 {settings.timeout_s:.0f} 秒没有返回（免费模型排队时常见）。可以再点一次，或在「AI 配置」换一个更快的模型。",
+                504,
+            )
 
     log.info("ai request: provider=%s model=%s chars=%d", settings.provider, settings.model, len(user))
-    # 整体超时闸门：urllib 的 timeout 只管单次 socket 操作，慢速排队时能拖很久。
     try:
-        data = await asyncio.wait_for(
-            asyncio.to_thread(_post_json, url, payload, settings.api_key, settings.timeout_s),
-            timeout=settings.timeout_s + 3,
-        )
-    except asyncio.TimeoutError:
-        raise AIError(
-            "timeout",
-            f"AI 超过 {settings.timeout_s:.0f} 秒没有返回（免费模型排队时常见）。可以再点一次，或在「AI 配置」换一个更快的模型。",
-            504,
-        )
+        data = await _once(settings.model)
+    except AIError as err:
+        alt = _fallback_model(settings)
+        if (
+            err.code in RETRY_ON_MODEL_ERRORS
+            and alt
+            and alt != settings.model
+            and _os.environ.get("KG_AI_NO_FALLBACK") != "1"
+        ):
+            # 模型被地区限制/免费额度取消/下架：自动换内置可用模型重试一次，避免用户卡死
+            log.warning("ai model fallback: %s -> %s（%s）", settings.model, alt, err.code)
+            data = await _once(alt)
+            data["__fallback_model"] = alt
+        else:
+            raise
 
     try:
         choice = data["choices"][0]
@@ -319,4 +374,8 @@ async def chat_json(
         if isinstance(refusal, str) and refusal.strip():
             raise AIError("refused", f"模型拒绝了这个请求：{refusal[:120]}", 502)
         raise AIError("empty_result", "AI 返回了空内容，请重试或换一个模型", 502)
-    return extract_json(content)
+    result = extract_json(content)
+    # 若发生过模型回退，标记实际回答的模型，供 /api/ai/test 提示用户改配置
+    if isinstance(result, dict) and data.get("__fallback_model"):
+        result["__fallback_model"] = data["__fallback_model"]
+    return result
