@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from typing import Dict, List, Optional
 
 from pydantic import ValidationError
@@ -64,8 +65,52 @@ def _domain_map(store) -> Dict[str, dict]:
     return {d["id"]: d for d in store.domains if d["id"] != "all"}
 
 
+def _name_tokens(name: str) -> set:
+    """把名称拆成检索用片段：中文取 2 字滑窗，英文取 3 字以上的词。"""
+    text = (name or "").strip()
+    toks = set()
+    han = "".join(re.findall(r"[一-鿿]", text))
+    if han:
+        if len(han) <= 2:
+            toks.add(han)
+        else:
+            toks.update(han[i : i + 2] for i in range(len(han) - 1))
+    for word in re.findall(r"[A-Za-z]{3,}", text):
+        toks.add(word.lower())
+    return toks
+
+
+def _match_score(node: dict, name: str, tokens: set) -> int:
+    """名称相关性打分：标题完全一致 > 标题包含 > 标签/正文出现。"""
+    title = node.get("title") or ""
+    english = node.get("englishName") or ""
+    tags = " ".join(node.get("tags") or [])
+    body = node.get("content") or ""
+    haystack = f"{title} {english} {tags} {body}"
+    score = 0
+    if name and title == name:
+        score += 100
+    if name and (name in title or (title and title in name)):
+        score += 40
+    for tok in tokens:
+        if tok in title:
+            score += 12
+        elif tok in english.lower():
+            score += 10
+        elif tok in tags:
+            score += 8
+        elif tok in haystack:
+            score += 3
+    return score
+
+
 def build_candidates(store, name: str, english_name: str, domain_id: Optional[str]) -> List[dict]:
-    """挑选有限候选：名称/英文名命中 → 同领域节点 → 命中节点的父级。"""
+    """按「名称」检索候选，而不是给一堆通用节点。
+
+    顺序：名称/英文名直接命中的节点 → 与名称字面相关（标题/标签/正文）的节点
+    → 这些节点所属领域的分支节点 → 其它分支节点补足。
+    这样模型看到的候选与用户输入的名称强相关，归属判断才准。
+    """
     seen: Dict[str, dict] = {}
 
     def push(node: Optional[dict]) -> None:
@@ -80,30 +125,65 @@ def build_candidates(store, name: str, english_name: str, domain_id: Optional[st
     if english_name:
         for node in store.search(english_name):
             push(node)
-    if domain_id:
-        for node in store.get_nodes(domain_id):
-            push(node)
-    for node in list(seen.values()):
-        if node.get("parentId"):
-            push(store.get_node(node["parentId"]))
 
-    # 新词条往往还没有领域/没有名称匹配 —— 此时把「分支节点」（已经有子节点的）
-    # 按子节点数从多到少补进候选，父级建议才有意义；有领域时只取同领域。
+    # 名称相关性排序（覆盖全库，不限领域）
+    tokens = _name_tokens(name) | _name_tokens(english_name)
+    scored = []
+    if name or tokens:
+        for node in store.nodes:
+            sc = _match_score(node, name.strip(), tokens)
+            if sc > 0:
+                scored.append((sc, node))
+        scored.sort(key=lambda x: (-x[0], x[1]["title"]))
+        matched_domains: List[str] = []
+        for _, node in scored[:24]:
+            push(node)
+            if node["domainId"] not in matched_domains:
+                matched_domains.append(node["domainId"])
+    else:
+        matched_domains = []
+
     children: Dict[str, int] = {}
     for node in store.nodes:
         pid = node.get("parentId")
         if pid:
             children[pid] = children.get(pid, 0) + 1
     branches = [n for n in store.nodes if n["id"] in children]
-    if domain_id:
-        same = [n for n in branches if n["domainId"] == domain_id]
-        if same:
-            branches = same
-    branches.sort(key=lambda n: (-children.get(n["id"], 0), n["title"]))
-    for node in branches:
+
+    # 命中节点所属领域的分支节点优先（同领域父级更可能有意义）
+    hint_domain = domain_id or (matched_domains[0] if matched_domains else None)
+    if hint_domain:
+        for node in sorted(branches, key=lambda n: (-children.get(n["id"], 0), n["title"])):
+            if node["domainId"] == hint_domain:
+                push(node)
+    for node in list(seen.values()):
+        if node.get("parentId"):
+            push(store.get_node(node["parentId"]))
+    for node in sorted(branches, key=lambda n: (-children.get(n["id"], 0), n["title"])):
         push(node)
     return list(seen.values())
 
+
+# 各领域一句话范围（写进提示词，边界概念才有依据可判：如 抗体 属医学还是生物学）
+DOMAIN_SCOPE = {
+    "natural-science": "物理、化学、生物、天文、地球、海洋、生态等基础科学",
+    "mathematics-logic": "数学、几何、代数、概率统计、数论、逻辑、计算思维",
+    "technology-engineering": "人工智能、计算机、软件、机器人、机械、电子、材料、能源、通信、航天",
+    "medicine-health": "人体结构与生理、疾病、药理、临床、营养、公共卫生、心理健康、运动健康",
+    "history-civilization": "世界史、中国史、古代文明、考古、历史人物与事件、文化遗产、战争史",
+    "humanities-arts": "哲学、文学、语言学、音乐、美术、电影、建筑艺术、设计、审美",
+    "society-politics": "社会学、政治学、法律、国际关系、教育、人类学、社会制度、公共治理",
+    "economics-business": "宏观经济、微观经济、金融、投资、货币、商业、企业管理、创业、营销",
+    "life-practice": "日常生活、饮食烹饪、农业、旅行、体育运动、户外、手工艺、实用技能、消费",
+}
+
+
+def _domain_lines(domains: Dict[str, dict]) -> str:
+    lines = []
+    for d in domains.values():
+        scope = DOMAIN_SCOPE.get(d["id"], "")
+        lines.append(f"- {d['id']} | {d['label']}" + (f" | {scope}" if scope else ""))
+    return chr(10).join(lines)
 
 def _candidate_lines(nodes: List[dict]) -> str:
     if not nodes:
@@ -123,7 +203,7 @@ async def suggest_placement(
     candidates = build_candidates(store, req.name, req.englishName, domain_id)
     candidate_ids = {n["id"] for n in candidates}
 
-    domain_lines = "\n".join(f"- {d['id']} | {d['label']}" for d in domains.values())
+    domain_lines = _domain_lines(domains)
     user = PLACEMENT_USER_TEMPLATE.format(
         name=req.name,
         english_name=req.englishName or "（无）",
@@ -157,7 +237,8 @@ async def suggest_placement(
         if node is None:
             warnings.append("推荐的父节点不在知识库中，已忽略")
             parent_id = None
-        elif parent_id not in candidate_ids:
+        elif parent_id not in candidate_ids and (picked_domain and node["domainId"] != picked_domain):
+            # 不在候选内但有明确证据属于同一领域时放行；领域不一致仍然拒绝
             warnings.append("推荐的父节点不在本次候选范围内，已忽略")
             parent_id = None
         elif picked_domain and node["domainId"] != picked_domain:
@@ -326,7 +407,7 @@ async def fill(store, req: FillRequest, settings: Optional[AISettings] = None) -
     candidates = build_candidates(store, req.name, req.englishName, domain_id)
     candidate_ids = {n["id"] for n in candidates}
 
-    domain_lines = "\n".join(f"- {d['id']} | {d['label']}" for d in domains.values())
+    domain_lines = _domain_lines(domains)
     keys: List[str] = []
     for f in wanted:
         keys.extend(FIELD_TO_KEYS[f])

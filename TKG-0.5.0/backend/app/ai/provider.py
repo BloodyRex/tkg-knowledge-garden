@@ -278,7 +278,18 @@ async def chat_json(
         payload["reasoning"] = {"enabled": False}
 
     log.info("ai request: provider=%s model=%s chars=%d", settings.provider, settings.model, len(user))
-    data = await asyncio.to_thread(_post_json, url, payload, settings.api_key, settings.timeout_s)
+    # 整体超时闸门：urllib 的 timeout 只管单次 socket 操作，慢速排队时能拖很久。
+    try:
+        data = await asyncio.wait_for(
+            asyncio.to_thread(_post_json, url, payload, settings.api_key, settings.timeout_s),
+            timeout=settings.timeout_s + 3,
+        )
+    except asyncio.TimeoutError:
+        raise AIError(
+            "timeout",
+            f"AI 超过 {settings.timeout_s:.0f} 秒没有返回（免费模型排队时常见）。可以再点一次，或在「AI 配置」换一个更快的模型。",
+            504,
+        )
 
     try:
         choice = data["choices"][0]

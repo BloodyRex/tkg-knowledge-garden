@@ -43,6 +43,7 @@ export default function AIAssistPanel(props: Props) {
   const [warnings, setWarnings] = useState<string[]>([])
   const [undo, setUndo] = useState<AIFieldPatch | null>(null)
   const [undoLabel, setUndoLabel] = useState('')
+  const [elapsed, setElapsed] = useState(0)
   const aiVersion = useStore((s) => s.aiVersion)
 
   useEffect(() => {
@@ -55,6 +56,16 @@ export default function AIAssistPanel(props: Props) {
       alive = false
     }
   }, [aiVersion])
+
+  useEffect(() => {
+    if (!busy) {
+      setElapsed(0)
+      return
+    }
+    const t0 = Date.now()
+    const id = window.setInterval(() => setElapsed(Math.round((Date.now() - t0) / 1000)), 1000)
+    return () => window.clearInterval(id)
+  }, [busy])
 
   const ready = !!status?.configured
   const hasName = props.name.trim().length > 0
@@ -124,6 +135,20 @@ export default function AIAssistPanel(props: Props) {
     }
   }
 
+  const hasAnything =
+    !!props.englishName.trim() || !!props.content.trim() || snapshot.tags.length > 0 || props.relations.length > 0 || !!props.parentId
+
+  const clearAll = () => {
+    if (!window.confirm('清空填写的内容（英文名、标签、关联、父级、简介）？名称与领域会保留，清空后可以撤销。')) return
+    const before = snapshot
+    props.onApply({ englishName: '', tags: [], relations: [], content: '', parentId: null })
+    setUndo(before)
+    setUndoLabel('一键清空')
+    setNote('已清空：英文名、标签、关联、父级、简介')
+    setWarnings([])
+    setError('')
+  }
+
   const row = 'flex items-start gap-2 py-1.5 border-b border-sky-200/50 dark:border-sky-900/40 last:border-0'
   const btn =
     'px-2 py-0.5 text-[10px] border border-sky-300 dark:border-sky-800 rounded-sm cursor-pointer whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed'
@@ -147,15 +172,26 @@ export default function AIAssistPanel(props: Props) {
             {ready ? `${status?.provider} · ${status?.model}` : '未配置'}
           </span>
         </div>
-        <button
-          type="button"
-          onClick={() => void run(ALL_FIELDS, 'all', '一键补全')}
-          disabled={!canRun}
-          title={!hasName ? '请先填写词条名称' : '一次补齐领域/父级/关联/标签/英文名/简介'}
-          className="px-2.5 py-1 text-[11px] font-medium bg-sky-700 text-white rounded-sm hover:bg-sky-600 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-        >
-          {busy === 'all' ? 'AI 处理中…' : '⚡ 一键补全'}
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={clearAll}
+            disabled={!hasAnything || !!busy}
+            title="清空 AI 可填的字段（名称与领域保留），可撤销"
+            className="px-2 py-1 text-[11px] border border-zinc-300 dark:border-zinc-600 text-zinc-600 dark:text-zinc-300 rounded-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            一键清空
+          </button>
+          <button
+            type="button"
+            onClick={() => void run(ALL_FIELDS, 'all', '一键补全')}
+            disabled={!canRun}
+            title={!hasName ? '请先填写词条名称' : '依据名称一次补齐领域/父级/关联/标签/英文名/简介'}
+            className="px-2.5 py-1 text-[11px] font-medium bg-sky-700 text-white rounded-sm hover:bg-sky-600 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            {busy === 'all' ? `AI 处理中… ${elapsed}s` : '⚡ 一键补全'}
+          </button>
+        </div>
       </header>
 
       {!ready && (
@@ -170,7 +206,7 @@ export default function AIAssistPanel(props: Props) {
           </button>
         </p>
       )}
-      {ready && !hasName && <p className="text-[11px] text-zinc-500">先填「名称」，AI 才能判断归属与内容。</p>}
+      {ready && !hasName && <p className="text-[11px] text-zinc-500">AI 完全依据「名称」判断领域与内容，先填名称再点按钮。</p>}
 
       <div className="pt-1">
         <div className={row}>
@@ -197,7 +233,7 @@ export default function AIAssistPanel(props: Props) {
             {props.relations.length ? ` · 关联 ${props.relations.length}` : ''}
           </span>
           <button type="button" onClick={() => void run(OWN_FIELDS, 'own', '归属')} disabled={!canRun} className={btn}>
-            {busy === 'own' ? '…' : '定归属'}
+            {busy === 'own' ? `${elapsed}s` : '定归属'}
           </button>
         </div>
 
