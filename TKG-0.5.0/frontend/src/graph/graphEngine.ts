@@ -131,7 +131,10 @@ const LABEL_ROOM = 58
 // flattened by RY_RATIO, so the step is enforced on the *minor* axis and divided
 // back out. Children must read as "outside their parent", never as a neighbour.
 const RADIAL_STEP = 40
-const RY_RATIO = 0.88
+// 1.0 = 正圆。上一版用 0.88 把簇压成椭圆，结果「屏幕上的实际距离」不再等于层级
+// 半径：一个 90° 方向的三级节点（0.88r）可能比水平方向的二级节点更靠近中心，
+// 层级在视觉上就混了。既然要求以「到中心的实际距离」判定层级，就不能再压扁。
+const RY_RATIO = 1
 // Ring 0 also keeps clear of the hub: hub radius + node radius + air.
 const RING0_CLEARANCE = HUB_R + 39
 // A cell never gets smaller than this, even when its domain is nearly empty.
@@ -203,8 +206,12 @@ interface TreeNode {
 // （上一版 40px，实测 2 对父子标签重叠）。
 const RADIAL_BASE = 40
 // 分支外扩：offset = min(OFFSET_CAP, OFFSET_PER_LOG * log2(leaves))
-const OFFSET_PER_LOG = 7
-const OFFSET_CAP = 26
+//
+// 关键约束：外扩量必须小于层间距，否则「大分支的一级节点」会被推到「小分支的
+// 二级节点」外侧 —— 上一版 RADIAL_BASE=40 而累计外扩上限 39，两个层级实际只差
+// 1px，实测已经出现径向交错。现在外扩封顶 18，层间距 40，最小间隔 22px。
+const OFFSET_PER_LOG = 6
+const OFFSET_CAP = 18
 // 单轮迭代里，一层半径最多比基础值多长这么多（防止一对过近的兄弟把整层撑爆）
 const LEVEL_GROWTH_CAP = 22
 // 角度松弛：迭代次数、父子牵引、扇形对中、扇区允许外扩比例
@@ -256,7 +263,7 @@ function branchOffsets(tree: TreeNode[]): Map<string, number> {
   const out = new Map<string, number>()
   const step = (t: TreeNode, inherited: number) => {
     const push = t.leaves > 1 ? Math.min(OFFSET_CAP, OFFSET_PER_LOG * Math.log2(t.leaves)) : 0
-    const total = Math.min(inherited + push, OFFSET_CAP * 1.5)
+    const total = Math.min(inherited + push, OFFSET_CAP)
     out.set(t.node.id, total)
     t.children.forEach((c) => step(c, total))
   }
@@ -315,6 +322,7 @@ function levelRadii(
     const fromGap = ring.length > 1 && minGap > 1e-4 ? arcUnit / minGap : 0
     const previous = d === 0 ? 0 : radii[d - 1] + RADIAL_BASE
     const floor = d === 0 ? RING0_CLEARANCE : previous
+    // floor 永远生效：拥挤只能把这一层往外推，绝不能让它退回上一层的内侧。
     radii.push(Math.max(floor, Math.min(fromGap, floor + LEVEL_GROWTH_CAP)))
   }
   return radii

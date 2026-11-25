@@ -339,6 +339,8 @@ export class GraphAdapter {
   private lastPhys = 0
   private idleFrames = 0
   private maxStep = 0
+  private baseR = new Map<string, number>() // nodeId → 该节点所属层级的基准半径
+  private hubOf = new Map<string, Vec>() // nodeId → 所属领域 Hub 的位置
   private settleEndAt = 0
   private breatheScale = 1
   private physStart = 0
@@ -821,6 +823,7 @@ export class GraphAdapter {
           borderWidth,
           borderColor,
           opacity,
+          depth: n.depth,
           labelSize: tier === 0 ? 11 : tier === 1 ? 9.5 : tier === 2 ? 8.5 : 7.5,
           labelWeight: tier <= 1 ? 700 : tier <= 2 ? 500 : 400,
           labelSide: n.labelSide ?? 'bottom',
@@ -873,6 +876,18 @@ export class GraphAdapter {
           baseOpacity,
         },
       })
+    }
+
+    // 层级径向带：记下每个节点「应该在」的半径（引擎坐标到本域 Hub 的距离）。
+    // 力学只能在这个半径附近 ±TOL 内活动，越界即被拉回 —— 层级优先于弹簧。
+    this.baseR.clear()
+    this.hubOf.clear()
+    const hubById = new Map(spec.hubs.map((h) => [h.domainId, h]))
+    for (const n of spec.nodes) {
+      const hub = hubById.get(n.domainId)
+      if (!hub) continue
+      this.hubOf.set(n.id, { x: hub.x, y: hub.y })
+      this.baseR.set(n.id, Math.hypot(n.x - hub.x, n.y - hub.y))
     }
 
     // Incremental reconciliation: surviving elements are updated in place
@@ -1058,7 +1073,9 @@ export class GraphAdapter {
     // 重叠修正直接改坐标（不经过速度），所以它也是一次"还在动"的信号：
     // 否则拖动后把节点丢进拥挤区，力学判稳了、修正却还在推，图谱会带着错位停住。
     const separated = this.separateOverlaps(ids)
-    if (moving || separated) this.idleFrames = 0
+    // 最高优先级：先修重叠（同层拥挤），再把所有人拉回自己的径向带（层级）。
+    const banded = this.enforceRadialBands(ids)
+    if (moving || separated || banded) this.idleFrames = 0
     else this.idleFrames++
     // 只有"连续 N 帧不动"才算收敛；时间上限纯粹是保险丝（防抖不收敛）。
     if (this.idleFrames >= IDLE_MAX_FRAMES || performance.now() - this.physStart > MAX_SETTLE_MS) {
@@ -1068,6 +1085,59 @@ export class GraphAdapter {
 
   // Hard no-overlap constraint, expressed in radii: two circles may never be
   // closer than rA + rB + a few px of air, no matter what the springs want.
+  // 层级径向带投影 —— 层级优先原则的执行点。
+  //
+  // 弹簧、父子牵引、全局引力、重叠修正都可能把节点推离自己的层；每轮力学之后
+  // 把半径夹回 baseR ± RADIAL_BAND_TOL，层级顺序就永远成立，而切向仍然自由，
+  // 所以「同一层内自然分布」不受影响。
+  private RADIAL_BAND_TOL = 11
+
+  private enforceRadialBands(ids: string[]): boolean {
+    if (!this.baseR.size) return false
+    let corrected = false
+    for (const id of ids) {
+      if (id === this.dragging) continue // 拖拽中的节点跟随指针，松手后再归位
+      const base = this.baseR.get(id)
+      const hub = this.hubOf.get(id)
+      const pos = this.simPos.get(id)
+      if (base === undefined || !hub || !pos) continue
+      const dx = pos.x - hub.x
+      const dy = pos.y - hub.y
+      const r = Math.hypot(dx, dy)
+      if (r < 1e-3) continue
+      const lo = base - this.RADIAL_BAND_TOL
+      const hi = base + this.RADIAL_BAND_TOL
+      if (r >= lo && r <= hi) continue
+      const target = Math.min(hi, Math.max(lo, r))
+      const k = target / r
+      pos.x = hub.x + dx * k
+      pos.y = hub.y + dy * k
+      this.maxStep = Math.max(this.maxStep, Math.abs(r - target) * 0.5)
+      corrected = true
+    }
+    return corrected
+  }
+
+  // 供自动化验收：按 领域 × 层级 汇总实际径向距离。
+  auditLevels(): Record<string, Record<string, { min: number; max: number; n: number }>> {
+    const out: Record<string, Record<string, { min: number; max: number; n: number }>> = {}
+    this.cy.nodes('[kind="node"]').forEach((n) => {
+      const id = n.id()
+      const hub = this.hubOf.get(id)
+      if (!hub) return
+      const p = n.position()
+      const r = Math.hypot(p.x - hub.x, p.y - hub.y)
+      const d = String(n.data('depth') ?? 0)
+      const dom = String(n.data('domainId'))
+      const domEntry = (out[dom] = out[dom] || {})
+      const levelEntry = (domEntry[d] = domEntry[d] || { min: Infinity, max: -Infinity, n: 0 })
+      levelEntry.min = Math.min(levelEntry.min, r)
+      levelEntry.max = Math.max(levelEntry.max, r)
+      levelEntry.n += 1
+    })
+    return out
+  }
+
   private separateOverlaps(ids: string[]): boolean {
     const radiusOf = (id: string) => this.radius.get(id) ?? MIN_NODE_RADIUS
     const slack = Math.min(this.physCfg.gap, 8)
