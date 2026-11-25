@@ -1,0 +1,110 @@
+[
+  {
+    "id": "n-nervous-system",
+    "title": "神经系统",
+    "en": "Nervous System",
+    "parent": null,
+    "tags": ["神经科学", "人体结构"],
+    "relations": ["n-memory", "n-neural-network", "n-sleep"],
+    "content": "神经系统由中枢（脑与脊髓）和周围神经组成，用神经元以电信号与突触化学传递处理信息，控制感觉、运动与内脏活动。人脑约有八百多亿个神经元，决定功能的主要是连接方式而不是数量。它既是记忆、情绪与意识的物质基础，也是神经系统疾病的作用部位。"
+  },
+  {
+    "id": "n-memory",
+    "title": "海马体与记忆",
+    "en": "Hippocampus and Memory",
+    "parent": "n-nervous-system",
+    "tags": ["神经科学", "认知心理学"],
+    "relations": ["n-nervous-system", "n-sleep", "n-cognitive-bias"],
+    "content": "海马体是位于颞叶内侧的结构，对情景记忆的形成与空间定位至关重要。它把短期经验整合进长期记忆，并在睡眠中通过反复「重放」参与巩固。著名患者 H.M. 在双侧海马被切除后无法形成新的长期记忆，却仍能学会新的动作技能，这说明记忆并非单一系统。"
+  },
+  {
+    "id": "n-cognitive-bias",
+    "title": "认知偏差",
+    "en": "Cognitive Bias",
+    "parent": null,
+    "tags": ["行为心理学", "决策分析"],
+    "relations": ["n-memory", "n-statistics", "n-agent", "n-game-theory"],
+    "content": "认知偏差指人在判断与决策中系统性偏离规范结论的思维倾向，如锚定效应、确认偏误与可得性启发。它们不是偶发的失误，而是大脑在信息有限、时间紧迫时走的捷径，代价是可预测的错误。与其指望消除偏差，更现实的做法是设计流程与外部检查来对冲它。"
+  },
+  {
+    "id": "n-immune-system",
+    "title": "免疫系统",
+    "en": "Immune System",
+    "parent": null,
+    "tags": ["免疫学", "人体结构"],
+    "relations": ["n-vaccine", "n-microbiome", "n-cancer", "n-sleep"],
+    "content": "免疫系统由免疫器官、免疫细胞与分子组成，负责区分「自我」与「非我」，清除病原体与异常细胞。它包含反应迅速但无特异性的先天免疫，以及针对特定抗原、能够形成记忆的适应性免疫。免疫反应过强或错误指向自身组织，分别会导致过敏与自身免疫疾病。"
+  },
+  {
+    "id": "n-vaccine",
+    "title": "疫苗",
+    "en": "Vaccine",
+    "parent": "n-immune-system",
+    "tags": ["免疫学", "公共卫生"],
+    "relations": ["n-immune-system", "n-epidemiology", "n-microbiome"],
+    "content": "疫苗通过向人体提供抗原信息（灭活病原、片段蛋白或核酸指令），在不引起疾病的前提下训练适应性免疫并留下记忆细胞。当人群中接种比例足够高时，传播链会被打断，从而间接保护无法接种的人。它的实际效果取决于病原的变异速度与接种覆盖率。"
+  },
+  {
+    "id": "n-metabolism",
+    "title": "代谢",
+    "en": "Metabolism",
+    "parent": null,
+    "tags": ["生理学", "能量"],
+    "relations": ["n-nutrition", "n-fatty-acid", "n-exercise-training"],
+    "content": "代谢是生物体内全部化学反应的总和，包括分解物质获取能量的分解代谢与合成物质的合成代谢。ATP 作为通用能量货币在两者之间转移能量，酶则决定这些反应能否在体温条件下进行。基础代谢率受体重、肌肉量与遗传影响，是能量平衡与体重管理的核心变量。"
+  },
+  {
+    "id": "n-nutrition",
+    "title": "营养与健康",
+    "en": "Nutrition and Health",
+    "parent": "n-metabolism",
+    "tags": ["营养学", "公共卫生"],
+    "relations": ["n-metabolism", "n-fatty-acid", "n-trans-fat", "n-microbiome", "n-food-science"],
+    "content": "营养学研究人体如何从食物获得能量与必需营养素，包括蛋白质、脂类、碳水化合物、维生素、矿物质与水。健康饮食的核心是总量与结构的长期平衡，而不是某一种「超级食物」。营养研究的难点在于效应缓慢、混杂因素极多，结论常被媒体简化成片面口号。"
+  },
+  {
+    "id": "n-microbiome",
+    "title": "微生物组",
+    "en": "Microbiome",
+    "parent": null,
+    "tags": ["微生物学", "肠道菌群"],
+    "relations": ["n-immune-system", "n-nutrition", "n-fermentation"],
+    "content": "微生物组指共生在人体表面与体内的细菌、古菌、真菌与病毒群落，其中肠道菌群数量最多。它们帮助分解部分膳食纤维、合成某些维生素，并与免疫系统持续「对话」以训练其耐受性。菌群组成受饮食、药物与年龄影响，与多种疾病相关，但因果关系常常难以确证。"
+  },
+  {
+    "id": "n-cardiovascular",
+    "title": "心血管系统",
+    "en": "Cardiovascular System",
+    "parent": null,
+    "tags": ["生理学", "循环系统"],
+    "relations": ["n-trans-fat", "n-exercise-training", "n-nutrition", "n-sleep"],
+    "content": "心血管系统由心脏、血管与血液组成，负责输送氧气与营养物质并带走代谢废物。动脉粥样硬化是脂质在血管壁沉积、引发慢性炎症与斑块形成的过程，也是心肌梗死与脑卒中的共同基础。血压、血脂、血糖与吸烟是评估心血管风险的主要指标。"
+  },
+  {
+    "id": "n-cancer",
+    "title": "癌症",
+    "en": "Cancer",
+    "parent": null,
+    "tags": ["肿瘤学", "疾病"],
+    "relations": ["n-immune-system", "n-dna", "n-epidemiology"],
+    "content": "癌症是细胞在基因层面不断积累突变后失控增殖、并能侵袭与转移的疾病总称。它通常需要多个关键通路同时改变（增殖、凋亡、血管生成、DNA 修复），因此从暴露到发病往往有很长的潜伏期。治疗手段包括手术、放疗、化疗与靶向、免疫治疗，选择取决于分型与分期。"
+  },
+  {
+    "id": "n-sleep",
+    "title": "睡眠",
+    "en": "Sleep",
+    "parent": null,
+    "tags": ["生理学", "健康"],
+    "relations": ["n-memory", "n-nervous-system", "n-immune-system", "n-cardiovascular"],
+    "content": "睡眠是周期性的、可逆的意识降低状态，由昼夜节律与睡眠压力共同调节。它包含快速眼动与非快速眼动多个阶段，深睡阶段对体力恢复与记忆巩固尤为关键。长期睡眠不足与代谢、免疫及情绪问题相关；咖啡因通过阻断腺苷受体推迟睡意，酒精则会破坏睡眠结构。"
+  },
+  {
+    "id": "n-epidemiology",
+    "title": "流行病学",
+    "en": "Epidemiology",
+    "parent": null,
+    "tags": ["公共卫生", "统计"],
+    "relations": ["n-statistics", "n-vaccine", "n-cancer", "n-public-policy"],
+    "content": "流行病学研究疾病在人群中的分布及其决定因素，核心指标包括发病率、患病率与基本传染数。它依靠队列研究、病例对照与随机对照试验来推断关联与因果，并据此评估干预措施的效果。它的结论以人群为对象，不能直接套用到某一个具体的人身上。"
+  }
+]

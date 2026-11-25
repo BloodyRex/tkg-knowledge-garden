@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (matches the 0.1 prototype's html.dark toggle). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --kg-ink: #202321;
+  --kg-muted: #747a75;
+  --kg-line: #c9cbc2;
+  --kg-paper: #f2f0e8;
+  --kg-green: #087f5b;
+  --kg-blue: #2457c5;
+  --kg-ochre: #e0a000;
+  --kg-violet: #7441a6;
+  --kg-coral: #d9485f;
+  --kg-black: #171916;
+  --kg-red: #e23d28;
+  --kg-yellow: #f2c230;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--kg-paper);
+  color: var(--kg-ink);
+  font-family: 'DM Sans', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background: #171a18;
+  color: #f0f0e9;
+}
+
+/* Graph canvas — ported from 0.1: paper bg + 32px dot grid + left accent stripe. */
+.kg-canvas {
+  background-color: #f8f7f1;
+  background-image:
+    linear-gradient(rgba(216, 216, 207, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(216, 216, 207, 0.3) 1px, transparent 1px);
+  background-size: 32px 32px;
+  border-color: #bfc2b8;
+}
+.dark .kg-canvas {
+  background-color: #1d211e;
+  background-image:
+    linear-gradient(rgba(216, 216, 207, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(216, 216, 207, 0.14) 1px, transparent 1px);
+  border-color: #3a403b;
+}
+
+.kg-canvas::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 7px;
+  height: 100%;
+  /* Nine equal bands, one per 0.5 domain, in domains.json order. */
+  background: linear-gradient(
+    to bottom,
+    #0f8a5f 0 11.11%,
+    #1f7fa6 11.11% 22.22%,
+    #2457c5 22.22% 33.33%,
+    #c43e5e 33.33% 44.44%,
+    #d9a404 44.44% 55.55%,
+    #7b45b5 55.55% 66.66%,
+    #8c4a2f 66.66% 77.77%,
+    #6e8b1f 77.77% 88.88%,
+    #b8558c 88.88% 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Scrollbar hygiene for drawers. */
+.kg-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.kg-scroll::-webkit-scrollbar-thumb {
+  background: #c9cbc2;
+  border-radius: 3px;
+}
+.dark .kg-scroll::-webkit-scrollbar-thumb {
+  background: #3a403b;
+}

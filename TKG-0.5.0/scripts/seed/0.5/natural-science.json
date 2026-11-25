@@ -1,0 +1,227 @@
+[
+  {
+    "id": "n-evolution",
+    "title": "生物演化",
+    "en": "Evolution",
+    "parent": null,
+    "tags": ["演化生物学", "自然选择"],
+    "relations": ["n-complex-life", "n-cell", "n-dna"],
+    "content": "生物演化是指种群的可遗传特征在世代之间发生改变的过程，自然选择、突变、基因漂移与迁移是它的主要机制。它解释了物种多样性与适应性从何而来，也是把遗传学、生态学与古生物学连成一体的核心框架。需要与「个体一生中的变化」区分：演化发生在种群层面，时间尺度通常远长于个体寿命。"
+  },
+  {
+    "id": "n-complex-life",
+    "title": "复杂生命的演化",
+    "en": "Evolution of Complex Life",
+    "parent": "n-evolution",
+    "tags": ["生命史", "古生物学"],
+    "relations": ["n-evolution", "n-cell"],
+    "content": "指从单细胞生物到多细胞生物的跃迁：细胞黏附、细胞间信号与程序性死亡等机制让细胞聚合成有组织的个体。多细胞化在生命史上独立出现过多次，埃迪卡拉纪与寒武纪的化石记录见证了体形与器官的快速分化。它把「细胞」这一层与「器官、个体」这一层连接起来，是理解身体如何形成的关键。"
+  },
+  {
+    "id": "n-cell",
+    "title": "细胞",
+    "en": "Cell",
+    "parent": "n-complex-life",
+    "tags": ["细胞生物学", "生命基础"],
+    "relations": ["n-complex-life", "n-dna", "n-chloroplast"],
+    "content": "细胞是生命的基本结构与功能单位，由细胞膜、细胞质与遗传物质构成，能独立完成代谢、生长与繁殖。原核细胞没有细胞核，真核细胞则用膜把不同的反应分隔在各自区域里。地球上所有已知生命都由细胞组成；病毒不具备完整的细胞结构，因此通常不被算作细胞生物。"
+  },
+  {
+    "id": "n-dna",
+    "title": "DNA",
+    "en": "DNA",
+    "parent": "n-cell",
+    "tags": ["分子生物学", "遗传"],
+    "relations": ["n-cell", "n-evolution", "n-information-theory"],
+    "content": "DNA 是脱氧核糖核酸，用四种碱基的排列顺序储存遗传信息，双螺旋结构使复制与转录可以依靠碱基互补配对进行。它决定了蛋白质的氨基酸序列，从而影响性状，并通过突变与重组为演化提供原材料。序列比较还成为研究物种亲缘关系与人类迁徙历史的重要工具。"
+  },
+  {
+    "id": "n-photosynthesis",
+    "title": "光合作用",
+    "en": "Photosynthesis",
+    "parent": null,
+    "tags": ["生物学", "能量代谢"],
+    "relations": ["n-carbon-cycle", "n-chemosynthesis", "n-chlorophyll", "n-chloroplast", "n-children-media"],
+    "content": "绿色植物与部分微生物利用光能，将二氧化碳和水转化为有机物并释放氧气的核心生化过程。它把太阳能固定成化学能，是几乎所有食物链的起点，也是大气中氧气的主要来源。整个过程可分为依赖光的反应与固定碳的反应两步：前者在类囊体膜上完成，后者在基质中进行。"
+  },
+  {
+    "id": "n-chloroplast",
+    "title": "叶绿体",
+    "en": "Chloroplast",
+    "parent": "n-photosynthesis",
+    "tags": ["细胞生物学", "植物学"],
+    "relations": ["n-photosynthesis", "n-chlorophyll", "n-cell"],
+    "content": "叶绿体是植物与藻类细胞中进行光合作用的细胞器，内部由类囊体堆叠成的基粒负责光反应，基质中分布着固定二氧化碳的酶。它拥有自己的环状 DNA 与核糖体，按内共生学说源自被宿主细胞吞入的蓝细菌。这一来源解释了为什么叶绿体的分裂与部分基因表达能独立于细胞核。"
+  },
+  {
+    "id": "n-chlorophyll",
+    "title": "叶绿素",
+    "en": "Chlorophyll",
+    "parent": "n-chloroplast",
+    "tags": ["光合色素", "植物学"],
+    "relations": ["n-chloroplast", "n-photosynthesis", "n-electromagnetism"],
+    "content": "叶绿素是吸收光能的核心色素，主要吸收蓝紫光与红光，对绿光吸收较少，因此含叶绿素的组织多呈绿色。被吸收的光子激发电子，驱动光反应中的电子传递链，最终生成 ATP 与 NADPH 供固定碳使用。不同类群的生物拥有结构略有差异的叶绿素，以适应水下等特殊的光环境。"
+  },
+  {
+    "id": "n-deep-sea",
+    "title": "深海生态系统",
+    "en": "Deep-sea Ecosystem",
+    "parent": null,
+    "tags": ["海洋生物学", "深海探索"],
+    "relations": ["n-hydrothermal", "n-chemosynthesis", "n-climate"],
+    "content": "深海生态系统指水深约两百米以下、几乎无光环境中的生物群落，包括深海平原、海沟与热液区。由于无法进行光合作用，这里的食物主要来自上层沉降的有机碎屑，或由化能合成微生物就地生产。生物普遍依赖低代谢率、生物发光与耐高压的生理机制生存。"
+  },
+  {
+    "id": "n-hydrothermal",
+    "title": "深海热液喷口",
+    "en": "Hydrothermal Vent",
+    "parent": "n-deep-sea",
+    "tags": ["化能合成", "海洋地质"],
+    "relations": ["n-deep-sea", "n-chemosynthesis", "n-plate-tectonics"],
+    "content": "深海热液喷口是海水渗入洋壳、被岩浆加热后喷出的位置，喷出流体富含硫化氢、甲烷与金属离子，温度可达数百度。喷口周围化能合成微生物繁盛，进而支撑管虫、盲虾等独特群落。1977 年的发现改变了「生命能量最终来自阳光」的常识，也为地外生命研究提供了类比对象。"
+  },
+  {
+    "id": "n-chemosynthesis",
+    "title": "化能合成",
+    "en": "Chemosynthesis",
+    "parent": "n-hydrothermal",
+    "tags": ["微生物", "能量代谢"],
+    "relations": ["n-hydrothermal", "n-photosynthesis", "n-microbiome"],
+    "content": "化能合成是生物利用无机物氧化释放的化学能，把二氧化碳固定为有机物的过程，常见于硫细菌、硝化细菌与产甲烷菌。它与光合作用并列，是生态系统另一条能量入口。深海热液区与陆地洞穴中的化能合成群落说明，阳光并不是生命存在的必要条件。"
+  },
+  {
+    "id": "n-ecosystem",
+    "title": "生态系统",
+    "en": "Ecosystem",
+    "parent": null,
+    "tags": ["生态学", "系统科学"],
+    "relations": ["n-carbon-cycle", "n-climate", "n-evolution"],
+    "content": "生态系统是生物群落与其非生物环境相互作用形成的功能整体，能量在其中单向流动、物质在其中循环。生产者、消费者与分解者的分工，决定了系统面对扰动时的稳定性与恢复能力。生态系统的边界由研究目的划定，可以是一个水洼或一片森林，也可以是整个生物圈。"
+  },
+  {
+    "id": "n-carbon-cycle",
+    "title": "碳循环",
+    "en": "Carbon Cycle",
+    "parent": "n-ecosystem",
+    "tags": ["生态学", "地球系统"],
+    "relations": ["n-ecosystem", "n-photosynthesis", "n-climate", "n-industrial-revolution"],
+    "content": "碳循环是碳在岩石圈、海洋、大气与生物体之间迁移的过程，包括光合作用固定、呼吸与分解释放、海洋溶解与沉积成岩等环节。它在不同时间尺度上同时运行：地质过程以百万年计，而人类燃烧化石燃料把埋藏亿年的碳在数百年内释放出来。这种错位正是当前气候变暖的直接原因。"
+  },
+  {
+    "id": "n-climate",
+    "title": "气候系统",
+    "en": "Climate System",
+    "parent": null,
+    "tags": ["地球科学", "气候变化"],
+    "relations": ["n-carbon-cycle", "n-ecosystem", "n-entropy", "n-sustainable-agriculture"],
+    "content": "气候系统由大气、海洋、陆地表面、冰雪与生物圈五个圈层组成，各圈层通过能量与水的交换相互耦合。气候是长期的统计特征，与逐日的天气不同：一次寒潮并不能否证变暖趋势。系统本身具有惯性，即使排放立即停止，温度也仍需一段时间才能稳定下来。"
+  },
+  {
+    "id": "n-atom",
+    "title": "原子",
+    "en": "Atom",
+    "parent": null,
+    "tags": ["化学", "物质结构"],
+    "relations": ["n-electromagnetism", "n-quantum-mechanics", "n-fatty-acid", "n-semiconductor"],
+    "content": "原子是化学变化中不可再分的基本粒子，由原子核与核外电子构成，质子数决定它属于哪种元素。电子的排布方式决定原子如何成键，从而决定物质的化学性质。同一元素不同中子数的变体称为同位素，放射性同位素常被用于年代测定与医学示踪。"
+  },
+  {
+    "id": "n-fatty-acid",
+    "title": "脂肪酸结构",
+    "en": "Fatty Acid",
+    "parent": "n-atom",
+    "tags": ["有机化学", "分子结构"],
+    "relations": ["n-atom", "n-unsaturated-fat", "n-nutrition"],
+    "content": "脂肪酸是由碳氢链与羧基构成的有机酸，链长与饱和程度决定其熔点以及在体内的行为。碳链全部由单键相连的是饱和脂肪酸，含有双键的是不饱和脂肪酸；双键的数量与位置影响分子能否紧密堆积。它既是甘油三酯与磷脂的组成部分，也是细胞膜结构的基础材料。"
+  },
+  {
+    "id": "n-unsaturated-fat",
+    "title": "不饱和脂肪酸",
+    "en": "Unsaturated Fatty Acid",
+    "parent": "n-fatty-acid",
+    "tags": ["脂质", "化学键"],
+    "relations": ["n-fatty-acid", "n-trans-fat", "n-nutrition"],
+    "content": "不饱和脂肪酸的碳链中含有一个或多个双键，双键让碳链产生弯折，分子无法紧密排列，因此熔点较低，常温下多为液态。天然存在的多为顺式构型，链在双键处向同侧弯折。按双键数量可分为单不饱和与多不饱和两类，其中亚油酸与α-亚麻酸是人体不能自身合成、必须从食物获取的必需脂肪酸。"
+  },
+  {
+    "id": "n-trans-fat",
+    "title": "反式脂肪酸",
+    "en": "Trans Fat",
+    "parent": "n-unsaturated-fat",
+    "tags": ["化学", "营养科学"],
+    "relations": ["n-unsaturated-fat", "n-cardiovascular", "n-nutrition"],
+    "content": "反式脂肪酸指碳链上至少有一个双键呈反式构型的不饱和脂肪酸，链形接近直线，可以像饱和脂肪一样紧密堆积。工业上对植物油做部分氢化会产生反式脂肪，反刍动物的制品中也有少量天然存在。它会升高低密度脂蛋白、降低高密度脂蛋白，因此多国已限制工业来源的使用。"
+  },
+  {
+    "id": "n-night-sky",
+    "title": "夜空与天体观测",
+    "en": "Night Sky Observation",
+    "parent": null,
+    "tags": ["天文学", "观测科学"],
+    "relations": ["n-solar-system", "n-solar-terms"],
+    "content": "夜空与天体观测指用肉眼或仪器记录日月星辰的位置、亮度与变化，是人类最早的系统性科学活动之一。长期积累的星表与天象记录，为历法制订、航海定位与天文学理论提供了第一手数据。现代观测已扩展到射电、红外与 X 射线等波段，把肉眼可见的星空扩展成全波段的宇宙。"
+  },
+  {
+    "id": "n-solar-system",
+    "title": "太阳系",
+    "en": "Solar System",
+    "parent": "n-night-sky",
+    "tags": ["天文学", "行星科学"],
+    "relations": ["n-night-sky", "n-galaxy", "n-plate-tectonics"],
+    "content": "太阳系由太阳、八颗行星、矮行星、卫星以及大量小行星与彗星组成，引力把它们约束在以太阳为中心的系统中。太阳占系统总质量的绝大部分，是地球能量与气候的根本来源。行星按成分分为类地行星与气态巨行星，而轨道的共面性与同向性提示它们起源于同一片原始星云。"
+  },
+  {
+    "id": "n-galaxy",
+    "title": "星系",
+    "en": "Galaxy",
+    "parent": "n-solar-system",
+    "tags": ["天文学", "宇宙结构"],
+    "relations": ["n-solar-system", "n-cosmic-web"],
+    "content": "星系是由恒星、气体、尘埃与暗物质在引力作用下形成的巨大系统，太阳位于银河系的一条旋臂附近。星系按形态大致分为旋涡、椭圆与不规则等类型，其质量绝大部分来自看不见的暗物质。星系并非静止不动：它们彼此并合、也彼此远离，后一种运动是宇宙膨胀的直接证据。"
+  },
+  {
+    "id": "n-cosmic-web",
+    "title": "宇宙网",
+    "en": "Cosmic Web",
+    "parent": "n-galaxy",
+    "tags": ["宇宙学", "大尺度结构"],
+    "relations": ["n-galaxy", "n-entropy"],
+    "content": "宇宙网是宇宙大尺度结构的表现形态：星系与星系团沿纤维状结构分布，纤维之间是巨大的空洞，节点处聚集着最密集的星系团。这一结构源于早期宇宙微小的密度涨落在引力作用下的不断放大。宇宙网的巡天观测与数值模拟相互印证，是检验宇宙学模型的关键证据之一。"
+  },
+  {
+    "id": "n-plate-tectonics",
+    "title": "板块构造",
+    "en": "Plate Tectonics",
+    "parent": null,
+    "tags": ["地质学", "地球科学"],
+    "relations": ["n-climate", "n-hydrothermal", "n-deep-sea"],
+    "content": "板块构造学说认为岩石圈被划分为若干刚性板块，它们在地幔对流的驱动下相互分离、碰撞或错动。地震、火山、山脉与海沟的分布大多可以用板块边界来解释，它把地表看似零散的地质现象统一进一个动力学框架。该学说在二十世纪六十年代整合了大陆漂移与海底扩张的证据后确立。"
+  },
+  {
+    "id": "n-electromagnetism",
+    "title": "电磁学",
+    "en": "Electromagnetism",
+    "parent": null,
+    "tags": ["物理学", "场论"],
+    "relations": ["n-quantum-mechanics", "n-semiconductor", "n-information-theory"],
+    "content": "电磁学研究电荷、电流与电磁场之间的相互作用，麦克斯韦方程组把电与磁统一为同一个场，并预言了电磁波的存在。光就是特定波段的电磁波，这一结论把光学纳入电磁理论。它支撑了电力、通信与电子技术的整个体系，也是理解物质微观结构的基础。"
+  },
+  {
+    "id": "n-quantum-mechanics",
+    "title": "量子力学",
+    "en": "Quantum Mechanics",
+    "parent": null,
+    "tags": ["物理学", "微观世界"],
+    "relations": ["n-entropy", "n-electromagnetism", "n-quantum-computing", "n-semiconductor"],
+    "content": "量子力学描述微观粒子的行为，核心特征包括能量量子化、波粒二象性以及测量会改变被测状态。薛定谔方程给出概率幅的演化规律，不确定性原理限定了共轭物理量能够同时达到的精度。它精确预言了原子光谱、化学键与半导体行为，是现代化学、材料科学与电子工业的理论基础。"
+  },
+  {
+    "id": "n-entropy",
+    "title": "熵",
+    "en": "Entropy",
+    "parent": null,
+    "tags": ["热力学", "信息论"],
+    "relations": ["n-quantum-mechanics", "n-information-theory", "n-climate"],
+    "content": "熵是衡量系统微观状态数目的物理量，热力学第二定律指出孤立系统的熵不会自发减少。它因此给出了时间的方向：热量自发从高温流向低温，而不会相反。信息论中的香农熵与热力学熵在数学形式上相通，都可以理解为对「不确定性或无序程度」的度量，这并非纯粹的巧合。"
+  }
+]
