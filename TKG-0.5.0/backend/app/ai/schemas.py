@@ -1,9 +1,10 @@
 """AI 相关的 Pydantic 模型：API 请求/响应 + 模型原始输出（不可信）。"""
 from __future__ import annotations
 
+import re
 from typing import List, Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 # --- 客户端 → 服务端 --------------------------------------------------------
@@ -139,3 +140,90 @@ class AIStatus(BaseModel):
     model: str
     base_url_host: str = ""
     message: str = ""
+
+
+FILL_FIELD_KEYS = ("domain", "parent", "relations", "tags", "englishName", "summary")
+
+
+class FillRequest(BaseModel):
+    """一键填充：只请求需要的字段，一次返回，减少往返。"""
+
+    name: str = Field(min_length=1, max_length=120)
+    englishName: str = Field(default="", max_length=200)
+    description: str = Field(default="", max_length=2000)
+    domainId: Optional[str] = None
+    parentId: Optional[str] = None
+    tags: List[str] = Field(default_factory=list, max_length=12)
+    fields: List[str] = Field(default_factory=list)
+    contextNodeIds: List[str] = Field(default_factory=list, max_length=8)
+
+
+class RawFill(BaseModel):
+    """模型输出（不可信）。这里对常见偏差做容错，避免因为格式小差异整次失败。"""
+
+    domainId: str = ""
+    parentId: Optional[str] = None
+    relations: List[RawRelation] = Field(default_factory=list)
+    tags: List[str] = Field(default_factory=list)
+    englishName: str = ""
+    summary: str = ""
+    why: str = ""
+
+    @field_validator("relations", mode="before")
+    @classmethod
+    def _coerce_relations(cls, v):
+        """接受 ["n-a"] / [{"id": "n-a"}] / {"id": "n-a"} 三种写法。"""
+        if isinstance(v, dict):
+            v = [v]
+        if not isinstance(v, list):
+            return []
+        out = []
+        for item in v:
+            if isinstance(item, str):
+                if item.strip():
+                    out.append({"id": item.strip()})
+            elif isinstance(item, dict):
+                rid = item.get("id") or item.get("nodeId") or item.get("node_id")
+                if isinstance(rid, str) and rid.strip():
+                    reason = item.get("reason") or item.get("why") or ""
+                    out.append({"id": rid.strip(), "reason": str(reason)})
+        return out
+
+    @field_validator("tags", mode="before")
+    @classmethod
+    def _coerce_tags(cls, v):
+        """接受 ["a","b"] 或 "a, b" 或 "a、b"。"""
+        if isinstance(v, str):
+            return [t.strip() for t in re.split(r"[,，、;；/|]", v) if t.strip()]
+        if isinstance(v, list):
+            return [str(x).strip() for x in v if str(x).strip()]
+        return []
+
+    @field_validator("domainId", "englishName", "summary", "why", mode="before")
+    @classmethod
+    def _coerce_text(cls, v):
+        return "" if v is None else (v if isinstance(v, str) else str(v))
+
+    @field_validator("parentId", mode="before")
+    @classmethod
+    def _coerce_parent(cls, v):
+        if v is None:
+            return None
+        text = str(v).strip()
+        return None if text in ("", "null", "None", "none", "-") else text
+
+
+class FillResult(BaseModel):
+    filled: List[str] = Field(default_factory=list)
+    domainId: Optional[str] = None
+    domainLabel: Optional[str] = None
+    parentId: Optional[str] = None
+    parentTitle: Optional[str] = None
+    relations: List[SuggestionOption] = Field(default_factory=list)
+    tags: List[str] = Field(default_factory=list)
+    englishName: str = ""
+    summary: str = ""
+    why: str = ""
+    warnings: List[str] = Field(default_factory=list)
+    provider: str = ""
+    model: str = ""

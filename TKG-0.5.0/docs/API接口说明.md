@@ -58,6 +58,7 @@
 |---|---|---|
 | GET | `/api/ai/status` | 是否已配置（不含密钥） |
 | POST | `/api/ai/placement` | 领域/父节点/横向关联建议，返回前已对照真实候选校验 |
+| POST | `/api/ai/fill` | 一键填充：`fields` 指定字段，一次返回领域/父级/关联/标签/英文名/简介 |
 | POST | `/api/ai/describe` | `generate` / `expand` / `refine` 描述草稿 |
 
 - 未配置或关闭 → `503`；鉴权失败/模型不存在/服务异常 → `502`；限流 → `429`；超时 → `504`。

@@ -13,7 +13,7 @@ import logging
 import socket
 import urllib.error
 import urllib.request
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 from .config import AISettings, chat_completions_url
 
@@ -227,8 +227,31 @@ def extract_json(text: str) -> Dict[str, Any]:
     return data
 
 
-async def chat_json(settings: AISettings, system: str, user: str) -> Dict[str, Any]:
-    """调用模型并返回解析后的 JSON 对象。"""
+def _message_text(message: Dict[str, Any]) -> str:
+    """兼容 content 为字符串 / 片段数组两种返回形态。"""
+    content = message.get("content")
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for part in content:
+            if isinstance(part, dict):
+                piece = part.get("text") or part.get("content")
+                if isinstance(piece, str):
+                    parts.append(piece)
+            elif isinstance(part, str):
+                parts.append(part)
+        return "".join(parts)
+    return ""
+
+
+async def chat_json(
+    settings: AISettings, system: str, user: str, max_tokens: Optional[int] = None
+) -> Dict[str, Any]:
+    """调用模型并返回解析后的 JSON 对象。
+
+    `max_tokens` 可按调用覆盖：一次性填多个字段时给多一点，单字段时给少一点（更快）。
+    """
     if not settings.enabled:
         raise AIError("disabled", "AI 功能已在配置中关闭（KG_AI_ENABLED=0）", 503)
     if not settings.configured:
@@ -244,16 +267,45 @@ async def chat_json(settings: AISettings, system: str, user: str) -> Dict[str, A
             {"role": "user", "content": user},
         ],
         "temperature": 0.2,
-        "max_tokens": settings.max_output_tokens,
+        "max_tokens": max_tokens or settings.max_output_tokens,
         "stream": False,
     }
+    # OpenRouter 上很多免费/推理模型会把额度全烧在思考过程上：显式关掉后
+    # 实测同一模型 8.1s/空内容 → 1.4s/正常内容。需要思考过程时设 KG_AI_REASONING=1。
+    import os as _os
+
+    if "openrouter.ai" in (settings.base_url or "") and _os.environ.get("KG_AI_REASONING", "0") not in ("1", "true", "yes"):
+        payload["reasoning"] = {"enabled": False}
+
     log.info("ai request: provider=%s model=%s chars=%d", settings.provider, settings.model, len(user))
     data = await asyncio.to_thread(_post_json, url, payload, settings.api_key, settings.timeout_s)
 
     try:
-        content = data["choices"][0]["message"]["content"]
+        choice = data["choices"][0]
+        message = choice["message"]
     except (KeyError, IndexError, TypeError) as e:
-        raise AIError("bad_response", "AI 响应结构异常（缺少 choices/message）", 502) from e
-    if not isinstance(content, str) or not content.strip():
-        raise AIError("bad_response", "AI 返回了空内容", 502)
+        reason = data.get("error", {}).get("message") if isinstance(data, dict) else None
+        raise AIError("bad_response", f"AI 响应结构异常（缺少 choices/message）{('：' + str(reason)[:120]) if reason else ''}", 502) from e
+
+    content = _message_text(message)
+    if not content.strip():
+        # 推理型模型会把 max_tokens 全部用在 reasoning 上，导致 content 为空
+        reasoning = message.get("reasoning") or message.get("reasoning_content") or ""
+        finish = choice.get("finish_reason") or ""
+        used = (data.get("usage") or {}).get("completion_tokens") or 0
+        if finish == "length" and reasoning:
+            raise AIError(
+                "truncated",
+                f"这个模型是推理型：{used} 个输出 token 全用在思考上，没有余量写结果。"
+                f"请在「AI 配置」把「最大输出」调到 4000 以上，或换一个非推理模型（如 deepseek-chat、gpt-4o-mini）。",
+                502,
+            )
+        if finish == "length":
+            raise AIError("truncated", f"输出被长度限制截断（finish_reason=length，已用 {used} token），请调大「最大输出」。", 502)
+        if reasoning:
+            raise AIError("empty_result", "模型只输出了思考过程，没有给出结果。请换非推理模型或调大「最大输出」。", 502)
+        refusal = message.get("refusal")
+        if isinstance(refusal, str) and refusal.strip():
+            raise AIError("refused", f"模型拒绝了这个请求：{refusal[:120]}", 502)
+        raise AIError("empty_result", "AI 返回了空内容，请重试或换一个模型", 502)
     return extract_json(content)

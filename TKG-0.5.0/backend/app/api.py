@@ -26,6 +26,8 @@ from .ai.schemas import (
     AITestResult,
     DescribeRequest,
     DescriptionDraft,
+    FillRequest,
+    FillResult,
     PlacementRequest,
     PlacementSuggestion,
 )
@@ -282,6 +284,15 @@ async def ai_placement(payload: PlacementRequest, request: Request) -> Placement
     """领域 / 父节点 / 横向关联建议。结果已对照真实候选校验。"""
     try:
         return await ai_service.suggest_placement(_store(request), payload)
+    except AIError as e:
+        raise HTTPException(status_code=e.status_code, detail=e.message)
+
+
+@router.post("/ai/fill", response_model=FillResult)
+async def ai_fill(payload: FillRequest, request: Request) -> FillResult:
+    """一键填充：一次请求补齐领域/父级/关联/标签/英文名/简介（只返回建议，不写库）。"""
+    try:
+        return await ai_service.fill(_store(request), payload)
     except AIError as e:
         raise HTTPException(status_code=e.status_code, detail=e.message)
 

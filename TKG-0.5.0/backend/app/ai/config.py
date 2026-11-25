@@ -45,7 +45,7 @@ PROVIDER_PRESETS: Dict[str, Dict[str, str]] = {
 }
 
 DEFAULT_TIMEOUT_S = 30.0
-DEFAULT_MAX_OUTPUT_TOKENS = 1200
+DEFAULT_MAX_OUTPUT_TOKENS = 2400  # 推理型模型会先消耗思考 token，额度太小会导致 content 为空
 DEFAULT_MAX_CONTEXT_CHARS = 6000
 
 
@@ -140,7 +140,7 @@ def example_env() -> str:
         "KG_AI_MODEL=",
         "KG_AI_API_KEY=sk-xxxx",
         "KG_AI_TIMEOUT_S=30",
-        "KG_AI_MAX_OUTPUT_TOKENS=1200",
+        "KG_AI_MAX_OUTPUT_TOKENS=2400",
         "KG_AI_MAX_CONTEXT_CHARS=6000",
     ]
     return "\n".join(lines) + "\n"

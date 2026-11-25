@@ -20,6 +20,7 @@ export default function AISettingsDialog() {
   const [model, setModel] = useState('')
   const [apiKey, setApiKey] = useState('')
   const [timeoutS, setTimeoutS] = useState('30')
+  const [maxOut, setMaxOut] = useState('2400')
   const [enabled, setEnabled] = useState(true)
   const [busy, setBusy] = useState<'' | 'save' | 'test'>('')
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err' | 'info'; text: string } | null>(null)
@@ -34,6 +35,7 @@ export default function AISettingsDialog() {
     setBaseUrl(v.base_url)
     setModel(v.model)
     setTimeoutS(String(v.timeout_s))
+    setMaxOut(String(v.max_output_tokens))
     setEnabled(v.enabled)
     setApiKey('')
     setModels([])
@@ -91,6 +93,7 @@ export default function AISettingsDialog() {
         // 留空 = 不修改已有密钥
         ...(apiKey.trim() ? { api_key: apiKey.trim() } : {}),
         timeout_s: Number(timeoutS) || 30,
+        max_output_tokens: Number(maxOut) || 2400,
       })
       apply(v)
       bumpAiConfig()
@@ -109,6 +112,7 @@ export default function AISettingsDialog() {
     model: model.trim(),
     ...(apiKey.trim() ? { api_key: apiKey.trim() } : {}),
     timeout_s: Number(timeoutS) || 30,
+    max_output_tokens: Number(maxOut) || 2400,
   })
 
   const test = async () => {
@@ -265,12 +269,22 @@ export default function AISettingsDialog() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 items-end">
+          <div className="grid grid-cols-3 gap-3 items-end">
             <div className="space-y-1">
               <span className={label}>请求超时（秒）</span>
               <input value={timeoutS} onChange={(e) => setTimeoutS(e.target.value)} inputMode="numeric" className={field} />
             </div>
-            <div className="flex items-center gap-2">
+            <div className="space-y-1">
+              <span className={label}>最大输出</span>
+              <input
+                value={maxOut}
+                onChange={(e) => setMaxOut(e.target.value)}
+                inputMode="numeric"
+                title="推理型模型会先花掉一部分额度在思考上，填太小会导致结果为空"
+                className={field}
+              />
+            </div>
+            <div className="flex items-center gap-2 col-span-1">
               <button
                 type="button"
                 onClick={test}

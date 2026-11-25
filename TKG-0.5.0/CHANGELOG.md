@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## Phase 4 补充 — AI 面板按字段一键填充（2026-11-25）
+
+- 新增 `POST /api/ai/fill`：按 `fields` 一次补齐领域/父级/关联/标签/英文名/简介，返回前逐项对真实数据校验
+- 前端面板重做为「字段行 + 固定按钮」：⚡一键补全 / 生成英文名 / 推荐标签 / 定归属 / 简介生成·补充·优化；
+  点完直接写入表单并给「撤销」
+- 修空内容：推理型模型把 max_tokens 烧在 reasoning 上 → OpenRouter 默认 `reasoning:{enabled:false}`（8.1s/空 → 1.4s/正常）；
+  `finish_reason=length`、`reasoning`、`refusal`、content 片段数组全部纳入判断与提示
+- 修结构校验：`RawFill` 容错 `relations:["id"]`、`tags:"a,b"`、`parentId:"null"` 等常见偏差
+- 修父级给不出：候选补充「分支节点」（按子节点数排序），父级只要求真实存在 + 同领域
+- 默认 `max_output_tokens` 1200 → 2400；「AI 配置」新增「最大输出」输入框
+- 新增 `tests/test_phase4_fill.py`（24 项）：全字段、按需字段、虚构/跨领域、标签去重、非 ASCII 英文名、截断、不写库
+
 ## Phase 4 补充 — 模型名下拉选择（2026-11-25）
 
 - 新增 `GET /api/ai/models`：OpenAI 兼容 `GET /models`，输出 `{id, name, context, free}`（去重/排序/免费识别）

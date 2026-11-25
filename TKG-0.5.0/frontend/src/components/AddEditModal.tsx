@@ -235,15 +235,22 @@ function ModalForm({ editingId }: { editingId: string | null }) {
             name={title}
             englishName={englishName}
             domainId={domainId}
-            content={content}
+            parentId={parentId}
             tags={tags}
-            onApplyDomain={(id) => {
-              setDomainId(id)
-              setParentId('') // 换领域后原父级可能跨领域，先清空交由用户/后端校验
+            relations={relations}
+            content={content}
+            onApply={(p) => {
+              if (p.domainId !== undefined && p.domainId !== null) {
+                setDomainId(p.domainId)
+                // 换领域后原父级可能跨领域：没有同时给出新父级就先清空
+                if (p.parentId === undefined) setParentId('')
+              }
+              if (p.parentId !== undefined) setParentId(p.parentId ?? '')
+              if (p.relations !== undefined) setRelations(p.relations)
+              if (p.tags !== undefined) setTags(p.tags.join(', '))
+              if (p.englishName !== undefined) setEnglishName(p.englishName)
+              if (p.content !== undefined) setContent(p.content)
             }}
-            onApplyParent={(id) => setParentId(id ?? '')}
-            onApplyRelations={(ids) => setRelations((prev) => Array.from(new Set([...prev, ...ids])))}
-            onApplyContent={(text) => setContent(text)}
           />
 
           <div className="flex items-center justify-end gap-2 pt-2">

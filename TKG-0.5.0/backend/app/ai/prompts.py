@@ -72,3 +72,28 @@ DESCRIBE_USER_TEMPLATE = """【任务】{task}
   "content": "150-600 字的正文，可用少量 Markdown（段落/短列表），不要标题层级",
   "notes": ["需要核实或存疑的点，最多 3 条；没有就给空数组"]
 }}"""
+
+
+# --- 一键填充（Phase 4 追加）：一次请求补齐多个字段 ------------------------
+FILL_SYSTEM = """你在为个人知识图谱新建词条，任务是直接把指定字段填好（只输出建议，不写任何数据）。
+硬规则：
+1. domainId 必须来自「可选领域」；parentId 与 relations 的 id 必须来自「候选节点」，否则填 null / 空数组，禁止编造。
+2. 父节点必须与 domainId 同领域；跨领域关系只能放进 relations。
+3. 只输出「需要的字段」里点名的键，不要输出其它键。
+4. 只输出一个 JSON 对象：不要解释、不要 markdown 代码块、不要前后缀。
+5. tags 给 2-5 个短词；englishName 用通用英文术语；summary 写 80-160 字中文，客观准确，不编造数字、结论与引用。
+6. why 用一句话（不超过 40 字）说明判断依据。"""
+
+FILL_USER_TEMPLATE = """【词条】名称：{name}｜英文名：{english_name}｜当前领域：{domain}｜已有简介：{description}｜已有标签：{tags}
+
+【需要的字段】{fields}
+
+【可选领域】（domainId | 中文名）
+{domains}
+
+【候选节点】（id | 标题 | 域 | 父级 | 摘要）
+{candidates}
+
+只输出这些键：{json_keys}
+示例（按需删减键）：
+{{"domainId":"natural-science","parentId":"n-bio","relations":[{{"id":"n-cell"}}],"tags":["细胞","能量代谢"],"englishName":"Mitochondrion","summary":"……","why":"……"}}"""

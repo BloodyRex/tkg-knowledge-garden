@@ -62,6 +62,29 @@ export interface AISettingsView {
   providers: { id: string; label: string; base_url: string; model: string }[]
 }
 
+export interface FillRelation {
+  id: string
+  title: string
+  domainId: string
+  reason: string
+}
+
+export interface FillResult {
+  filled: string[]
+  domainId: string | null
+  domainLabel: string | null
+  parentId: string | null
+  parentTitle: string | null
+  relations: FillRelation[]
+  tags: string[]
+  englishName: string
+  summary: string
+  why: string
+  warnings: string[]
+  provider: string
+  model: string
+}
+
 export interface AIModelInfo {
   id: string
   name: string
@@ -154,8 +177,18 @@ export const api = {
     api_key?: string
     clear_api_key?: boolean
     timeout_s?: number
+    max_output_tokens?: number
   }) => request<AISettingsView>('/ai/settings', { method: 'PUT', body: JSON.stringify(data) }),
   aiModels: () => request<AIModelsView>('/ai/models'),
+  aiFill: (data: {
+    name: string
+    englishName?: string
+    description?: string
+    domainId?: string | null
+    parentId?: string | null
+    tags?: string[]
+    fields: string[]
+  }) => request<FillResult>('/ai/fill', { method: 'POST', body: JSON.stringify(data) }),
   aiTest: (data?: {
     enabled?: boolean
     provider?: string
