@@ -30,6 +30,58 @@ class AIError(Exception):
         self.status_code = status_code
 
 
+def _upstream_reason(detail: str) -> str:
+    """从上游错误体里取一句可读原因，用于填空而不是整段抛给用户。"""
+    if not detail:
+        return ""
+    try:
+        data = json.loads(detail)
+        msg = data.get("error", {}).get("message") if isinstance(data, dict) else None
+        if not isinstance(msg, str):
+            msg = data.get("message") if isinstance(data, dict) else None
+        if isinstance(msg, str) and msg.strip():
+            clean = " ".join(msg.split())[:120]
+            return f" · {clean}"
+    except (json.JSONDecodeError, AttributeError):
+        pass
+    clean = " ".join(detail.split())[:100]
+    return f" · {clean}" if clean else ""
+
+
+def _probe_openrouter_key(settings: AISettings) -> Dict[str, Any]:
+    """OpenRouter 专用：GET /key 判断密钥类型。失败返回 {'__status': code} 或 {}。"""
+    base = settings.base_url.rstrip("/")
+    req = urllib.request.Request(f"{base}/key", method="GET")
+    req.add_header("Authorization", f"Bearer {settings.api_key}")
+    try:
+        with urllib.request.urlopen(req, timeout=min(settings.timeout_s, 15)) as resp:
+            data = json.loads(resp.read().decode("utf-8", "replace"))
+        return data.get("data", {}) if isinstance(data, dict) else {}
+    except urllib.error.HTTPError as e:
+        return {"__status": e.code}
+    except Exception:  # 网络问题等，静默
+        return {}
+
+
+def diagnose_auth(settings: AISettings) -> str:
+    """鉴权失败后的补充诊断。只对 OpenRouter 生效，其他厂商返回空串。"""
+    if "openrouter.ai" not in (settings.base_url or ""):
+        return ""
+    info = _probe_openrouter_key(settings)
+    status = info.get("__status")
+    if status:
+        return f"密钥校验接口返回 HTTP {status}：这个 Key 无效或已被撤销。"
+    if info.get("is_management_key") or info.get("is_provisioning_key"):
+        return (
+            "该 Key 是 OpenRouter 的「管理/配置密钥（provisioning key）」，"
+            "只能创建和管理其他密钥，不能调用推理接口。"
+            "请到 openrouter.ai/settings/keys 新建一个普通 API Key，再填到这里。"
+        )
+    if info:
+        return "Key 本身有效，但推理请求被拒绝：可能是余额不足、免费额度用尽、地区限制或内容策略限制。"
+    return ""
+
+
 def _post_json(url: str, payload: Dict[str, Any], api_key: str, timeout_s: float) -> Dict[str, Any]:
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(url, data=body, method="POST")
@@ -44,10 +96,11 @@ def _post_json(url: str, payload: Dict[str, Any], api_key: str, timeout_s: float
             detail = e.read().decode("utf-8", errors="replace")[:400]
         except Exception:  # pragma: no cover
             pass
+        reason = _upstream_reason(detail)
         if e.code in (401, 403):
-            raise AIError("auth_failed", "AI 鉴权失败，请检查 API Key 是否正确/有权限", 502) from e
+            raise AIError("auth_failed", f"AI 鉴权失败（HTTP {e.code}{reason}），请检查 API Key 是否正确/有权限", 502) from e
         if e.code == 404:
-            raise AIError("model_not_found", "AI 模型不存在或该账号不可用，请检查 KG_AI_MODEL", 502) from e
+            raise AIError("model_not_found", f"AI 模型不存在或该账号不可用（HTTP 404{reason}），请检查模型名", 502) from e
         if e.code == 429:
             raise AIError("rate_limited", "AI 请求被限流，请稍后重试或降低频率", 429) from e
         if 500 <= e.code < 600:

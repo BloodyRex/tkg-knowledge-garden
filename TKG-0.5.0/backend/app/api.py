@@ -16,6 +16,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from .ai import service as ai_service
 from .ai import settings_store
 from .ai.config import load_settings
+from .ai import provider as ai_provider
 from .ai.provider import AIError, chat_json
 from .ai.schemas import (
     AIStatus,
@@ -335,8 +336,11 @@ async def ai_test(payload: Optional[AISettingsUpdate] = None) -> AITestResult:
             '请只输出 {"ok": true}',
         )
     except AIError as e:
+        hint = ""
+        if e.code in ("auth_failed", "http_error", "model_not_found"):
+            hint = ai_provider.diagnose_auth(settings)
         return AITestResult(ok=False, provider=settings.provider, model=settings.model,
-                            code=e.code, message=e.message)
+                            code=e.code, message=f"{e.message}｜诊断：{hint}" if hint else e.message)
     latency = int((time.perf_counter() - started) * 1000)
     snippet = str(data)[:80]
     return AITestResult(ok=True, provider=settings.provider, model=settings.model,

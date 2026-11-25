@@ -162,6 +162,24 @@ AI 层**不导入任何写方法**：`service.py` 只有 `store.get_node / get_n
 `requirements.lock`（19 包）由**只装 requirements.txt 的全新 venv** 导出；
 全新环境实测 33/32/33 全通过、应用可导入、服务可启动；`uv.lock` 因离线无法解析，联网后 `uv lock` 一条命令即可补。
 
+## 九·七、常见失败与自诊断（实测沉淀）
+
+「测试连接」在鉴权失败时会自动追加一条**诊断**，区分「Key 无效」与「Key 类型不对」：
+
+| 现象 | 上游返回 | 面板显示 |
+|---|---|---|
+| Key 填错/已撤销 | `401` + 上游 error.message | `AI 鉴权失败（HTTP 401 · ...）｜诊断：密钥校验接口返回 HTTP 401…` |
+| **OpenRouter 管理/配置密钥**（provisioning key） | `/chat/completions` → `401 {"error":{"message":"User not found.","code":401}}`；但 `/api/v1/key` → `200`，`is_management_key/is_provisioning_key: true` | `…｜诊断：该 Key 是 OpenRouter 的「管理/配置密钥（provisioning key）」，只能创建和管理其他密钥，不能调用推理接口。请到 openrouter.ai/settings/keys 新建一个普通 API Key…` |
+| Key 有效但余额/额度/地区/策略受限 | `401/403`，`/key` → 200 且为普通 key | `…｜诊断：Key 本身有效，但推理请求被拒绝：可能是余额不足、免费额度用尽、地区限制或内容策略限制。` |
+| 模型名不存在 | `404` 或 `400 model not found` | 提示检查模型名，并带上游原文 |
+| 自定义端点没有 `/chat/completions` | 404 | `model_not_found` 提示；`chat_completions_url` 兼容 base_url 带不带 `/v1`、是否已含 `/chat/completions` |
+
+诊断只对 `openrouter.ai` 端点启用（`provider.diagnose_auth`），其他厂商不产生额外请求。
+**诊断过程不读取、不回显密钥**，只带上游 `error.message`（单行、截断 120 字）。
+
+> 真实案例：使用 OpenRouter 的 `sk-or-v1-…` 管理密钥（`is_provisioning_key: true`）调用推理接口，
+> 上游固定返回 `401 User not found.`——这类密钥只能在 `/api/v1/keys` 下管理密钥，必须换普通 API Key。
+
 ## 十、已知限制
 
 | 限制 | 说明 | 是否阻塞 |
