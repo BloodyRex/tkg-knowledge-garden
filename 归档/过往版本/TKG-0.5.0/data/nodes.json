@@ -1,0 +1,3534 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "n-aesthetics",
+      "title": "实践美学",
+      "englishName": "Practical Aesthetics",
+      "type": "concept",
+      "domainId": "humanities-arts",
+      "parentId": "n-philosophy-aesthetics",
+      "relations": [
+        "n-visual-design",
+        "n-music-theory",
+        "n-film",
+        "n-epistemology"
+      ],
+      "tags": [
+        "哲学",
+        "美学"
+      ],
+      "stage": "萌芽",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "实践美学从人的实践活动出发理解美，主张美感并非纯粹主观的好恶，而是在劳动与社会生活中历史地形成的。它把形式感、尺度与和谐联系到人改造世界的能力上。与纯思辨的美学相比，它更关注审美如何在具体的工艺、建筑与日常经验中真实发生。"
+    },
+    {
+      "id": "n-age-of-discovery",
+      "title": "大航海时代",
+      "englishName": "Age of Discovery",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": "n-modern-transformation",
+      "relations": [
+        "n-silk-road",
+        "n-trade",
+        "n-travel-geography",
+        "n-industrial-revolution"
+      ],
+      "tags": [
+        "世界史",
+        "航海"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "十五至十七世纪，欧洲船队先后绕过非洲、横渡大西洋与太平洋，建立起跨洋贸易航线。罗盘、星盘与卡拉维尔帆船等航海技术的成熟是前提，而直接动机是香料贸易与寻找通往东方的新航路。它促成了全球物种与白银的流动，也伴随着殖民征服与原住民人口的急剧崩溃。"
+    },
+    {
+      "id": "n-agent",
+      "title": "Agent（智能体）",
+      "englishName": "AI Agent",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": "n-rag",
+      "relations": [
+        "n-llm",
+        "n-rag",
+        "n-cognitive-bias",
+        "n-robotics"
+      ],
+      "tags": [
+        "工作流",
+        "工具调用"
+      ],
+      "stage": "萌芽",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "Agent（智能体）指能自主拆解目标、调用工具并多轮迭代完成任务的大模型应用形态。它通常由规划、记忆与工具调用三部分组成，反复执行「思考—行动—观察」直到目标达成。与单轮问答相比，它的难点从「生成」转移到「过程控制」：一次错误的调用会沿链条累积放大。"
+    },
+    {
+      "id": "n-agrarian-calendar",
+      "title": "农业与历法",
+      "englishName": "Agriculture and Calendar",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": null,
+      "relations": [
+        "n-agriculture",
+        "n-solar-terms"
+      ],
+      "tags": [
+        "农业史",
+        "天文历法"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "农业与历法研究人类如何用天象标记时间以安排农事，历法在本质上是农业社会对季节规律的编码。物候观察、授时与灌溉协作共同塑造了早期的社会组织方式。中国的二十四节气与两河流域的阴历体系，都是这一需求的产物。"
+    },
+    {
+      "id": "n-agriculture",
+      "title": "农耕文明",
+      "englishName": "Agricultural Civilization",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": "n-agrarian-calendar",
+      "relations": [
+        "n-solar-terms",
+        "n-ancient-civilization",
+        "n-sustainable-agriculture",
+        "n-urbanization"
+      ],
+      "tags": [
+        "农业史",
+        "社会变迁"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "农耕文明指以种植与畜牧为主要生计的社会形态，约一万年前的农业革命使人类从采集转向定居。稳定的粮食剩余养活了不直接从事生产的人口，从而催生城市、文字、官僚与阶级分化。代价同样明显：劳动强度上升、饮食趋于单一，传染病也更容易在密集人群中扩散。"
+    },
+    {
+      "id": "n-ai",
+      "title": "人工智能",
+      "englishName": "Artificial Intelligence",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": null,
+      "relations": [
+        "n-machine-learning",
+        "n-llm",
+        "n-knowledge-graph"
+      ],
+      "tags": [
+        "AI",
+        "学科"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "人工智能研究如何让机器完成需要智能的任务：感知、推理、学习与决策。它的方法经历了符号推理、统计学习到大模型的三次重心转移，每一次都换了核心假设而非简单叠加。今天的系统在窄任务上远超人类，却仍缺乏可靠的常识与因果理解。"
+    },
+    {
+      "id": "n-anatomy-physiology",
+      "title": "人体与生理",
+      "englishName": "Human Anatomy and Physiology",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": null,
+      "relations": [
+        "n-nervous-system",
+        "n-cardiovascular",
+        "n-sleep"
+      ],
+      "tags": [
+        "解剖学",
+        "生理学"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "人体与生理研究身体各系统的结构及其协同运作：循环输送、呼吸换气、神经传导、内分泌调节。它的核心是稳态：各项指标被负反馈维持在窄区间内，偏离即意味着疾病。理解正常生理是判断异常的前提，也是用药与手术决策的基础。"
+    },
+    {
+      "id": "n-ancient-civilization",
+      "title": "古代文明",
+      "englishName": "Ancient Civilization",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": "n-ancient-history",
+      "relations": [
+        "n-mesopotamia",
+        "n-ancient-egypt",
+        "n-ancient-greece",
+        "n-agriculture",
+        "n-urbanization"
+      ],
+      "tags": [
+        "世界史",
+        "文明起源"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "古代文明指约五千年前在两河流域、尼罗河、印度河与黄河流域等地独立出现的复杂社会：城市、文字、国家权力与专业分工同时成形。它们的共同前提是农业剩余的稳定产出，因为只有剩余才能养活不直接从事生产的人。不同文明各有技术路径，又通过贸易与迁徙互相影响。"
+    },
+    {
+      "id": "n-ancient-egypt",
+      "title": "古埃及文明",
+      "englishName": "Ancient Egypt",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": "n-ancient-civilization",
+      "relations": [
+        "n-ancient-civilization",
+        "n-mesopotamia",
+        "n-geometry",
+        "n-night-sky"
+      ],
+      "tags": [
+        "世界史",
+        "考古"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "古埃及文明依托尼罗河的定期泛滥而形成，河谷的农业剩余支撑了强大的中央王权与大型工程。金字塔与神庙体现了测量、组织与石作技术的水平，象形文字与纸草记录了宗教、医学与行政事务。它的年代学之所以相对清晰，很大程度上得益于对天狼星偕日升等天象的系统记载。"
+    },
+    {
+      "id": "n-ancient-greece",
+      "title": "古希腊文明",
+      "englishName": "Ancient Greece",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": "n-ancient-civilization",
+      "relations": [
+        "n-ancient-civilization",
+        "n-roman-empire",
+        "n-logic",
+        "n-democracy"
+      ],
+      "tags": [
+        "世界史",
+        "思想史"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "古希腊由众多独立城邦构成，没有形成统一帝国，却在哲学、数学、戏剧与政治制度上留下深远影响。雅典的公民大会与陪审法庭是早期的民主实践，而逻辑学与几何学的公理化传统奠定了西方科学的方法论。这些成就与奴隶制、城邦间持续的战争并存，不宜被理想化。"
+    },
+    {
+      "id": "n-ancient-history",
+      "title": "上古文明",
+      "englishName": "Ancient Civilizations",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": null,
+      "relations": [
+        "n-ancient-civilization",
+        "n-mesopotamia",
+        "n-ancient-egypt"
+      ],
+      "tags": [
+        "世界史",
+        "文明起源"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "上古文明研究文字出现前后最早的国家与社会形态，时间跨度约从农业革命到古典时代。它依靠考古地层、文字释读与年代测定重建历史，证据往往残缺且解释空间很大。这一分支也是理解城市、法律与宗教起源的起点。"
+    },
+    {
+      "id": "n-architecture",
+      "title": "建筑艺术",
+      "englishName": "Architecture",
+      "type": "concept",
+      "domainId": "humanities-arts",
+      "parentId": "n-visual-design",
+      "relations": [
+        "n-visual-design",
+        "n-geometry",
+        "n-roman-empire"
+      ],
+      "tags": [
+        "建筑",
+        "空间"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "建筑在满足结构安全与使用功能的前提下，用空间、材料与光线塑造人的体验。拱、穹顶、梁柱与框架结构的演变，往往由材料强度与施工能力决定。它同时是技术问题与文化表达，「形式追随功能」与「形式承载意义」之间的张力贯穿了整个建筑史。"
+    },
+    {
+      "id": "n-astronomy",
+      "title": "天文学",
+      "englishName": "Astronomy",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": null,
+      "relations": [
+        "n-night-sky",
+        "n-solar-system",
+        "n-cosmic-web"
+      ],
+      "tags": [
+        "天体物理",
+        "学科"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "天文学研究天体的位置、运动、结构与演化，是唯一只能观测、不能采样复现的自然科学。它依靠光谱、光度与引力效应反推天体的成分、温度与距离，测量链条逐级标定。宇宙学把这一方法推到极限，用星系的红移与微波背景重建宇宙的历史。"
+    },
+    {
+      "id": "n-atom",
+      "title": "原子",
+      "englishName": "Atom",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-chemistry",
+      "relations": [
+        "n-electromagnetism",
+        "n-quantum-mechanics",
+        "n-fatty-acid",
+        "n-semiconductor"
+      ],
+      "tags": [
+        "化学",
+        "物质结构"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "原子是化学变化中不可再分的基本粒子，由原子核与核外电子构成，质子数决定它属于哪种元素。电子的排布方式决定原子如何成键，从而决定物质的化学性质。同一元素不同中子数的变体称为同位素，放射性同位素常被用于年代测定与医学示踪。"
+    },
+    {
+      "id": "n-bayes-theorem",
+      "title": "贝叶斯定理",
+      "englishName": "Bayes' Theorem",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": "n-probability",
+      "relations": [
+        "n-probability",
+        "n-statistics",
+        "n-neural-network"
+      ],
+      "tags": [
+        "概率",
+        "推断"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "贝叶斯定理描述如何用新证据更新对假设的信念：后验概率正比于先验概率与似然度的乘积。它把「先有判断、再看证据」这一过程写成了可计算的公式，因而广泛用于医学诊断、垃圾邮件过滤与机器学习。它的关键前提是先验必须被显式给出，这既是它的优点，也是争议的来源。"
+    },
+    {
+      "id": "n-biology",
+      "title": "生物学",
+      "englishName": "Biology",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": null,
+      "relations": [
+        "n-evolution",
+        "n-ecosystem",
+        "n-nutrition"
+      ],
+      "tags": [
+        "生命科学",
+        "学科"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "生物学研究生命现象的结构、功能、发生与演化规律，从分子、细胞一直到生态系统都是它的对象。它的统一性来自演化理论：所有生物共享同一套遗传密码与能量代谢框架。现代生物学高度依赖实验与测序技术，也是医学、农业与环境科学的共同基础。"
+    },
+    {
+      "id": "n-budget-management",
+      "title": "个人理财",
+      "englishName": "Personal Finance",
+      "type": "concept",
+      "domainId": "life-practice",
+      "parentId": "n-personal-wellbeing",
+      "relations": [
+        "n-compound-interest",
+        "n-inflation",
+        "n-opportunity-cost"
+      ],
+      "tags": [
+        "理财",
+        "生活技能"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "个人理财是把有限收入在消费、储蓄与投资之间做跨期分配。核心并不是找到收益最高的产品，而是先建立应急储备、控制负债成本，再去考虑长期投资。通胀会持续侵蚀现金的购买力，因此「什么都不做」本身也是一种带风险的选择。"
+    },
+    {
+      "id": "n-business-management",
+      "title": "企业与商业",
+      "englishName": "Business and Management",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": null,
+      "relations": [
+        "n-entrepreneurship",
+        "n-corporate-organization",
+        "n-microeconomics"
+      ],
+      "tags": [
+        "管理学",
+        "商业"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "企业与商业研究组织如何创造并捕获价值：战略选择、组织设计、运营效率与市场定位。它的判断标准是可持续的竞争优势，而非单次成功。管理学中大量主张缺乏严格证据，因此区分「有机制解释」与「仅相关」尤为重要。"
+    },
+    {
+      "id": "n-calculus",
+      "title": "微积分",
+      "englishName": "Calculus",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": "n-geometry-analysis",
+      "relations": [
+        "n-geometry",
+        "n-statistics",
+        "n-entropy"
+      ],
+      "tags": [
+        "数学",
+        "分析"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "微积分以极限为工具研究变化与累积：微分刻画瞬时变化率，积分刻画量的累加，两者由微积分基本定理联系起来。它由牛顿与莱布尼茨在十七世纪分别建立，使运动、曲线与极值问题获得了统一的处理方式。此后它成为物理学与工程学的标准语言，也是概率与优化理论的必备工具。"
+    },
+    {
+      "id": "n-cancer",
+      "title": "癌症",
+      "englishName": "Cancer",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": "n-disease-public-health",
+      "relations": [
+        "n-immune-system",
+        "n-dna",
+        "n-epidemiology"
+      ],
+      "tags": [
+        "肿瘤学",
+        "疾病"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "癌症是细胞在基因层面不断积累突变后失控增殖、并能侵袭与转移的疾病总称。它通常需要多个关键通路同时改变（增殖、凋亡、血管生成、DNA 修复），因此从暴露到发病往往有很长的潜伏期。治疗手段包括手术、放疗、化疗与靶向、免疫治疗，选择取决于分型与分期。"
+    },
+    {
+      "id": "n-carbon-cycle",
+      "title": "碳循环",
+      "englishName": "Carbon Cycle",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-ecosystem",
+      "relations": [
+        "n-ecosystem",
+        "n-photosynthesis",
+        "n-climate",
+        "n-industrial-revolution"
+      ],
+      "tags": [
+        "生态学",
+        "地球系统"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "碳循环是碳在岩石圈、海洋、大气与生物体之间迁移的过程，包括光合作用固定、呼吸与分解释放、海洋溶解与沉积成岩等环节。它在不同时间尺度上同时运行：地质过程以百万年计，而人类燃烧化石燃料把埋藏亿年的碳在数百年内释放出来。这种错位正是当前气候变暖的直接原因。"
+    },
+    {
+      "id": "n-cardiovascular",
+      "title": "心血管系统",
+      "englishName": "Cardiovascular System",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": "n-anatomy-physiology",
+      "relations": [
+        "n-trans-fat",
+        "n-exercise-training",
+        "n-nutrition",
+        "n-sleep"
+      ],
+      "tags": [
+        "生理学",
+        "循环系统"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "心血管系统由心脏、血管与血液组成，负责输送氧气与营养物质并带走代谢废物。动脉粥样硬化是脂质在血管壁沉积、引发慢性炎症与斑块形成的过程，也是心肌梗死与脑卒中的共同基础。血压、血脂、血糖与吸烟是评估心血管风险的主要指标。"
+    },
+    {
+      "id": "n-cell",
+      "title": "细胞",
+      "englishName": "Cell",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-complex-life",
+      "relations": [
+        "n-complex-life",
+        "n-dna",
+        "n-chloroplast"
+      ],
+      "tags": [
+        "细胞生物学",
+        "生命基础"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "细胞是生命的基本结构与功能单位，由细胞膜、细胞质与遗传物质构成，能独立完成代谢、生长与繁殖。原核细胞没有细胞核，真核细胞则用膜把不同的反应分隔在各自区域里。地球上所有已知生命都由细胞组成；病毒不具备完整的细胞结构，因此通常不被算作细胞生物。"
+    },
+    {
+      "id": "n-chemistry",
+      "title": "化学",
+      "englishName": "Chemistry",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": null,
+      "relations": [
+        "n-atom",
+        "n-quantum-mechanics",
+        "n-nutrition-metabolism"
+      ],
+      "tags": [
+        "物质科学",
+        "学科"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "化学研究物质的组成、结构与变化规律，核心是化学键的断裂与形成。它连接微观的原子结构与宏观的材料性质，合成出新物质是它的看家本领。药物、化肥、电池与塑料都出自化学，理解反应速率与平衡则是控制这些过程的前提。"
+    },
+    {
+      "id": "n-chemosynthesis",
+      "title": "化能合成",
+      "englishName": "Chemosynthesis",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-hydrothermal",
+      "relations": [
+        "n-hydrothermal",
+        "n-photosynthesis",
+        "n-microbiome"
+      ],
+      "tags": [
+        "微生物",
+        "能量代谢"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "化能合成是生物利用无机物氧化释放的化学能，把二氧化碳固定为有机物的过程，常见于硫细菌、硝化细菌与产甲烷菌。它与光合作用并列，是生态系统另一条能量入口。深海热液区与陆地洞穴中的化能合成群落说明，阳光并不是生命存在的必要条件。"
+    },
+    {
+      "id": "n-children-media",
+      "title": "儿童科普叙事",
+      "englishName": "Children's Science Narrative",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": "n-science-literacy",
+      "relations": [
+        "n-science-literacy",
+        "n-photosynthesis",
+        "n-film"
+      ],
+      "tags": [
+        "科学传播",
+        "儿童教育"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "儿童科普叙事把复杂的科学概念转化为儿童能够理解的故事结构：具体角色、可感知的因果与带情绪的动机。有效的转化要先确定「必须保留的科学内核」，再设计叙事外壳，否则容易被简化成错误类比。它同时受儿童认知发展阶段与文化语境的制约。"
+    },
+    {
+      "id": "n-chlorophyll",
+      "title": "叶绿素",
+      "englishName": "Chlorophyll",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-chloroplast",
+      "relations": [
+        "n-chloroplast",
+        "n-photosynthesis",
+        "n-electromagnetism"
+      ],
+      "tags": [
+        "光合色素",
+        "植物学"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "叶绿素是吸收光能的核心色素，主要吸收蓝紫光与红光，对绿光吸收较少，因此含叶绿素的组织多呈绿色。被吸收的光子激发电子，驱动光反应中的电子传递链，最终生成 ATP 与 NADPH 供固定碳使用。不同类群的生物拥有结构略有差异的叶绿素，以适应水下等特殊的光环境。"
+    },
+    {
+      "id": "n-chloroplast",
+      "title": "叶绿体",
+      "englishName": "Chloroplast",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-photosynthesis",
+      "relations": [
+        "n-photosynthesis",
+        "n-chlorophyll",
+        "n-cell"
+      ],
+      "tags": [
+        "细胞生物学",
+        "植物学"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "叶绿体是植物与藻类细胞中进行光合作用的细胞器，内部由类囊体堆叠成的基粒负责光反应，基质中分布着固定二氧化碳的酶。它拥有自己的环状 DNA 与核糖体，按内共生学说源自被宿主细胞吞入的蓝细菌。这一来源解释了为什么叶绿体的分裂与部分基因表达能独立于细胞核。"
+    },
+    {
+      "id": "n-climate",
+      "title": "气候系统",
+      "englishName": "Climate System",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-earth-science",
+      "relations": [
+        "n-carbon-cycle",
+        "n-ecosystem",
+        "n-entropy",
+        "n-sustainable-agriculture"
+      ],
+      "tags": [
+        "地球科学",
+        "气候变化"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "气候系统由大气、海洋、陆地表面、冰雪与生物圈五个圈层组成，各圈层通过能量与水的交换相互耦合。气候是长期的统计特征，与逐日的天气不同：一次寒潮并不能否证变暖趋势。系统本身具有惯性，即使排放立即停止，温度也仍需一段时间才能稳定下来。"
+    },
+    {
+      "id": "n-coffee-tea",
+      "title": "咖啡与茶",
+      "englishName": "Coffee and Tea",
+      "type": "concept",
+      "domainId": "life-practice",
+      "parentId": "n-food-culture",
+      "relations": [
+        "n-food-science",
+        "n-cooking-principles",
+        "n-sleep",
+        "n-trade"
+      ],
+      "tags": [
+        "饮品",
+        "生活方式"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "咖啡与茶都是含咖啡因的植物饮品，风味来自品种、产地、处理方式与萃取条件的组合。咖啡的萃取受研磨度、水温与时间影响，茶的滋味则主要由发酵程度与冲泡温度决定。咖啡因通过阻断腺苷受体推迟睡意，而代谢速度受基因影响，同样一杯对不同人的作用差别很大。"
+    },
+    {
+      "id": "n-cognitive-bias",
+      "title": "认知偏差",
+      "englishName": "Cognitive Bias",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": "n-psychology-cognition",
+      "relations": [
+        "n-memory",
+        "n-statistics",
+        "n-agent",
+        "n-game-theory"
+      ],
+      "tags": [
+        "行为心理学",
+        "决策分析"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "认知偏差指人在判断与决策中系统性偏离规范结论的思维倾向，如锚定效应、确认偏误与可得性启发。它们不是偶发的失误，而是大脑在信息有限、时间紧迫时走的捷径，代价是可预测的错误。与其指望消除偏差，更现实的做法是设计流程与外部检查来对冲它。"
+    },
+    {
+      "id": "n-cold-war",
+      "title": "冷战",
+      "englishName": "Cold War",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": "n-modern-transformation",
+      "relations": [
+        "n-international-organization",
+        "n-internet"
+      ],
+      "tags": [
+        "世界史",
+        "国际关系"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "冷战是二战后以美国与苏联为首的两大阵营在政治、军事、科技与意识形态上的长期对抗，典型特征是核威慑下的「不直接交战」。军备竞赛与太空竞赛推动了火箭、卫星与计算机技术的快速发展。它在 1989 至 1991 年间以苏联解体告终，但重塑的国际格局影响延续至今。"
+    },
+    {
+      "id": "n-comfyui",
+      "title": "ComfyUI 工作流",
+      "englishName": "ComfyUI Workflow",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": "n-generative-media",
+      "relations": [
+        "n-lora",
+        "n-agent",
+        "n-faceid",
+        "n-computer-vision"
+      ],
+      "tags": [
+        "生成式图像",
+        "节点式编程"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "ComfyUI 是用节点图组织扩散模型工作流的工具，每个节点负责一段处理（加载模型、采样、条件控制、解码），连线即数据流。保存下来的工作流文件让复杂流程可复用、可分享、可版本化。它的价值在于把「调参数」变成「编排流程」，代价是较高的学习门槛。"
+    },
+    {
+      "id": "n-complex-life",
+      "title": "复杂生命的演化",
+      "englishName": "Evolution of Complex Life",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-evolution",
+      "relations": [
+        "n-evolution",
+        "n-cell"
+      ],
+      "tags": [
+        "生命史",
+        "古生物学"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "指从单细胞生物到多细胞生物的跃迁：细胞黏附、细胞间信号与程序性死亡等机制让细胞聚合成有组织的个体。多细胞化在生命史上独立出现过多次，埃迪卡拉纪与寒武纪的化石记录见证了体形与器官的快速分化。它把「细胞」这一层与「器官、个体」这一层连接起来，是理解身体如何形成的关键。"
+    },
+    {
+      "id": "n-compound-interest",
+      "title": "复利",
+      "englishName": "Compound Interest",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": "n-money-finance",
+      "relations": [
+        "n-interest-rate",
+        "n-opportunity-cost",
+        "n-budget-management"
+      ],
+      "tags": [
+        "金融",
+        "长期主义"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "复利指利息本身也会产生利息，使本金随时间呈指数而非线性增长。时间与收益率是两股独立的力量，长期看微小的差异会积累成巨大差距。反过来，负债的复利同样残酷，这正是高息消费贷危险的原因。72 法则给出了本金翻倍所需年数的粗略估计。"
+    },
+    {
+      "id": "n-computational-thinking",
+      "title": "计算思维",
+      "englishName": "Computational Thinking",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": "n-probability-information",
+      "relations": [
+        "n-logic",
+        "n-number-theory",
+        "n-machine-learning"
+      ],
+      "tags": [
+        "计算方法",
+        "问题求解"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "计算思维指用可执行的步骤来描述问题与解法：分解、抽象、识别模式并设计算法。它不等同于编程，重点在于把复杂问题转化为可以由机械过程逐步执行的形式。它连接数学的严格性与工程的可行性，是理解算法、自动化与人工智能的前提。"
+    },
+    {
+      "id": "n-computer-vision",
+      "title": "计算机视觉",
+      "englishName": "Computer Vision",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": "n-neural-network",
+      "relations": [
+        "n-neural-network",
+        "n-faceid",
+        "n-comfyui"
+      ],
+      "tags": [
+        "图像理解",
+        "深度学习"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "计算机视觉让机器从图像与视频中提取信息，典型任务包括分类、检测、分割与生成。卷积神经网络曾长期是主流结构，如今视觉 Transformer 等方法也被广泛采用。它的核心难点是数据偏置与分布外泛化：训练集中罕见的场景，往往正是现实中最需要可靠的场景。"
+    },
+    {
+      "id": "n-cooking-principles",
+      "title": "烹饪原理",
+      "englishName": "Principles of Cooking",
+      "type": "concept",
+      "domainId": "life-practice",
+      "parentId": "n-food-science",
+      "relations": [
+        "n-food-science",
+        "n-fermentation",
+        "n-nutrition"
+      ],
+      "tags": [
+        "烹饪",
+        "实用技能"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "烹饪原理用热传导、蛋白质变性与美拉德反应等机制，解释厨房里到底发生了什么。温度决定反应速度：高温煎烤产生风味物质，水煮则让组织保持柔嫩；盐既调味，也改变蛋白质的持水能力。理解原理比背菜谱更有用，因为食材与火力永远在变。"
+    },
+    {
+      "id": "n-corporate-organization",
+      "title": "企业组织",
+      "englishName": "Corporate Organization",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": "n-entrepreneurship",
+      "relations": [
+        "n-entrepreneurship",
+        "n-supply-demand",
+        "n-public-policy",
+        "n-game-theory"
+      ],
+      "tags": [
+        "管理学",
+        "组织"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "企业组织通过分工、层级与激励，把许多人的努力协调为统一产出，其存在理由在于降低市场交易成本。组织结构影响信息流动的速度与决策质量：层级越深，信息在传递中失真越严重。股权、期权与绩效考核都是把个人激励与组织目标对齐的尝试，各自都有副作用。"
+    },
+    {
+      "id": "n-cosmic-web",
+      "title": "宇宙网",
+      "englishName": "Cosmic Web",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-galaxy",
+      "relations": [
+        "n-galaxy",
+        "n-entropy"
+      ],
+      "tags": [
+        "宇宙学",
+        "大尺度结构"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "宇宙网是宇宙大尺度结构的表现形态：星系与星系团沿纤维状结构分布，纤维之间是巨大的空洞，节点处聚集着最密集的星系团。这一结构源于早期宇宙微小的密度涨落在引力作用下的不断放大。宇宙网的巡天观测与数值模拟相互印证，是检验宇宙学模型的关键证据之一。"
+    },
+    {
+      "id": "n-deep-sea",
+      "title": "深海生态系统",
+      "englishName": "Deep-sea Ecosystem",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-biology",
+      "relations": [
+        "n-hydrothermal",
+        "n-chemosynthesis",
+        "n-climate"
+      ],
+      "tags": [
+        "海洋生物学",
+        "深海探索"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "深海生态系统指水深约两百米以下、几乎无光环境中的生物群落，包括深海平原、海沟与热液区。由于无法进行光合作用，这里的食物主要来自上层沉降的有机碎屑，或由化能合成微生物就地生产。生物普遍依赖低代谢率、生物发光与耐高压的生理机制生存。"
+    },
+    {
+      "id": "n-democracy",
+      "title": "民主制度",
+      "englishName": "Democracy",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": "n-social-contract",
+      "relations": [
+        "n-social-contract",
+        "n-rule-of-law",
+        "n-media"
+      ],
+      "tags": [
+        "政治学",
+        "制度"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "民主制度让公共权力的更替与重大决策依赖于受其约束者的定期授权，核心机制包括竞争性选举、多数决定与少数权利的保护。它需要法治、独立司法与开放的舆论环境等配套，否则多数票也可能侵蚀基本自由。民主的质量取决于信息环境与公民参与，而不只取决于选举形式。"
+    },
+    {
+      "id": "n-demography",
+      "title": "人口结构",
+      "englishName": "Demographics",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": "n-urbanization",
+      "relations": [
+        "n-urbanization",
+        "n-education-system",
+        "n-public-policy",
+        "n-gdp"
+      ],
+      "tags": [
+        "人口学",
+        "社会结构"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "人口结构描述一个社会中年龄、性别与城乡的分布，由出生率、死亡率与迁移共同决定。年龄结构决定抚养比与劳动力供给，因而深刻影响养老、医疗与长期增长前景。人口转变理论描述了从高出生高死亡到低出生低死亡的过渡路径，但各国经历这一过程的节奏差异很大。"
+    },
+    {
+      "id": "n-disease-public-health",
+      "title": "疾病与公共卫生",
+      "englishName": "Disease and Public Health",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": null,
+      "relations": [
+        "n-cancer",
+        "n-epidemiology",
+        "n-vaccine"
+      ],
+      "tags": [
+        "疾病",
+        "公共卫生"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "疾病与公共卫生研究疾病的成因、分布与防控，关注的对象从个体扩展到人群。它的核心工具是监测、筛查与干预评估：一项措施是否值得推广，取决于人群层面的收益与代价，而不只是个别病例的疗效。传染病防控尤其依赖早期发现与行为配合。"
+    },
+    {
+      "id": "n-dna",
+      "title": "DNA",
+      "englishName": "DNA",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-cell",
+      "relations": [
+        "n-cell",
+        "n-evolution",
+        "n-information-theory"
+      ],
+      "tags": [
+        "分子生物学",
+        "遗传"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "DNA 是脱氧核糖核酸，用四种碱基的排列顺序储存遗传信息，双螺旋结构使复制与转录可以依靠碱基互补配对进行。它决定了蛋白质的氨基酸序列，从而影响性状，并通过突变与重组为演化提供原材料。序列比较还成为研究物种亲缘关系与人类迁徙历史的重要工具。"
+    },
+    {
+      "id": "n-earth-science",
+      "title": "地球科学",
+      "englishName": "Earth Science",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": null,
+      "relations": [
+        "n-plate-tectonics",
+        "n-climate",
+        "n-oceanography"
+      ],
+      "tags": [
+        "地球系统",
+        "学科"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "地球科学研究固体地球、水圈、大气与生物圈之间的相互作用，时间尺度从秒级地震到亿年板块运动。它的难点在于无法做受控实验：只能依靠观测、反演与数值模拟来推断深部过程。地质灾害预警与气候预测都建立在这一学科之上。"
+    },
+    {
+      "id": "n-ecosystem",
+      "title": "生态系统",
+      "englishName": "Ecosystem",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-biology",
+      "relations": [
+        "n-carbon-cycle",
+        "n-climate",
+        "n-evolution"
+      ],
+      "tags": [
+        "生态学",
+        "系统科学"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "生态系统是生物群落与其非生物环境相互作用形成的功能整体，能量在其中单向流动、物质在其中循环。生产者、消费者与分解者的分工，决定了系统面对扰动时的稳定性与恢复能力。生态系统的边界由研究目的划定，可以是一个水洼或一片森林，也可以是整个生物圈。"
+    },
+    {
+      "id": "n-education-system",
+      "title": "教育制度",
+      "englishName": "Education System",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": "n-public-institutions",
+      "relations": [
+        "n-science-literacy",
+        "n-children-media",
+        "n-demography",
+        "n-public-policy"
+      ],
+      "tags": [
+        "教育学",
+        "公共制度"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "教育制度是组织教学与评价的社会安排，包含学制、课程、教师资格与升学机制。它既承担知识传递，也承担社会筛选与价值观塑造，因此始终是公共政策争论的焦点。教育回报如何测量、教育机会是否公平、学历膨胀如何缓解，是这一领域的长期议题。"
+    },
+    {
+      "id": "n-electromagnetism",
+      "title": "电磁学",
+      "englishName": "Electromagnetism",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-physics",
+      "relations": [
+        "n-quantum-mechanics",
+        "n-semiconductor",
+        "n-information-theory"
+      ],
+      "tags": [
+        "物理学",
+        "场论"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "电磁学研究电荷、电流与电磁场之间的相互作用，麦克斯韦方程组把电与磁统一为同一个场，并预言了电磁波的存在。光就是特定波段的电磁波，这一结论把光学纳入电磁理论。它支撑了电力、通信与电子技术的整个体系，也是理解物质微观结构的基础。"
+    },
+    {
+      "id": "n-entrepreneurship",
+      "title": "创业",
+      "englishName": "Entrepreneurship",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": "n-business-management",
+      "relations": [
+        "n-corporate-organization",
+        "n-opportunity-cost",
+        "n-market-failure"
+      ],
+      "tags": [
+        "商业",
+        "创新"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "创业是在高度不确定的条件下把资源组织成新产品或新业务的过程，本质是连续验证假设，而不是执行一份既定计划。最小可行产品、快速迭代与单位经济模型，是降低试错成本的常用方法。失败率高是这一活动的常态，因此融资结构、现金流与团队互补性往往比创意本身更决定生死。"
+    },
+    {
+      "id": "n-entropy",
+      "title": "熵",
+      "englishName": "Entropy",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-physics",
+      "relations": [
+        "n-quantum-mechanics",
+        "n-information-theory",
+        "n-climate"
+      ],
+      "tags": [
+        "热力学",
+        "信息论"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "熵是衡量系统微观状态数目的物理量，热力学第二定律指出孤立系统的熵不会自发减少。它因此给出了时间的方向：热量自发从高温流向低温，而不会相反。信息论中的香农熵与热力学熵在数学形式上相通，都可以理解为对「不确定性或无序程度」的度量，这并非纯粹的巧合。"
+    },
+    {
+      "id": "n-epidemiology",
+      "title": "流行病学",
+      "englishName": "Epidemiology",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": "n-disease-public-health",
+      "relations": [
+        "n-statistics",
+        "n-vaccine",
+        "n-cancer",
+        "n-public-policy"
+      ],
+      "tags": [
+        "公共卫生",
+        "统计"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "流行病学研究疾病在人群中的分布及其决定因素，核心指标包括发病率、患病率与基本传染数。它依靠队列研究、病例对照与随机对照试验来推断关联与因果，并据此评估干预措施的效果。它的结论以人群为对象，不能直接套用到某一个具体的人身上。"
+    },
+    {
+      "id": "n-epistemology",
+      "title": "认识论",
+      "englishName": "Epistemology",
+      "type": "concept",
+      "domainId": "humanities-arts",
+      "parentId": "n-philosophy-aesthetics",
+      "relations": [
+        "n-ethics",
+        "n-logic",
+        "n-science-literacy"
+      ],
+      "tags": [
+        "哲学",
+        "知识论"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "认识论研究知识是什么、我们如何知道，以及知识的边界在哪里。它区分「相信某件事」与「有理由地相信」：知识通常被理解为被证成的真信念，而葛梯尔问题指出这一定义仍不充分。经验论与理性论之争、归纳问题与怀疑论，构成了这一领域的主要线索。"
+    },
+    {
+      "id": "n-ethics",
+      "title": "伦理学",
+      "englishName": "Ethics",
+      "type": "concept",
+      "domainId": "humanities-arts",
+      "parentId": "n-epistemology",
+      "relations": [
+        "n-epistemology",
+        "n-public-policy",
+        "n-social-contract"
+      ],
+      "tags": [
+        "哲学",
+        "价值"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "伦理学探讨行为的对错与「好生活」的含义，主要路径包括关注结果的功利主义、关注规则与义务的道义论，以及关注品格与德性的德性伦理。应用伦理把这些讨论带进医学、技术与环境等具体场景。事实判断与价值判断之间的区分，是理解大多数伦理争论的起点。"
+    },
+    {
+      "id": "n-evolution",
+      "title": "生物演化",
+      "englishName": "Evolution",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-biology",
+      "relations": [
+        "n-complex-life",
+        "n-cell",
+        "n-dna"
+      ],
+      "tags": [
+        "演化生物学",
+        "自然选择"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "生物演化是指种群的可遗传特征在世代之间发生改变的过程，自然选择、突变、基因漂移与迁移是它的主要机制。它解释了物种多样性与适应性从何而来，也是把遗传学、生态学与古生物学连成一体的核心框架。需要与「个体一生中的变化」区分：演化发生在种群层面，时间尺度通常远长于个体寿命。"
+    },
+    {
+      "id": "n-exchange-networks",
+      "title": "交流与贸易",
+      "englishName": "Exchange Networks",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": null,
+      "relations": [
+        "n-silk-road",
+        "n-trade",
+        "n-printing"
+      ],
+      "tags": [
+        "贸易史",
+        "文明交流"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "交流与贸易研究商品、技术与观念如何跨越政治边界流动，以及这种流动如何改变沿途社会。贸易网络往往先于国家边界存在，是技术扩散与宗教传播的实际通道。把历史只看作王朝更替，会漏掉这些更难察觉却更持久的联系。"
+    },
+    {
+      "id": "n-exercise-training",
+      "title": "运动训练",
+      "englishName": "Exercise Training",
+      "type": "concept",
+      "domainId": "life-practice",
+      "parentId": "n-personal-wellbeing",
+      "relations": [
+        "n-cardiovascular",
+        "n-metabolism",
+        "n-sleep"
+      ],
+      "tags": [
+        "运动",
+        "健康"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "运动训练通过给身体可恢复的超负荷刺激来提升体能，核心变量是强度、时长、频率与恢复。有氧训练改善心肺耐力，抗阻训练增加肌肉力量与骨密度，两者不能互相替代。进步的瓶颈通常不是训练量不够，而是恢复不足，或者强度长期没有变化。"
+    },
+    {
+      "id": "n-faceid",
+      "title": "人脸身份一致性",
+      "englishName": "Facial Identity Consistency",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": "n-comfyui",
+      "relations": [
+        "n-comfyui",
+        "n-lora",
+        "n-computer-vision"
+      ],
+      "tags": [
+        "图像生成",
+        "身份保持"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "人脸身份一致性指生成图像时让同一人物在不同姿态、光照与场景下仍保持可辨识的同一张脸。常见做法包括训练人物专属的 LoRA、使用身份编码器注入特征，或在采样过程中约束面部区域。它需要在「像」与「自然」之间权衡：约束过强会产生僵硬、千篇一律的脸。"
+    },
+    {
+      "id": "n-fatty-acid",
+      "title": "脂肪酸结构",
+      "englishName": "Fatty Acid",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-atom",
+      "relations": [
+        "n-atom",
+        "n-unsaturated-fat",
+        "n-nutrition"
+      ],
+      "tags": [
+        "有机化学",
+        "分子结构"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "脂肪酸是由碳氢链与羧基构成的有机酸，链长与饱和程度决定其熔点以及在体内的行为。碳链全部由单键相连的是饱和脂肪酸，含有双键的是不饱和脂肪酸；双键的数量与位置影响分子能否紧密堆积。它既是甘油三酯与磷脂的组成部分，也是细胞膜结构的基础材料。"
+    },
+    {
+      "id": "n-fed",
+      "title": "美联储",
+      "englishName": "Federal Reserve",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": "n-monetary-policy",
+      "relations": [
+        "n-monetary-policy",
+        "n-interest-rate",
+        "n-inflation"
+      ],
+      "tags": [
+        "央行",
+        "利率政策"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "美联储是美国的中央银行体系，由华盛顿的理事会与十二家地区联邦储备银行组成，决策机构是联邦公开市场委员会。它通过调整联邦基金利率目标区间影响全球金融条件，因为美元是主要的国际结算与储备货币。其法定使命是物价稳定与最大就业双重目标。"
+    },
+    {
+      "id": "n-fermentation",
+      "title": "发酵",
+      "englishName": "Fermentation",
+      "type": "concept",
+      "domainId": "life-practice",
+      "parentId": "n-cooking-principles",
+      "relations": [
+        "n-cooking-principles",
+        "n-microbiome",
+        "n-food-science",
+        "n-carbon-cycle"
+      ],
+      "tags": [
+        "食品",
+        "微生物"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "发酵是微生物在无氧或低氧条件下分解有机物的过程，人类用它来保存食物并制造独特风味。乳酸菌把糖转成乳酸（酸奶、泡菜），酵母把糖转成酒精与二氧化碳（酒、面包）。成败取决于菌种、盐度、温度与卫生条件，任何一环失控，得到的就不是发酵而是腐败。"
+    },
+    {
+      "id": "n-film",
+      "title": "电影艺术",
+      "englishName": "Film",
+      "type": "concept",
+      "domainId": "humanities-arts",
+      "parentId": "n-aesthetics",
+      "relations": [
+        "n-aesthetics",
+        "n-children-media",
+        "n-visual-design",
+        "n-media"
+      ],
+      "tags": [
+        "电影",
+        "叙事"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "电影以镜头、剪辑、声音与表演构成叙事，蒙太奇理论指出意义往往产生于镜头之间的并置而非单个画面。技术的每一次变化——有声、彩色、数字摄影——都重塑了它的表达方式。它既是工业产品也是艺术形式，创作自由与制作成本始终相互制约。"
+    },
+    {
+      "id": "n-food-culture",
+      "title": "饮食与烹饪",
+      "englishName": "Food and Cooking",
+      "type": "concept",
+      "domainId": "life-practice",
+      "parentId": null,
+      "relations": [
+        "n-food-science",
+        "n-coffee-tea",
+        "n-nutrition"
+      ],
+      "tags": [
+        "饮食",
+        "生活技能"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "饮食与烹饪研究食材如何被选择、处理与组合，以及背后的科学原理与文化习惯。它同时是技术问题（温度、时间、酸碱）与经验问题（口味偏好、季节与地域）。理解原理能让人在没有菜谱时也做出合理判断。"
+    },
+    {
+      "id": "n-food-science",
+      "title": "食品科学",
+      "englishName": "Food Science",
+      "type": "concept",
+      "domainId": "life-practice",
+      "parentId": "n-food-culture",
+      "relations": [
+        "n-cooking-principles",
+        "n-nutrition",
+        "n-fermentation",
+        "n-microbiome"
+      ],
+      "tags": [
+        "食品",
+        "应用科学"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "食品科学研究食物从原料到餐桌的物理、化学与微生物变化，目标是安全、营养与风味的稳定。核心概念包括水分活度、酸度、杀菌强度与冷链，它们共同决定微生物能否繁殖。保质期并不是「变坏的时间点」，而是在特定储存条件下对品质与安全的承诺。"
+    },
+    {
+      "id": "n-galaxy",
+      "title": "星系",
+      "englishName": "Galaxy",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-solar-system",
+      "relations": [
+        "n-solar-system",
+        "n-cosmic-web"
+      ],
+      "tags": [
+        "天文学",
+        "宇宙结构"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "星系是由恒星、气体、尘埃与暗物质在引力作用下形成的巨大系统，太阳位于银河系的一条旋臂附近。星系按形态大致分为旋涡、椭圆与不规则等类型，其质量绝大部分来自看不见的暗物质。星系并非静止不动：它们彼此并合、也彼此远离，后一种运动是宇宙膨胀的直接证据。"
+    },
+    {
+      "id": "n-game-theory",
+      "title": "博弈论",
+      "englishName": "Game Theory",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": "n-probability-information",
+      "relations": [
+        "n-probability",
+        "n-supply-demand",
+        "n-social-contract"
+      ],
+      "tags": [
+        "数学",
+        "决策"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "博弈论研究多个理性决策者相互影响时的策略选择，纳什均衡描述的是任何一方单独改变策略都无法获益的状态。它区分合作与非合作、单次与重复博弈，并能解释为什么个体的理性选择有时会导致集体困境。博弈论已被广泛应用于经济学、政治学与演化生物学。"
+    },
+    {
+      "id": "n-gardening",
+      "title": "园艺",
+      "englishName": "Gardening",
+      "type": "concept",
+      "domainId": "life-practice",
+      "parentId": "n-home-garden",
+      "relations": [
+        "n-sustainable-agriculture",
+        "n-photosynthesis",
+        "n-solar-terms"
+      ],
+      "tags": [
+        "园艺",
+        "生活技能"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "园艺是在小尺度上栽培植物的实践，需要平衡土壤、光照、水分与养分。理解植物的光周期与根系呼吸，比记住浇水频率更有用：多数浇水失误源于排水不良，而不是浇得太少。它还是一种低成本的观察训练，让人直观地看到季节与生长节律。"
+    },
+    {
+      "id": "n-gdp",
+      "title": "GDP",
+      "englishName": "Gross Domestic Product",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": "n-macroeconomics",
+      "relations": [
+        "n-inflation",
+        "n-trade",
+        "n-demography",
+        "n-market-failure"
+      ],
+      "tags": [
+        "宏观经济",
+        "核算"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "GDP 是一定时期内一国境内生产的最终商品与服务的市场价值总和，可用支出法（消费、投资、政府支出、净出口）核算。它衡量的是产出流量，不扣除资产折旧与环境损耗，因此高 GDP 并不等于高福利。人均 GDP、分配结构与购买力平价，是把这一总量指标用于比较时的必要补充。"
+    },
+    {
+      "id": "n-generative-media",
+      "title": "生成式媒体",
+      "englishName": "Generative Media",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": null,
+      "relations": [
+        "n-comfyui",
+        "n-faceid",
+        "n-neural-network"
+      ],
+      "tags": [
+        "生成模型",
+        "创作工具"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "生成式媒体研究如何用模型合成图像、音频与视频，并把它接入实际创作流程。扩散模型与自回归模型是当前主流，可控性是真正的难点：如何让结果按意图变化，而不是靠反复抽卡。工作流工具的价值就在于把这种控制显式化、可复用。"
+    },
+    {
+      "id": "n-geometry",
+      "title": "几何学",
+      "englishName": "Geometry",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": "n-geometry-analysis",
+      "relations": [
+        "n-proof",
+        "n-calculus",
+        "n-architecture"
+      ],
+      "tags": [
+        "数学",
+        "空间"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "几何学研究空间中的形状、大小与位置关系。欧几里得几何以五条公设为基础，其中平行公设的独立性在十九世纪催生出非欧几何，改变了人们对「空间唯一性」的直觉。几何直观与代数方法可以相互翻译，这使几何成为物理、建筑与计算机图形学的共同工具。"
+    },
+    {
+      "id": "n-geometry-analysis",
+      "title": "几何与分析",
+      "englishName": "Geometry and Analysis",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": null,
+      "relations": [
+        "n-geometry",
+        "n-calculus",
+        "n-physics"
+      ],
+      "tags": [
+        "数学",
+        "几何"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "几何与分析研究空间的形状与连续变化：一边是点、线、曲面的整体与局部性质，一边是极限、导数与积分。微分几何把两者合流，用分析工具描述弯曲空间，正是广义相对论的数学语言。工程中的曲线拟合与图形学里的曲面细分也属这一支。"
+    },
+    {
+      "id": "n-global-governance",
+      "title": "全球治理",
+      "englishName": "Global Governance",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": null,
+      "relations": [
+        "n-international-organization",
+        "n-trade",
+        "n-cold-war"
+      ],
+      "tags": [
+        "国际关系",
+        "治理"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "全球治理研究没有世界政府的情况下，跨国问题如何被协调：气候、贸易、公共卫生与安全。它的工具是条约、组织与规范，约束力来自互惠与声誉而非强制。当大国利益冲突时，治理机制往往只能维持最低限度的合作。"
+    },
+    {
+      "id": "n-han-dynasty",
+      "title": "汉朝",
+      "englishName": "Han Dynasty",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": "n-imperial-china",
+      "relations": [
+        "n-silk-road",
+        "n-ancient-civilization",
+        "n-agriculture"
+      ],
+      "tags": [
+        "中国史",
+        "帝国治理"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "汉朝（前 202—220 年）确立了中央集权的官僚体制，独尊儒术使儒学成为官方意识形态。司马迁的《史记》开创了纪传体史书的传统，造纸术的改进也出现在这一时期。张骞出使西域打通了通往中亚的通道，为后来丝绸之路的繁荣奠定了基础。"
+    },
+    {
+      "id": "n-hardware-engineering",
+      "title": "硬件与工程",
+      "englishName": "Hardware and Engineering",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": null,
+      "relations": [
+        "n-semiconductor",
+        "n-robotics",
+        "n-electromagnetism"
+      ],
+      "tags": [
+        "电子工程",
+        "制造"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "硬件与工程把物理原理变成可量产的产品：从晶体管与电路，到传感器、执行器与整机结构。它的约束往往是现实而非理论：散热、公差、成本与可靠性决定了方案能否落地。芯片制程与精密制造是这一分支最具代表性的能力标尺。"
+    },
+    {
+      "id": "n-home-garden",
+      "title": "家居与园艺",
+      "englishName": "Home and Gardening",
+      "type": "concept",
+      "domainId": "life-practice",
+      "parentId": null,
+      "relations": [
+        "n-gardening",
+        "n-home-repair",
+        "n-sustainable-agriculture"
+      ],
+      "tags": [
+        "家居",
+        "园艺"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "家居与园艺研究居住空间的维护与植物的日常养护，本质是与物理环境和小型生态长期共处。它要求的是判断力而非工具：先弄清问题出在结构、材料还是习惯，再决定投入。多数家庭问题源于排水、通风与光照这三个基础条件。"
+    },
+    {
+      "id": "n-home-repair",
+      "title": "家居维修",
+      "englishName": "Home Repair",
+      "type": "concept",
+      "domainId": "life-practice",
+      "parentId": "n-home-garden",
+      "relations": [
+        "n-electromagnetism",
+        "n-budget-management"
+      ],
+      "tags": [
+        "实用技能",
+        "居家"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "家居维修是对房屋与设备做日常维护和简单修理的技能，涵盖水电、五金、密封与墙面处理。多数故障有明确的排查顺序：先断电断水，再从最简单、最可能的环节开始排除。同时要知道哪些活必须交给专业人员——燃气、承重结构与电路改造，这些是安全底线。"
+    },
+    {
+      "id": "n-hydrothermal",
+      "title": "深海热液喷口",
+      "englishName": "Hydrothermal Vent",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-deep-sea",
+      "relations": [
+        "n-deep-sea",
+        "n-chemosynthesis",
+        "n-plate-tectonics"
+      ],
+      "tags": [
+        "化能合成",
+        "海洋地质"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "深海热液喷口是海水渗入洋壳、被岩浆加热后喷出的位置，喷出流体富含硫化氢、甲烷与金属离子，温度可达数百度。喷口周围化能合成微生物繁盛，进而支撑管虫、盲虾等独特群落。1977 年的发现改变了「生命能量最终来自阳光」的常识，也为地外生命研究提供了类比对象。"
+    },
+    {
+      "id": "n-immune-system",
+      "title": "免疫系统",
+      "englishName": "Immune System",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": "n-immunology",
+      "relations": [
+        "n-vaccine",
+        "n-microbiome",
+        "n-cancer",
+        "n-sleep"
+      ],
+      "tags": [
+        "免疫学",
+        "人体结构"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "免疫系统由免疫器官、免疫细胞与分子组成，负责区分「自我」与「非我」，清除病原体与异常细胞。它包含反应迅速但无特异性的先天免疫，以及针对特定抗原、能够形成记忆的适应性免疫。免疫反应过强或错误指向自身组织，分别会导致过敏与自身免疫疾病。"
+    },
+    {
+      "id": "n-immunology",
+      "title": "免疫与微生物",
+      "englishName": "Immunology and Microbes",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": null,
+      "relations": [
+        "n-immune-system",
+        "n-microbiome",
+        "n-vaccine"
+      ],
+      "tags": [
+        "免疫学",
+        "微生物"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "免疫与微生物研究人体与微生物世界的边界：如何识别病原、如何容忍共生菌群。免疫系统既要能攻击入侵者，又必须避免误伤自身与食物中的无害蛋白，这套「识别与耐受」的平衡极其精密。过敏、自身免疫病与菌群失调都是平衡被打破的结果。"
+    },
+    {
+      "id": "n-imperial-china",
+      "title": "中国帝制",
+      "englishName": "Imperial China",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": null,
+      "relations": [
+        "n-han-dynasty",
+        "n-ancient-civilization"
+      ],
+      "tags": [
+        "中国史",
+        "制度史"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "中国帝制研究从秦统一到清末两千余年的中央集权体制：官僚选任、赋税、兵制与地方治理如何演变。它的稳定性来自文官制度与意识形态的结合，而周期性崩溃往往源于财政与土地问题。理解这一体制是读懂东亚政治传统的钥匙。"
+    },
+    {
+      "id": "n-industrial-revolution",
+      "title": "工业革命",
+      "englishName": "Industrial Revolution",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": "n-modern-transformation",
+      "relations": [
+        "n-carbon-cycle",
+        "n-urbanization",
+        "n-renaissance",
+        "n-climate"
+      ],
+      "tags": [
+        "技术史",
+        "社会变迁"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "工业革命始于十八世纪后期的英国，蒸汽机、机械化纺织与煤铁工业把生产从手工工场转入工厂体系。它带来产能与人口的空前增长，也造成工人阶级的形成、城市贫民区与环境恶化。化石燃料的大规模使用，正是碳循环开始失衡的历史起点。"
+    },
+    {
+      "id": "n-inflation",
+      "title": "通货膨胀",
+      "englishName": "Inflation",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": "n-macroeconomics",
+      "relations": [
+        "n-interest-rate",
+        "n-inflation-expectations",
+        "n-monetary-policy",
+        "n-supply-demand"
+      ],
+      "tags": [
+        "宏观经济",
+        "货币政策"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "通货膨胀指总体物价水平的持续上涨，衡量它需要构建一篮子商品的加权价格指数。按成因可分为需求拉动、成本推动与预期驱动三类，而货币供给长期过快增长是持续通胀的共同背景。温和通胀被视为经济运行的润滑剂，恶性通胀则会摧毁货币的计价与储蓄功能。"
+    },
+    {
+      "id": "n-inflation-expectations",
+      "title": "通胀预期",
+      "englishName": "Inflation Expectations",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": "n-inflation",
+      "relations": [
+        "n-inflation",
+        "n-interest-rate",
+        "n-fed",
+        "n-cognitive-bias"
+      ],
+      "tags": [
+        "宏观经济",
+        "预期"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "通胀预期是家庭与企业对未来物价上涨幅度的判断，它会自我实现：如果人们预期工资与售价上涨，就会真的要求更高工资、定更高售价。中央银行因此高度重视「预期锚定」，用政策可信度与沟通来管理它。预期一旦失锚，把通胀压回目标所需的代价会显著上升。"
+    },
+    {
+      "id": "n-information-theory",
+      "title": "信息论",
+      "englishName": "Information Theory",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": "n-probability-information",
+      "relations": [
+        "n-entropy",
+        "n-probability",
+        "n-internet",
+        "n-dna"
+      ],
+      "tags": [
+        "信息科学",
+        "通信"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "信息论由香农在 1948 年建立，用比特度量信息量，并给出信道能够可靠传输信息的上限。它证明了在有噪声的信道中仍可几乎无差错地传输，只要速率低于信道容量。信息论不仅解释了通信的极限，也启发了数据压缩、纠错码，并使熵的概念迁移到生物学与计算领域。"
+    },
+    {
+      "id": "n-interest-rate",
+      "title": "利率政策",
+      "englishName": "Interest Rate Policy",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": "n-fed",
+      "relations": [
+        "n-fed",
+        "n-inflation",
+        "n-inflation-expectations",
+        "n-compound-interest"
+      ],
+      "tags": [
+        "中央银行",
+        "金融条件"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "利率是资金的价格，也是跨期选择的标尺：利率上升会抑制借贷与投资，鼓励储蓄。中央银行调整政策利率之后，通过银行间市场、信贷条件与资产价格逐步传导到实体经济。名义利率与实际利率之间的区别，是理解通胀环境下利率行为的关键。"
+    },
+    {
+      "id": "n-international-organization",
+      "title": "国际组织",
+      "englishName": "International Organization",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": "n-global-governance",
+      "relations": [
+        "n-cold-war",
+        "n-trade",
+        "n-public-policy",
+        "n-epidemiology"
+      ],
+      "tags": [
+        "国际关系",
+        "治理"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "国际组织是国家之间为协调特定领域事务而建立的常设机构，如联合国、世界贸易组织与世界卫生组织。它们没有凌驾于主权国家之上的强制力，影响力主要来自规则制定、信息汇聚与合法性赋予。一个国际组织是否有效，很大程度上取决于大国的支持与成员国的履约意愿。"
+    },
+    {
+      "id": "n-internet",
+      "title": "互联网",
+      "englishName": "Internet",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": "n-software-computing",
+      "relations": [
+        "n-semiconductor",
+        "n-information-theory",
+        "n-media",
+        "n-number-theory"
+      ],
+      "tags": [
+        "计算机网络",
+        "基础设施"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "互联网是以 TCP/IP 协议互联的全球网络，用分组交换把数据拆成小包独立寻址传输。分层设计让不同的物理介质与技术可以共存，去中心化的路由使它面对局部故障时具有较强韧性。它不只是技术基础设施，也是当代信息传播与社会组织方式的前提条件。"
+    },
+    {
+      "id": "n-jingwei",
+      "title": "精卫填海",
+      "englishName": "Jingwei Filling the Sea",
+      "type": "concept",
+      "domainId": "humanities-arts",
+      "parentId": "n-shanhaijing",
+      "relations": [
+        "n-shanhaijing",
+        "n-kuafu"
+      ],
+      "tags": [
+        "神话故事",
+        "自然想象"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "精卫填海出自《山海经·北山经》：炎帝之女在东海溺亡，化为衔木石以填东海的鸟。故事的核心不是「能否成功」，而是明知不可为而为之的意志。它常被用来讨论个体意志与自然力量的对抗，与夸父追日共享同一种悲壮的基调。"
+    },
+    {
+      "id": "n-knowledge-graph",
+      "title": "知识图谱",
+      "englishName": "Knowledge Graph",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": "n-ai",
+      "relations": [
+        "n-rag",
+        "n-agent",
+        "n-set-theory",
+        "n-llm"
+      ],
+      "tags": [
+        "知识表示",
+        "语义关系"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "知识图谱用「实体—关系—实体」的三元组结构表示知识，使机器能够沿关系进行检索与推理。与纯文本相比，它把隐含的关联显式化，便于发现跨领域的连接。构建难点在于实体对齐与关系抽取；规模扩大之后，还要处理同一事实的不同版本、冲突与时效问题。"
+    },
+    {
+      "id": "n-kuafu",
+      "title": "夸父追日",
+      "englishName": "Kuafu Chasing the Sun",
+      "type": "concept",
+      "domainId": "humanities-arts",
+      "parentId": "n-shanhaijing",
+      "relations": [
+        "n-shanhaijing",
+        "n-jingwei"
+      ],
+      "tags": [
+        "神话故事",
+        "太阳意象"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "夸父追日出自《山海经·海外北经》：夸父追逐太阳，途中渴死，手杖化为邓林。故事把太阳这一自然对象变成可以追逐的目标，体现了古人对天体的想象与对极限的挑战。它与精卫填海、后羿射日同属一类母题：人与不可抗之物的正面遭遇。"
+    },
+    {
+      "id": "n-language-literature",
+      "title": "语言与文学",
+      "englishName": "Language and Literature",
+      "type": "concept",
+      "domainId": "humanities-arts",
+      "parentId": null,
+      "relations": [
+        "n-linguistics",
+        "n-poetry"
+      ],
+      "tags": [
+        "语言学",
+        "文学"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "语言与文学研究语言的结构与它在文本中的创造性使用。语言学解释句子如何被生成与理解，文学研究则关注修辞、文体与意义的多重性。两者共享同一份材料，却提出不同的问题：一个是「为什么能懂」，一个是「为什么值得读」。"
+    },
+    {
+      "id": "n-linguistics",
+      "title": "语言学",
+      "englishName": "Linguistics",
+      "type": "concept",
+      "domainId": "humanities-arts",
+      "parentId": "n-language-literature",
+      "relations": [
+        "n-poetry",
+        "n-logic",
+        "n-llm",
+        "n-printing"
+      ],
+      "tags": [
+        "语言学",
+        "认知"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "语言学研究语言的结构与使用，通常分为语音、音系、形态、句法、语义与语用等层次。乔姆斯基提出普遍语法假说，认为人具有先天的语言能力；功能主义与语料库研究则强调使用频率与语境的作用。它同时是语言教学、机器翻译与大语言模型研究的基础学科。"
+    },
+    {
+      "id": "n-llm",
+      "title": "LLM（大语言模型）",
+      "englishName": "Large Language Model",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": "n-ai",
+      "relations": [
+        "n-transformer",
+        "n-rag",
+        "n-agent",
+        "n-lora"
+      ],
+      "tags": [
+        "Transformer",
+        "人工智能"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "大语言模型是在海量文本上训练的神经网络，通过反复预测下一个词学习语言的统计结构；规模超过某个阈值后，它表现出翻译、写作与推理等通用能力。其骨架是 Transformer 与注意力机制。模型的知识全部来自训练语料，因此会继承语料中的偏见与错误，也难以可靠区分「记得」与「编造」。"
+    },
+    {
+      "id": "n-logic",
+      "title": "逻辑学",
+      "englishName": "Logic",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": "n-math-foundations",
+      "relations": [
+        "n-proof",
+        "n-set-theory",
+        "n-computational-thinking"
+      ],
+      "tags": [
+        "逻辑学",
+        "推理"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "逻辑学研究有效推理的形式与规则，关心前提如何支持结论，而不关心前提在事实上说的是什么。命题逻辑与谓词逻辑用符号语言刻画「如果—那么」、量词与否定，使推理的正确性可以被机械地检验。它是数学证明、程序验证与人工智能知识表示共同的底层工具。"
+    },
+    {
+      "id": "n-lora",
+      "title": "LoRA",
+      "englishName": "Low-Rank Adaptation",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": "n-transformer",
+      "relations": [
+        "n-llm",
+        "n-transformer",
+        "n-neural-network"
+      ],
+      "tags": [
+        "参数高效微调",
+        "LLM"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "LoRA（低秩适配）在原有权重旁插入一对低秩矩阵来微调模型，只训练这一小部分参数就能让大模型适配特定任务。冻结主干、只更新低秩增量，使微调所需的显存与存储大幅下降。多个 LoRA 可以在同一基座模型上切换加载，这让「一个模型多种用途」变得现实可行。"
+    },
+    {
+      "id": "n-machine-learning",
+      "title": "机器学习",
+      "englishName": "Machine Learning",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": "n-ai",
+      "relations": [
+        "n-neural-network",
+        "n-statistics",
+        "n-computational-thinking"
+      ],
+      "tags": [
+        "人工智能",
+        "统计学习"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "机器学习让程序从数据中自动归纳规律，而不是由人逐条编写规则。按监督信号可分为监督学习、无监督学习与强化学习，它们的共同前提是训练数据的分布与使用时的分布足够接近。模型在训练集上表现很好而在新数据上失效称为过拟合，是实践中最常见的失败模式。"
+    },
+    {
+      "id": "n-macroeconomics",
+      "title": "宏观经济学",
+      "englishName": "Macroeconomics",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": null,
+      "relations": [
+        "n-gdp",
+        "n-inflation",
+        "n-trade"
+      ],
+      "tags": [
+        "经济学",
+        "总量"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "宏观经济学研究经济总量的波动与增长：产出、就业、物价与国际收支如何相互影响。它的核心分歧在于短期需求管理与长期供给能力的关系，以及政策是否真的有效。数据修订与因果识别，使这一领域的实证结论常被反复检验。"
+    },
+    {
+      "id": "n-market-failure",
+      "title": "市场失灵",
+      "englishName": "Market Failure",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": "n-supply-demand",
+      "relations": [
+        "n-supply-demand",
+        "n-public-policy",
+        "n-climate",
+        "n-corporate-organization"
+      ],
+      "tags": [
+        "微观经济学",
+        "公共政策"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "市场失灵指自由市场无法实现资源有效配置的情形，典型来源包括外部性、公共品、垄断与信息不对称。污染是负外部性的标准案例：成本由社会承担，却不进入交易价格。纠正手段包括征税、管制、界定产权与公共供给，每一种都带着自身的代价与副作用。"
+    },
+    {
+      "id": "n-math-foundations",
+      "title": "数学基础",
+      "englishName": "Foundations of Mathematics",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": null,
+      "relations": [
+        "n-logic",
+        "n-set-theory",
+        "n-proof"
+      ],
+      "tags": [
+        "数学",
+        "基础"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "数学基础研究数学本身建立在什么之上：公理、集合、证明与可计算性。十九世纪末的集合论悖论迫使数学家重新审视「什么是合法的定义」，由此产生了公理化集合论与形式化证明。这一领域也让「可证明」与「为真」第一次被区分开来。"
+    },
+    {
+      "id": "n-media",
+      "title": "传播与媒体",
+      "englishName": "Media and Communication",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": "n-media-opinion",
+      "relations": [
+        "n-printing",
+        "n-internet",
+        "n-democracy",
+        "n-cognitive-bias"
+      ],
+      "tags": [
+        "传播学",
+        "信息社会"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "传播与媒体研究信息如何被生产、筛选与接收。议程设置理论指出，媒体未必决定你怎么想，却常常决定你在想什么；回音室与选择性接触会进一步放大既有立场。传播技术的每一次变迁——从印刷到算法推荐——都改变了公共讨论的规模与结构。"
+    },
+    {
+      "id": "n-media-opinion",
+      "title": "媒体与舆论",
+      "englishName": "Media and Public Opinion",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": null,
+      "relations": [
+        "n-media",
+        "n-democracy",
+        "n-cognitive-bias"
+      ],
+      "tags": [
+        "传播学",
+        "舆论"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "媒体与舆论研究公共意见如何形成、扩散与被操纵。议题显著性、框架效应与情绪传播共同决定人们关注什么、如何归因。算法推荐重塑了这一过程：它提高了信息获取效率，也放大了既有立场与极化。"
+    },
+    {
+      "id": "n-memory",
+      "title": "海马体与记忆",
+      "englishName": "Hippocampus and Memory",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": "n-nervous-system",
+      "relations": [
+        "n-nervous-system",
+        "n-sleep",
+        "n-cognitive-bias"
+      ],
+      "tags": [
+        "神经科学",
+        "认知心理学"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "海马体是位于颞叶内侧的结构，对情景记忆的形成与空间定位至关重要。它把短期经验整合进长期记忆，并在睡眠中通过反复「重放」参与巩固。著名患者 H.M. 在双侧海马被切除后无法形成新的长期记忆，却仍能学会新的动作技能，这说明记忆并非单一系统。"
+    },
+    {
+      "id": "n-mesopotamia",
+      "title": "两河流域文明",
+      "englishName": "Mesopotamian Civilization",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": "n-ancient-civilization",
+      "relations": [
+        "n-ancient-civilization",
+        "n-ancient-egypt",
+        "n-geometry"
+      ],
+      "tags": [
+        "世界史",
+        "文字起源"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "两河流域（今伊拉克一带）的苏美尔、阿卡德与巴比伦诸城邦，是已知最早出现文字的社会之一。楔形文字最初用于记录粮食与牲畜账目，后来扩展到法律、天文与文学，《汉谟拉比法典》是其代表。轮车、六十进制与大型灌溉系统也都发源于这一地区。"
+    },
+    {
+      "id": "n-metabolism",
+      "title": "代谢",
+      "englishName": "Metabolism",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": "n-nutrition-metabolism",
+      "relations": [
+        "n-nutrition",
+        "n-fatty-acid",
+        "n-exercise-training"
+      ],
+      "tags": [
+        "生理学",
+        "能量"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "代谢是生物体内全部化学反应的总和，包括分解物质获取能量的分解代谢与合成物质的合成代谢。ATP 作为通用能量货币在两者之间转移能量，酶则决定这些反应能否在体温条件下进行。基础代谢率受体重、肌肉量与遗传影响，是能量平衡与体重管理的核心变量。"
+    },
+    {
+      "id": "n-microbiome",
+      "title": "微生物组",
+      "englishName": "Microbiome",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": "n-immunology",
+      "relations": [
+        "n-immune-system",
+        "n-nutrition",
+        "n-fermentation"
+      ],
+      "tags": [
+        "微生物学",
+        "肠道菌群"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "微生物组指共生在人体表面与体内的细菌、古菌、真菌与病毒群落，其中肠道菌群数量最多。它们帮助分解部分膳食纤维、合成某些维生素，并与免疫系统持续「对话」以训练其耐受性。菌群组成受饮食、药物与年龄影响，与多种疾病相关，但因果关系常常难以确证。"
+    },
+    {
+      "id": "n-microeconomics",
+      "title": "微观经济学",
+      "englishName": "Microeconomics",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": null,
+      "relations": [
+        "n-supply-demand",
+        "n-opportunity-cost",
+        "n-market-failure"
+      ],
+      "tags": [
+        "经济学",
+        "价格"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "微观经济学研究个体与企业在稀缺条件下的选择，以及这些选择如何汇成价格与产量。它的基本工具是边际分析与机会成本：理性决策比较的是增量收益与增量代价。现实中的信息不对称与行为偏差，构成了对标准模型的主要修正。"
+    },
+    {
+      "id": "n-modern-transformation",
+      "title": "近现代转型",
+      "englishName": "Modern Transformation",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": null,
+      "relations": [
+        "n-renaissance",
+        "n-industrial-revolution",
+        "n-cold-war"
+      ],
+      "tags": [
+        "近现代史",
+        "社会变迁"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "近现代转型研究从文艺复兴到冷战的世界如何在思想、技术与制度上被重塑。它的主线是理性化与工业化：知识生产方式的改变，最终改变了权力与日常生活。这一进程并不均衡，殖民、战争与滞后发展始终与之并行。"
+    },
+    {
+      "id": "n-monetary-policy",
+      "title": "货币政策",
+      "englishName": "Monetary Policy",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": "n-money-finance",
+      "relations": [
+        "n-fed",
+        "n-interest-rate",
+        "n-inflation",
+        "n-inflation-expectations"
+      ],
+      "tags": [
+        "宏观经济学",
+        "央行"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "货币政策是中央银行通过调节货币供给与利率来影响总需求的工具，目标通常是物价稳定与充分就业。常见手段包括政策利率、存款准备金率与公开市场操作。它的传导存在时滞，又受银行放贷意愿与公众预期影响，因此效果并非可以精确调节的旋钮。"
+    },
+    {
+      "id": "n-money-finance",
+      "title": "货币与金融",
+      "englishName": "Money and Finance",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": null,
+      "relations": [
+        "n-monetary-policy",
+        "n-compound-interest",
+        "n-inflation"
+      ],
+      "tags": [
+        "金融",
+        "货币"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "货币与金融研究货币的创造、利率的形成与资金的跨期配置，以及金融体系如何把储蓄转化为投资。风险与收益的匹配是它的核心问题：任何高回报都对应某种未被定价的风险。金融危机的共同模式是杠杆与期限错配的累积。"
+    },
+    {
+      "id": "n-music-theory",
+      "title": "音乐理论",
+      "englishName": "Music Theory",
+      "type": "concept",
+      "domainId": "humanities-arts",
+      "parentId": "n-aesthetics",
+      "relations": [
+        "n-aesthetics",
+        "n-poetry"
+      ],
+      "tags": [
+        "音乐",
+        "和声"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "音乐理论研究音高、节奏、和声与曲式如何组织听觉经验。十二平均律让转调在键盘乐器上成为可能，功能和声则描述了和弦之间的倾向与解决关系。不同文化拥有各自的音阶与调式体系，所谓「和谐」的标准并不是普世一致的。"
+    },
+    {
+      "id": "n-myth-classics",
+      "title": "神话与典籍",
+      "englishName": "Mythology and Classics",
+      "type": "concept",
+      "domainId": "humanities-arts",
+      "parentId": null,
+      "relations": [
+        "n-shanhaijing",
+        "n-jingwei",
+        "n-kuafu"
+      ],
+      "tags": [
+        "神话学",
+        "古代文献"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "神话与典籍研究早期文本中的世界观、神灵谱系与叙事母题。神话不是「错误的历史」，而是古人解释自然与社会秩序的方式，其结构常在不同文化间重复出现。文本的成书过程、版本差异与后世改写，同样是研究的重点。"
+    },
+    {
+      "id": "n-nervous-system",
+      "title": "神经系统",
+      "englishName": "Nervous System",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": "n-anatomy-physiology",
+      "relations": [
+        "n-memory",
+        "n-neural-network",
+        "n-sleep"
+      ],
+      "tags": [
+        "神经科学",
+        "人体结构"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "神经系统由中枢（脑与脊髓）和周围神经组成，用神经元以电信号与突触化学传递处理信息，控制感觉、运动与内脏活动。人脑约有八百多亿个神经元，决定功能的主要是连接方式而不是数量。它既是记忆、情绪与意识的物质基础，也是神经系统疾病的作用部位。"
+    },
+    {
+      "id": "n-neural-network",
+      "title": "神经网络",
+      "englishName": "Neural Network",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": "n-machine-learning",
+      "relations": [
+        "n-machine-learning",
+        "n-computer-vision",
+        "n-transformer",
+        "n-nervous-system"
+      ],
+      "tags": [
+        "深度学习",
+        "模型结构"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "神经网络由多层可调的加权连接组成，训练时通过反向传播按误差梯度调整参数。层数与宽度的增加使模型能拟合高度非线性的映射，而激活函数与归一化方式决定了训练能否稳定收敛。它的灵感来自生物神经元，但实际工作机制与人脑的运作方式相去甚远。"
+    },
+    {
+      "id": "n-night-sky",
+      "title": "夜空与天体观测",
+      "englishName": "Night Sky Observation",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-astronomy",
+      "relations": [
+        "n-solar-system",
+        "n-solar-terms"
+      ],
+      "tags": [
+        "天文学",
+        "观测科学"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "夜空与天体观测指用肉眼或仪器记录日月星辰的位置、亮度与变化，是人类最早的系统性科学活动之一。长期积累的星表与天象记录，为历法制订、航海定位与天文学理论提供了第一手数据。现代观测已扩展到射电、红外与 X 射线等波段，把肉眼可见的星空扩展成全波段的宇宙。"
+    },
+    {
+      "id": "n-number-algebra",
+      "title": "数与代数",
+      "englishName": "Numbers and Algebra",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": null,
+      "relations": [
+        "n-number-theory",
+        "n-prime"
+      ],
+      "tags": [
+        "数学",
+        "代数"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "数与代数研究数的运算结构与方程的解法，从自然数一路扩展到整数、有理数、实数、复数，再到抽象群、环、域。抽象的价值在于：同一套定理可以同时用于整数、多项式与对称变换。密码学与编码理论都建立在这一分支的结果之上。"
+    },
+    {
+      "id": "n-number-theory",
+      "title": "数论",
+      "englishName": "Number Theory",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": "n-number-algebra",
+      "relations": [
+        "n-prime",
+        "n-set-theory",
+        "n-internet"
+      ],
+      "tags": [
+        "数学",
+        "整数"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "数论研究整数的性质，包括整除、同余、素数与整系数方程的可解性。它的问题往往陈述极简单而证明极困难，费马大定理从提出到被证明用了三百五十八年。看似纯粹的数论在密码学中找到了关键用途：RSA 加密的安全性正建立在整数分解的困难之上。"
+    },
+    {
+      "id": "n-nutrition",
+      "title": "营养与健康",
+      "englishName": "Nutrition and Health",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": "n-metabolism",
+      "relations": [
+        "n-metabolism",
+        "n-fatty-acid",
+        "n-trans-fat",
+        "n-microbiome",
+        "n-food-science"
+      ],
+      "tags": [
+        "营养学",
+        "公共卫生"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "营养学研究人体如何从食物获得能量与必需营养素，包括蛋白质、脂类、碳水化合物、维生素、矿物质与水。健康饮食的核心是总量与结构的长期平衡，而不是某一种「超级食物」。营养研究的难点在于效应缓慢、混杂因素极多，结论常被媒体简化成片面口号。"
+    },
+    {
+      "id": "n-nutrition-metabolism",
+      "title": "代谢与营养",
+      "englishName": "Metabolism and Nutrition",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": null,
+      "relations": [
+        "n-metabolism",
+        "n-nutrition",
+        "n-fatty-acid"
+      ],
+      "tags": [
+        "代谢",
+        "营养"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "代谢与营养研究能量与物质在体内如何被转化、储存与消耗，以及膳食结构如何影响这些过程。它把分子层面的生化反应与人群层面的慢病风险联系起来。这一领域的证据强度差异极大：营养素缺乏的因果清晰，而单一食物的长期效应往往难以确证。"
+    },
+    {
+      "id": "n-oceanography",
+      "title": "海洋学",
+      "englishName": "Oceanography",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-earth-science",
+      "relations": [
+        "n-deep-sea",
+        "n-climate",
+        "n-plate-tectonics"
+      ],
+      "tags": [
+        "海洋科学",
+        "地球系统"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "海洋学研究海水的物理、化学与生物过程，以及海洋与大气、海底的相互作用。洋流像一条巨大的传送带搬运热量，因而直接影响气候格局。深海探测技术的进步才让海底地形、热液活动与深海生物进入系统研究的范围。"
+    },
+    {
+      "id": "n-opportunity-cost",
+      "title": "机会成本",
+      "englishName": "Opportunity Cost",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": "n-microeconomics",
+      "relations": [
+        "n-supply-demand",
+        "n-compound-interest",
+        "n-cognitive-bias",
+        "n-budget-management"
+      ],
+      "tags": [
+        "经济学思维",
+        "决策"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "机会成本指为了得到某样东西而放弃的最有价值的备选方案，它是决策的真正成本。资源有限意味着任何选择都在放弃其他可能，因此「免费」往往只是成本被转移或隐藏了。把已经付出的沉没成本当作继续投入的理由，是个人与企业最常犯的错误之一。"
+    },
+    {
+      "id": "n-outdoor-travel",
+      "title": "户外与旅行",
+      "englishName": "Outdoors and Travel",
+      "type": "concept",
+      "domainId": "life-practice",
+      "parentId": null,
+      "relations": [
+        "n-wilderness-survival",
+        "n-travel-geography",
+        "n-climate"
+      ],
+      "tags": [
+        "户外",
+        "旅行"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "户外与旅行研究如何在陌生环境中安全、有效地移动与停留：路线规划、装备选择、天气判断与风险预案。它的核心是冗余与退路：任何计划都应保留一条在条件恶化时撤回的路径。对环境的尊重往往比对装备的依赖更能保证安全。"
+    },
+    {
+      "id": "n-personal-wellbeing",
+      "title": "个人健康与财务",
+      "englishName": "Personal Wellbeing",
+      "type": "concept",
+      "domainId": "life-practice",
+      "parentId": null,
+      "relations": [
+        "n-exercise-training",
+        "n-budget-management",
+        "n-sleep"
+      ],
+      "tags": [
+        "健康",
+        "理财"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "个人健康与财务研究如何管理两项最重要的长期资源：身体与现金流。二者的共同点是复利效应——微小的日常习惯在数十年尺度上决定结果，而剧烈改变往往难以持续。可行策略通常是小步、可测量、能坚持。"
+    },
+    {
+      "id": "n-philosophy-aesthetics",
+      "title": "哲学与美学",
+      "englishName": "Philosophy and Aesthetics",
+      "type": "concept",
+      "domainId": "humanities-arts",
+      "parentId": null,
+      "relations": [
+        "n-epistemology",
+        "n-aesthetics",
+        "n-ethics"
+      ],
+      "tags": [
+        "哲学",
+        "美学"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "哲学与美学追问知识何以可能、价值何以成立、美与崇高如何被经验。它不产出可验证的事实，而是澄清概念、暴露前提、比较不同答案的代价。审美判断的普遍性问题是这一分支的核心难题：美似乎既是主观的，又要求他人同意。"
+    },
+    {
+      "id": "n-photosynthesis",
+      "title": "光合作用",
+      "englishName": "Photosynthesis",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-biology",
+      "relations": [
+        "n-carbon-cycle",
+        "n-chemosynthesis",
+        "n-chlorophyll",
+        "n-chloroplast",
+        "n-children-media"
+      ],
+      "tags": [
+        "生物学",
+        "能量代谢"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "绿色植物与部分微生物利用光能，将二氧化碳和水转化为有机物并释放氧气的核心生化过程。它把太阳能固定成化学能，是几乎所有食物链的起点，也是大气中氧气的主要来源。整个过程可分为依赖光的反应与固定碳的反应两步：前者在类囊体膜上完成，后者在基质中进行。"
+    },
+    {
+      "id": "n-physics",
+      "title": "物理学",
+      "englishName": "Physics",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": null,
+      "relations": [
+        "n-electromagnetism",
+        "n-quantum-mechanics",
+        "n-entropy"
+      ],
+      "tags": [
+        "物质科学",
+        "学科"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "物理学研究物质、能量、时空及其相互作用的基本规律，追求用尽量少的定律解释尽量多的现象。它的方法特征是可检验的定量预测：理论必须先给出可测量的数值，再接受实验裁决。从牛顿力学到量子场论，物理学的每次范式更替都重塑了其他学科的语言。"
+    },
+    {
+      "id": "n-plate-tectonics",
+      "title": "板块构造",
+      "englishName": "Plate Tectonics",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-earth-science",
+      "relations": [
+        "n-climate",
+        "n-hydrothermal",
+        "n-deep-sea"
+      ],
+      "tags": [
+        "地质学",
+        "地球科学"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "板块构造学说认为岩石圈被划分为若干刚性板块，它们在地幔对流的驱动下相互分离、碰撞或错动。地震、火山、山脉与海沟的分布大多可以用板块边界来解释，它把地表看似零散的地质现象统一进一个动力学框架。该学说在二十世纪六十年代整合了大陆漂移与海底扩张的证据后确立。"
+    },
+    {
+      "id": "n-poetry",
+      "title": "诗歌",
+      "englishName": "Poetry",
+      "type": "concept",
+      "domainId": "humanities-arts",
+      "parentId": "n-linguistics",
+      "relations": [
+        "n-linguistics",
+        "n-aesthetics"
+      ],
+      "tags": [
+        "文学",
+        "韵律"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "诗歌是以凝练的语言、节奏与意象表达经验的文体，押韵、格律与分行是它常见的形式手段。不同语言的诗律依赖各自的语音特征：汉语讲究平仄与对仗，英语讲究重音与音步。诗歌的翻译几乎必然是一次再创作，因为声音与意义很难同时被保留。"
+    },
+    {
+      "id": "n-political-theory",
+      "title": "政治理论",
+      "englishName": "Political Theory",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": null,
+      "relations": [
+        "n-social-contract",
+        "n-democracy",
+        "n-rule-of-law"
+      ],
+      "tags": [
+        "政治哲学",
+        "制度"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "政治理论研究权力的正当性来源、制度设计与自由平等的关系。它提供的是概念框架而非操作手册：用来判断某项安排是否可辩护。不同传统对「谁应当统治」给出截然不同的答案，而这些答案塑造了现实中的宪制选择。"
+    },
+    {
+      "id": "n-prime",
+      "title": "素数",
+      "englishName": "Prime Number",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": "n-number-theory",
+      "relations": [
+        "n-number-theory",
+        "n-internet",
+        "n-information-theory"
+      ],
+      "tags": [
+        "数论",
+        "整数"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "素数是大于一且只能被一和自身整除的自然数，算术基本定理保证每个大于一的整数都能唯一分解为素数的乘积。素数在自然数中的分布极不规则，素数定理给出了它密度的渐近估计，而更精确的黎曼猜想至今未被解决。大素数相乘容易、分解极难，这一不对称性支撑了现代公钥加密。"
+    },
+    {
+      "id": "n-printing",
+      "title": "印刷术",
+      "englishName": "Printing",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": "n-renaissance",
+      "relations": [
+        "n-renaissance",
+        "n-silk-road",
+        "n-media"
+      ],
+      "tags": [
+        "技术史",
+        "知识传播"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "印刷术把文字从手工抄写中解放出来，使知识可以低成本地复制与流通。中国唐代已有成熟的雕版印刷，北宋毕昇发明了活字；十五世纪古腾堡把活字、油墨与压印机结合，形成可规模化的印刷体系。信息成本的下降，被视为现代知识社会形成的关键条件之一。"
+    },
+    {
+      "id": "n-probability",
+      "title": "概率论",
+      "englishName": "Probability",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": "n-probability-information",
+      "relations": [
+        "n-bayes-theorem",
+        "n-statistics",
+        "n-entropy"
+      ],
+      "tags": [
+        "数学",
+        "随机性"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "概率论用数学方式刻画随机现象，把「可能性的大小」定义为满足公理的非负可加测度。大数定律说明大量重复试验的频率会趋于概率，中心极限定理则解释了误差为何常呈正态分布。它是一切统计推断、风险评估与机器学习预测的基础。"
+    },
+    {
+      "id": "n-probability-information",
+      "title": "概率与信息",
+      "englishName": "Probability and Information",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": null,
+      "relations": [
+        "n-probability",
+        "n-information-theory",
+        "n-game-theory"
+      ],
+      "tags": [
+        "数学",
+        "不确定性"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "概率与信息研究不确定性如何被度量、推断与压缩。概率给出信念的更新规则，信息论给出压缩与传输的极限，博弈论则处理多方在不确定下的策略选择。三者共享同一套数学工具，也因此共同构成现代机器学习与通信系统的理论基础。"
+    },
+    {
+      "id": "n-proof",
+      "title": "证明与公理",
+      "englishName": "Proof and Axiom",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": "n-logic",
+      "relations": [
+        "n-logic",
+        "n-geometry",
+        "n-set-theory"
+      ],
+      "tags": [
+        "数学基础",
+        "证明论"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "公理是不加证明而被接受的基本命题，定理则由公理出发、经合法推理逐步导出。这一体系由欧几里得《几何原本》确立，并在十九世纪因非欧几何与集合论悖论而被重新审视。哥德尔不完备定理进一步指出：任何足够丰富且一致的公理系统中，都存在既不能被证明也不能被否证的命题。"
+    },
+    {
+      "id": "n-psychology-cognition",
+      "title": "心理与认知",
+      "englishName": "Psychology and Cognition",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": null,
+      "relations": [
+        "n-cognitive-bias",
+        "n-memory",
+        "n-sleep"
+      ],
+      "tags": [
+        "心理学",
+        "认知科学"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "心理与认知研究心智如何处理信息、形成情绪与做出判断，方法包括行为实验、脑成像与计算建模。它的关键发现之一是：多数判断由快速直觉完成，理性审议只在少数场合介入。认知偏差、记忆重构与情绪调节都属于这一框架下的现象。"
+    },
+    {
+      "id": "n-public-institutions",
+      "title": "公共制度",
+      "englishName": "Public Institutions",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": null,
+      "relations": [
+        "n-education-system",
+        "n-public-policy",
+        "n-rule-of-law"
+      ],
+      "tags": [
+        "公共治理",
+        "制度"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "公共制度研究教育、医疗、社会保障与行政体系如何组织公共资源。制度设计的关键在于激励与信息：同样的目标，不同的组织方式会产生完全不同的行为。评估制度要同时看效率、公平与可执行性，三者常相互冲突。"
+    },
+    {
+      "id": "n-public-policy",
+      "title": "公共政策",
+      "englishName": "Public Policy",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": "n-public-institutions",
+      "relations": [
+        "n-rule-of-law",
+        "n-epidemiology",
+        "n-urbanization",
+        "n-ethics"
+      ],
+      "tags": [
+        "公共治理",
+        "决策"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "公共政策是政府为解决公共问题而做出的选择，包含目标设定、工具选择与资源配置。政策分析关注有效性、效率与分配后果，同时必须面对执行环节的走样。好的政策通常依赖三件事：清晰的目标、可靠的数据，以及对实施者激励结构的准确预判。"
+    },
+    {
+      "id": "n-quantum-computing",
+      "title": "量子计算",
+      "englishName": "Quantum Computing",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": "n-software-computing",
+      "relations": [
+        "n-quantum-mechanics",
+        "n-semiconductor",
+        "n-information-theory",
+        "n-prime"
+      ],
+      "tags": [
+        "量子信息",
+        "计算模型"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "量子计算利用叠加与纠缠来表示和操作信息，量子比特可以同时处于多个状态的组合。在少数问题上（如大数分解、量子多体模拟）存在指数级加速的算法，但对多数日常任务并没有优势。主要障碍是退相干与纠错开销：需要大量物理量子比特的冗余，才能构成一个可靠的逻辑量子比特。"
+    },
+    {
+      "id": "n-quantum-mechanics",
+      "title": "量子力学",
+      "englishName": "Quantum Mechanics",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-physics",
+      "relations": [
+        "n-entropy",
+        "n-electromagnetism",
+        "n-quantum-computing",
+        "n-semiconductor"
+      ],
+      "tags": [
+        "物理学",
+        "微观世界"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "量子力学描述微观粒子的行为，核心特征包括能量量子化、波粒二象性以及测量会改变被测状态。薛定谔方程给出概率幅的演化规律，不确定性原理限定了共轭物理量能够同时达到的精度。它精确预言了原子光谱、化学键与半导体行为，是现代化学、材料科学与电子工业的理论基础。"
+    },
+    {
+      "id": "n-rag",
+      "title": "RAG",
+      "englishName": "Retrieval-Augmented Generation",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": "n-llm",
+      "relations": [
+        "n-llm",
+        "n-agent",
+        "n-knowledge-graph",
+        "n-information-theory"
+      ],
+      "tags": [
+        "知识检索",
+        "LLM"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "RAG（检索增强生成）在生成之前先从外部知识库检索相关片段，把检索结果作为上下文送入模型。它让模型可以使用训练数据之外、且能随时更新的资料，并让答案带有可追溯的来源。效果上限主要由检索质量与文档切分策略决定：检索错了，生成得再流畅也没有意义。"
+    },
+    {
+      "id": "n-renaissance",
+      "title": "文艺复兴",
+      "englishName": "Renaissance",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": "n-modern-transformation",
+      "relations": [
+        "n-printing",
+        "n-visual-design",
+        "n-ancient-greece",
+        "n-industrial-revolution"
+      ],
+      "tags": [
+        "人文主义",
+        "艺术史"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "文艺复兴是十四至十七世纪发端于意大利的思想与艺术运动，主张回到古典文献，并以人的经验为中心重新审视世界。透视法、解剖学与印刷术结合，使艺术与科学同时获得新的表达与传播工具。它与「中世纪」并非截然断裂，既有延续也有明显的转向。"
+    },
+    {
+      "id": "n-robotics",
+      "title": "机器人技术",
+      "englishName": "Robotics",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": "n-hardware-engineering",
+      "relations": [
+        "n-agent",
+        "n-computer-vision",
+        "n-machine-learning"
+      ],
+      "tags": [
+        "自动化",
+        "控制"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "机器人技术把感知、决策与执行结合起来，让机器在物理世界中完成动作。核心问题包括运动学与动力学建模、传感器融合、路径规划，以及在不确定环境中的闭环控制。与纯软件系统不同，它必须面对真实世界的噪声、通信延迟与不可逆的安全边界。"
+    },
+    {
+      "id": "n-roman-empire",
+      "title": "罗马帝国",
+      "englishName": "Roman Empire",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": "n-ancient-greece",
+      "relations": [
+        "n-ancient-greece",
+        "n-rule-of-law",
+        "n-architecture"
+      ],
+      "tags": [
+        "世界史",
+        "法律史"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "罗马从一座城邦扩张为横跨地中海的大帝国，依靠法律体系、道路网络与军团组织维持统治。罗马法中关于契约、产权与诉讼的概念经中世纪与近代继承，成为大陆法系的基础。帝国后期在财政、军事与人口压力下分裂并衰亡，其遗产主要通过宗教、文字与城市形态延续。"
+    },
+    {
+      "id": "n-rule-of-law",
+      "title": "法治",
+      "englishName": "Rule of Law",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": "n-democracy",
+      "relations": [
+        "n-democracy",
+        "n-public-policy",
+        "n-roman-empire",
+        "n-social-contract"
+      ],
+      "tags": [
+        "法律",
+        "制度"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "法治指公共权力本身受公开、稳定、可预期的规则约束，任何人不能凌驾于法律之上。它要求法律事先公布、平等适用、司法独立，并为权力的行使提供可用的救济渠道。与「以法而治」不同，法治首要约束的对象是行使权力的那个人或机构。"
+    },
+    {
+      "id": "n-science-literacy",
+      "title": "科学素养",
+      "englishName": "Science Literacy",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": "n-education-system",
+      "relations": [
+        "n-education-system",
+        "n-epistemology",
+        "n-children-media",
+        "n-cognitive-bias"
+      ],
+      "tags": [
+        "教育学",
+        "批判性思维"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "科学素养指理解科学的基本概念、方法与限度，并据此判断信息可靠程度的能力。它不只是记住结论，而是知道结论是如何被检验的、什么样的证据才算充分。在信息过载的环境里，它决定了一个人抵抗伪科学、营销话术与情绪化叙事的实际能力。"
+    },
+    {
+      "id": "n-semiconductor",
+      "title": "半导体",
+      "englishName": "Semiconductor",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": "n-hardware-engineering",
+      "relations": [
+        "n-atom",
+        "n-electromagnetism",
+        "n-quantum-mechanics",
+        "n-internet"
+      ],
+      "tags": [
+        "电子工程",
+        "材料"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "半导体是导电性介于导体与绝缘体之间的材料，通过掺杂与外加电场可以精确控制其载流子浓度。硅基 PN 结与场效应结构构成了晶体管，晶体管再组成集成电路。制程微缩让同样面积上的晶体管数量持续增长，但接近物理极限之后，散热与漏电成了主要约束。"
+    },
+    {
+      "id": "n-set-theory",
+      "title": "集合论",
+      "englishName": "Set Theory",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": "n-math-foundations",
+      "relations": [
+        "n-logic",
+        "n-number-theory",
+        "n-calculus"
+      ],
+      "tags": [
+        "数学基础",
+        "无穷"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "集合论只用「元素属于集合」这一个基本关系来描述数学对象，并由此定义函数、关系与无穷。康托尔建立的基数理论让不同大小的无穷第一次可以被比较，也暴露出朴素集合观的矛盾。二十世纪的形式化工作把数学的大部分内容建立在集合论公理之上，它因此常被视为数学的共同语言。"
+    },
+    {
+      "id": "n-shanhaijing",
+      "title": "《山海经》",
+      "englishName": "Classic of Mountains and Seas",
+      "type": "concept",
+      "domainId": "humanities-arts",
+      "parentId": "n-myth-classics",
+      "relations": [
+        "n-jingwei",
+        "n-kuafu",
+        "n-ancient-civilization"
+      ],
+      "tags": [
+        "中国神话",
+        "古代地理"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "《山海经》是中国先秦时期的地理与神话文献，分《山经》与《海经》两部分，记载山川、物产、异兽与神灵。它的叙述介于地理志与神话叙事之间，反映的是古人对世界的认知方式与想象边界。后世的神话研究、民俗学与文学创作大量取材于此。"
+    },
+    {
+      "id": "n-silk-road",
+      "title": "丝绸之路",
+      "englishName": "Silk Road",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": "n-exchange-networks",
+      "relations": [
+        "n-age-of-discovery",
+        "n-printing",
+        "n-han-dynasty",
+        "n-trade"
+      ],
+      "tags": [
+        "欧亚贸易",
+        "文明交流"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "丝绸之路是连接东亚与地中海的陆上与海上贸易网络。除了丝绸、瓷器、香料与贵金属，宗教、技术与作物也沿途传播。它不是一条固定的道路，而是一组随政治形势不断变迁的路线与中转城市。造纸术、佛教与伊斯兰教都曾借这一网络扩散。"
+    },
+    {
+      "id": "n-sleep",
+      "title": "睡眠",
+      "englishName": "Sleep",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": "n-anatomy-physiology",
+      "relations": [
+        "n-memory",
+        "n-nervous-system",
+        "n-immune-system",
+        "n-cardiovascular"
+      ],
+      "tags": [
+        "生理学",
+        "健康"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "睡眠是周期性的、可逆的意识降低状态，由昼夜节律与睡眠压力共同调节。它包含快速眼动与非快速眼动多个阶段，深睡阶段对体力恢复与记忆巩固尤为关键。长期睡眠不足与代谢、免疫及情绪问题相关；咖啡因通过阻断腺苷受体推迟睡意，酒精则会破坏睡眠结构。"
+    },
+    {
+      "id": "n-social-contract",
+      "title": "社会契约",
+      "englishName": "Social Contract",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": "n-political-theory",
+      "relations": [
+        "n-democracy",
+        "n-ethics",
+        "n-rule-of-law"
+      ],
+      "tags": [
+        "政治哲学",
+        "正当性"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "社会契约论用「人们让渡部分自由以换取秩序与安全」来解释政治权威的正当性来源，霍布斯、洛克与卢梭给出了截然不同的版本。它把统治的根据从血缘与神意转向前提性的同意，为现代宪政提供了思想基础。需要记住这是一套思想实验而非历史事实，它的解释力与局限都源于此。"
+    },
+    {
+      "id": "n-social-structure",
+      "title": "社会结构",
+      "englishName": "Social Structure",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": null,
+      "relations": [
+        "n-urbanization",
+        "n-demography",
+        "n-media-opinion"
+      ],
+      "tags": [
+        "社会学",
+        "分层"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "社会结构研究阶层、家庭、城乡与职业群体如何组织社会，以及个体机会如何被这些位置塑造。社会流动性的高低，往往比收入差距本身更能说明一个社会的开放性。结构性因素与个人选择的界限，是这一领域长期争论的问题。"
+    },
+    {
+      "id": "n-software-computing",
+      "title": "软件与计算",
+      "englishName": "Software and Computing",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": null,
+      "relations": [
+        "n-internet",
+        "n-quantum-computing",
+        "n-computational-thinking"
+      ],
+      "tags": [
+        "计算机科学",
+        "系统"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T13:44:55+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "软件与计算研究如何用可执行的指令描述与解决问题，涵盖算法、数据结构、编程语言、操作系统与网络。抽象层次是这一领域的核心方法：每一层都隐藏下层的细节，让人能在合适的粒度上思考。性能、可靠性与可维护性之间的权衡贯穿其中。"
+    },
+    {
+      "id": "n-solar-system",
+      "title": "太阳系",
+      "englishName": "Solar System",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-night-sky",
+      "relations": [
+        "n-night-sky",
+        "n-galaxy",
+        "n-plate-tectonics"
+      ],
+      "tags": [
+        "天文学",
+        "行星科学"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "太阳系由太阳、八颗行星、矮行星、卫星以及大量小行星与彗星组成，引力把它们约束在以太阳为中心的系统中。太阳占系统总质量的绝大部分，是地球能量与气候的根本来源。行星按成分分为类地行星与气态巨行星，而轨道的共面性与同向性提示它们起源于同一片原始星云。"
+    },
+    {
+      "id": "n-solar-terms",
+      "title": "二十四节气",
+      "englishName": "24 Solar Terms",
+      "type": "concept",
+      "domainId": "history-civilization",
+      "parentId": "n-agriculture",
+      "relations": [
+        "n-agriculture",
+        "n-night-sky"
+      ],
+      "tags": [
+        "中国传统文化",
+        "天文历法"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "二十四节气是中国古代依据太阳周年运动划分的时间体系，每十五度一个节气，用来指导农事与日常生活。它本质上属于阳历划分，与月相无关，因此能稳定对应季节与物候。2016 年，二十四节气被列入联合国教科文组织人类非物质文化遗产名录。"
+    },
+    {
+      "id": "n-statistics",
+      "title": "统计学",
+      "englishName": "Statistics",
+      "type": "concept",
+      "domainId": "mathematics-logic",
+      "parentId": "n-probability",
+      "relations": [
+        "n-probability",
+        "n-bayes-theorem",
+        "n-epidemiology"
+      ],
+      "tags": [
+        "数据",
+        "推断"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "统计学研究如何从样本推断总体，核心内容包括抽样设计、参数估计与假设检验。它把不确定性量化为置信区间与显著性水平，但也极易被误用：p 值常被曲解为「原假设为真的概率」。可靠的统计实践要求先设计再收集数据，而不是先看完数据再去寻找结论。"
+    },
+    {
+      "id": "n-supply-demand",
+      "title": "供需关系",
+      "englishName": "Supply and Demand",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": "n-microeconomics",
+      "relations": [
+        "n-market-failure",
+        "n-inflation",
+        "n-game-theory",
+        "n-opportunity-cost"
+      ],
+      "tags": [
+        "微观经济学",
+        "价格"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "供需关系描述价格如何协调买方与卖方：需求曲线向下倾斜、供给曲线向上倾斜，两条曲线的交点决定市场出清的价格与数量。价格上升会同时抑制需求、鼓励供给，从而缓解稀缺。现实市场常受管制、垄断与信息不对称干扰，价格未必能自由调整到均衡点。"
+    },
+    {
+      "id": "n-sustainable-agriculture",
+      "title": "可持续农业",
+      "englishName": "Sustainable Agriculture",
+      "type": "concept",
+      "domainId": "life-practice",
+      "parentId": "n-gardening",
+      "relations": [
+        "n-gardening",
+        "n-agriculture",
+        "n-climate",
+        "n-carbon-cycle"
+      ],
+      "tags": [
+        "农业",
+        "生态"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "可持续农业追求在维持产量的同时保护土壤、水与生物多样性，常用手段包括轮作、覆盖作物、减少耕作与综合病虫害管理。它与工业化单作的取舍在于时间尺度：地力退化往往几十年后才显现，而产量压力是当下的。气候变暖让这一议题从环境问题变成了粮食安全问题。"
+    },
+    {
+      "id": "n-trade",
+      "title": "国际贸易",
+      "englishName": "International Trade",
+      "type": "concept",
+      "domainId": "economics-business",
+      "parentId": "n-macroeconomics",
+      "relations": [
+        "n-silk-road",
+        "n-gdp",
+        "n-international-organization",
+        "n-supply-demand"
+      ],
+      "tags": [
+        "国际贸易",
+        "全球化"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "国际贸易让各国依比较优势专业化生产再相互交换，从而提高总体产出。关税、配额与汇率会改变贸易条件，也常被用作产业保护或谈判筹码。全球价值链使「某国制造」变得模糊：一件产品的设计、零部件与组装往往分布在多个经济体之中。"
+    },
+    {
+      "id": "n-trans-fat",
+      "title": "反式脂肪酸",
+      "englishName": "Trans Fat",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-unsaturated-fat",
+      "relations": [
+        "n-unsaturated-fat",
+        "n-cardiovascular",
+        "n-nutrition"
+      ],
+      "tags": [
+        "化学",
+        "营养科学"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "反式脂肪酸指碳链上至少有一个双键呈反式构型的不饱和脂肪酸，链形接近直线，可以像饱和脂肪一样紧密堆积。工业上对植物油做部分氢化会产生反式脂肪，反刍动物的制品中也有少量天然存在。它会升高低密度脂蛋白、降低高密度脂蛋白，因此多国已限制工业来源的使用。"
+    },
+    {
+      "id": "n-transformer",
+      "title": "Transformer 架构",
+      "englishName": "Transformer Architecture",
+      "type": "concept",
+      "domainId": "technology-engineering",
+      "parentId": "n-llm",
+      "relations": [
+        "n-llm",
+        "n-neural-network",
+        "n-lora"
+      ],
+      "tags": [
+        "注意力机制",
+        "深度学习"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "Transformer 以自注意力为核心，让序列中任意两个位置直接交互，摆脱了循环网络逐步传递信息的串行限制。多头注意力与位置编码使它既能并行训练，又能捕捉长距离依赖。它是当代大语言模型、机器翻译与多模态模型共同的骨架结构。"
+    },
+    {
+      "id": "n-travel-geography",
+      "title": "旅行地理",
+      "englishName": "Travel Geography",
+      "type": "concept",
+      "domainId": "life-practice",
+      "parentId": "n-wilderness-survival",
+      "relations": [
+        "n-wilderness-survival",
+        "n-climate",
+        "n-solar-terms",
+        "n-age-of-discovery"
+      ],
+      "tags": [
+        "旅行",
+        "地理"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "旅行地理把气候带、地形、时区与交通网络的知识用于行程设计。理解季风与海拔的影响，可以避免在最差的季节去最好的地方。它同时也是一种认知训练：把地图上的等高线与等温线，翻译成具体的衣着、路线与行进节奏。"
+    },
+    {
+      "id": "n-unsaturated-fat",
+      "title": "不饱和脂肪酸",
+      "englishName": "Unsaturated Fatty Acid",
+      "type": "concept",
+      "domainId": "natural-science",
+      "parentId": "n-fatty-acid",
+      "relations": [
+        "n-fatty-acid",
+        "n-trans-fat",
+        "n-nutrition"
+      ],
+      "tags": [
+        "脂质",
+        "化学键"
+      ],
+      "stage": "成长",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "不饱和脂肪酸的碳链中含有一个或多个双键，双键让碳链产生弯折，分子无法紧密排列，因此熔点较低，常温下多为液态。天然存在的多为顺式构型，链在双键处向同侧弯折。按双键数量可分为单不饱和与多不饱和两类，其中亚油酸与α-亚麻酸是人体不能自身合成、必须从食物获取的必需脂肪酸。"
+    },
+    {
+      "id": "n-urbanization",
+      "title": "城市化",
+      "englishName": "Urbanization",
+      "type": "concept",
+      "domainId": "society-politics",
+      "parentId": "n-social-structure",
+      "relations": [
+        "n-demography",
+        "n-industrial-revolution",
+        "n-public-policy",
+        "n-ancient-civilization"
+      ],
+      "tags": [
+        "社会学",
+        "城市"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "城市化是人口与经济活动向城市集中的过程，通常伴随产业从农业转向工业与服务业。集聚带来效率与创新，也带来住房、交通与环境压力。当城市化的速度超过基础设施与治理能力的建设速度时，就会出现非正式聚居、通勤恶化与公共服务缺口。"
+    },
+    {
+      "id": "n-vaccine",
+      "title": "疫苗",
+      "englishName": "Vaccine",
+      "type": "concept",
+      "domainId": "medicine-health",
+      "parentId": "n-immune-system",
+      "relations": [
+        "n-immune-system",
+        "n-epidemiology",
+        "n-microbiome"
+      ],
+      "tags": [
+        "免疫学",
+        "公共卫生"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "疫苗通过向人体提供抗原信息（灭活病原、片段蛋白或核酸指令），在不引起疾病的前提下训练适应性免疫并留下记忆细胞。当人群中接种比例足够高时，传播链会被打断，从而间接保护无法接种的人。它的实际效果取决于病原的变异速度与接种覆盖率。"
+    },
+    {
+      "id": "n-visual-design",
+      "title": "视觉设计",
+      "englishName": "Visual Design",
+      "type": "concept",
+      "domainId": "humanities-arts",
+      "parentId": "n-aesthetics",
+      "relations": [
+        "n-aesthetics",
+        "n-architecture",
+        "n-printing",
+        "n-geometry"
+      ],
+      "tags": [
+        "设计",
+        "视觉语言"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T12:34:43+08:00",
+      "content": "视觉设计用形、色、网格、留白与字体来组织信息，目标是让观看者在最短时间内理解并记住内容。现代主义设计（如包豪斯）强调功能优先、几何秩序与标准化，形成了至今仍被广泛使用的基础语汇。它的判断标准介于客观的形式规则与具体的语境之间。"
+    },
+    {
+      "id": "n-wilderness-survival",
+      "title": "野外生存",
+      "englishName": "Wilderness Survival",
+      "type": "concept",
+      "domainId": "life-practice",
+      "parentId": "n-outdoor-travel",
+      "relations": [
+        "n-travel-geography",
+        "n-exercise-training"
+      ],
+      "tags": [
+        "户外",
+        "安全"
+      ],
+      "stage": "常青",
+      "createdAt": "2026-11-25T12:34:43+08:00",
+      "updatedAt": "2026-11-25T13:44:55+08:00",
+      "content": "野外生存的优先顺序是固定的：先避免失温与脱水，再发出求救信号，并让自己保持可被找到的状态。保温、净水与生火的能力比任何装备都关键，因为绝大多数户外事故源于失温与判断失误。真正的技巧是提前评估风险、留下行程计划，而不是事后硬拼。"
+    }
+  ]
+}

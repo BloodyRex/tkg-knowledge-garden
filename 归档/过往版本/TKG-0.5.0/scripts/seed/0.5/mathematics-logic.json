@@ -1,0 +1,119 @@
+[
+  {
+    "id": "n-logic",
+    "title": "逻辑学",
+    "en": "Logic",
+    "parent": null,
+    "tags": ["逻辑学", "推理"],
+    "relations": ["n-proof", "n-set-theory", "n-computational-thinking"],
+    "content": "逻辑学研究有效推理的形式与规则，关心前提如何支持结论，而不关心前提在事实上说的是什么。命题逻辑与谓词逻辑用符号语言刻画「如果—那么」、量词与否定，使推理的正确性可以被机械地检验。它是数学证明、程序验证与人工智能知识表示共同的底层工具。"
+  },
+  {
+    "id": "n-proof",
+    "title": "证明与公理",
+    "en": "Proof and Axiom",
+    "parent": "n-logic",
+    "tags": ["数学基础", "证明论"],
+    "relations": ["n-logic", "n-geometry", "n-set-theory"],
+    "content": "公理是不加证明而被接受的基本命题，定理则由公理出发、经合法推理逐步导出。这一体系由欧几里得《几何原本》确立，并在十九世纪因非欧几何与集合论悖论而被重新审视。哥德尔不完备定理进一步指出：任何足够丰富且一致的公理系统中，都存在既不能被证明也不能被否证的命题。"
+  },
+  {
+    "id": "n-set-theory",
+    "title": "集合论",
+    "en": "Set Theory",
+    "parent": null,
+    "tags": ["数学基础", "无穷"],
+    "relations": ["n-logic", "n-number-theory", "n-calculus"],
+    "content": "集合论只用「元素属于集合」这一个基本关系来描述数学对象，并由此定义函数、关系与无穷。康托尔建立的基数理论让不同大小的无穷第一次可以被比较，也暴露出朴素集合观的矛盾。二十世纪的形式化工作把数学的大部分内容建立在集合论公理之上，它因此常被视为数学的共同语言。"
+  },
+  {
+    "id": "n-number-theory",
+    "title": "数论",
+    "en": "Number Theory",
+    "parent": null,
+    "tags": ["数学", "整数"],
+    "relations": ["n-prime", "n-set-theory", "n-internet"],
+    "content": "数论研究整数的性质，包括整除、同余、素数与整系数方程的可解性。它的问题往往陈述极简单而证明极困难，费马大定理从提出到被证明用了三百五十八年。看似纯粹的数论在密码学中找到了关键用途：RSA 加密的安全性正建立在整数分解的困难之上。"
+  },
+  {
+    "id": "n-prime",
+    "title": "素数",
+    "en": "Prime Number",
+    "parent": "n-number-theory",
+    "tags": ["数论", "整数"],
+    "relations": ["n-number-theory", "n-internet", "n-information-theory"],
+    "content": "素数是大于一且只能被一和自身整除的自然数，算术基本定理保证每个大于一的整数都能唯一分解为素数的乘积。素数在自然数中的分布极不规则，素数定理给出了它密度的渐近估计，而更精确的黎曼猜想至今未被解决。大素数相乘容易、分解极难，这一不对称性支撑了现代公钥加密。"
+  },
+  {
+    "id": "n-calculus",
+    "title": "微积分",
+    "en": "Calculus",
+    "parent": null,
+    "tags": ["数学", "分析"],
+    "relations": ["n-geometry", "n-statistics", "n-entropy"],
+    "content": "微积分以极限为工具研究变化与累积：微分刻画瞬时变化率，积分刻画量的累加，两者由微积分基本定理联系起来。它由牛顿与莱布尼茨在十七世纪分别建立，使运动、曲线与极值问题获得了统一的处理方式。此后它成为物理学与工程学的标准语言，也是概率与优化理论的必备工具。"
+  },
+  {
+    "id": "n-geometry",
+    "title": "几何学",
+    "en": "Geometry",
+    "parent": null,
+    "tags": ["数学", "空间"],
+    "relations": ["n-proof", "n-calculus", "n-architecture"],
+    "content": "几何学研究空间中的形状、大小与位置关系。欧几里得几何以五条公设为基础，其中平行公设的独立性在十九世纪催生出非欧几何，改变了人们对「空间唯一性」的直觉。几何直观与代数方法可以相互翻译，这使几何成为物理、建筑与计算机图形学的共同工具。"
+  },
+  {
+    "id": "n-probability",
+    "title": "概率论",
+    "en": "Probability",
+    "parent": null,
+    "tags": ["数学", "随机性"],
+    "relations": ["n-bayes-theorem", "n-statistics", "n-entropy"],
+    "content": "概率论用数学方式刻画随机现象，把「可能性的大小」定义为满足公理的非负可加测度。大数定律说明大量重复试验的频率会趋于概率，中心极限定理则解释了误差为何常呈正态分布。它是一切统计推断、风险评估与机器学习预测的基础。"
+  },
+  {
+    "id": "n-bayes-theorem",
+    "title": "贝叶斯定理",
+    "en": "Bayes' Theorem",
+    "parent": "n-probability",
+    "tags": ["概率", "推断"],
+    "relations": ["n-probability", "n-statistics", "n-neural-network"],
+    "content": "贝叶斯定理描述如何用新证据更新对假设的信念：后验概率正比于先验概率与似然度的乘积。它把「先有判断、再看证据」这一过程写成了可计算的公式，因而广泛用于医学诊断、垃圾邮件过滤与机器学习。它的关键前提是先验必须被显式给出，这既是它的优点，也是争议的来源。"
+  },
+  {
+    "id": "n-statistics",
+    "title": "统计学",
+    "en": "Statistics",
+    "parent": "n-probability",
+    "tags": ["数据", "推断"],
+    "relations": ["n-probability", "n-bayes-theorem", "n-epidemiology"],
+    "content": "统计学研究如何从样本推断总体，核心内容包括抽样设计、参数估计与假设检验。它把不确定性量化为置信区间与显著性水平，但也极易被误用：p 值常被曲解为「原假设为真的概率」。可靠的统计实践要求先设计再收集数据，而不是先看完数据再去寻找结论。"
+  },
+  {
+    "id": "n-information-theory",
+    "title": "信息论",
+    "en": "Information Theory",
+    "parent": null,
+    "tags": ["信息科学", "通信"],
+    "relations": ["n-entropy", "n-probability", "n-internet", "n-dna"],
+    "content": "信息论由香农在 1948 年建立，用比特度量信息量，并给出信道能够可靠传输信息的上限。它证明了在有噪声的信道中仍可几乎无差错地传输，只要速率低于信道容量。信息论不仅解释了通信的极限，也启发了数据压缩、纠错码，并使熵的概念迁移到生物学与计算领域。"
+  },
+  {
+    "id": "n-game-theory",
+    "title": "博弈论",
+    "en": "Game Theory",
+    "parent": null,
+    "tags": ["数学", "决策"],
+    "relations": ["n-probability", "n-supply-demand", "n-social-contract"],
+    "content": "博弈论研究多个理性决策者相互影响时的策略选择，纳什均衡描述的是任何一方单独改变策略都无法获益的状态。它区分合作与非合作、单次与重复博弈，并能解释为什么个体的理性选择有时会导致集体困境。博弈论已被广泛应用于经济学、政治学与演化生物学。"
+  },
+  {
+    "id": "n-computational-thinking",
+    "title": "计算思维",
+    "en": "Computational Thinking",
+    "parent": null,
+    "tags": ["计算方法", "问题求解"],
+    "relations": ["n-logic", "n-number-theory", "n-machine-learning"],
+    "content": "计算思维指用可执行的步骤来描述问题与解法：分解、抽象、识别模式并设计算法。它不等同于编程，重点在于把复杂问题转化为可以由机械过程逐步执行的形式。它连接数学的严格性与工程的可行性，是理解算法、自动化与人工智能的前提。"
+  }
+]

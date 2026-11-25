@@ -44,7 +44,10 @@ TKG-0.5.0/data/config/
 data/config/
 ai.json
 
-# 打包产物与中间文件（可用 scripts/build_release.py 重建）
-TKG-0.5.0/dist/
-TKG-0.5.0/build/
+# 打包产物与中间文件（可用 scripts/build_release.py 重建；dist/ 与 build/ 匹配任意层级）
+dist/
+build/
 *.spec
+
+# 用户知识库（运行期数据，不属于代码；靠程序内备份机制保全）
+TKG-知识库/

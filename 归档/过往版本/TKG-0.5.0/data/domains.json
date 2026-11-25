@@ -1,0 +1,52 @@
+[
+  {
+    "id": "all",
+    "label": "全部领域",
+    "color": "#555b60"
+  },
+  {
+    "id": "natural-science",
+    "label": "自然科学",
+    "color": "#0F8A5F"
+  },
+  {
+    "id": "mathematics-logic",
+    "label": "数学与逻辑",
+    "color": "#1F7FA6"
+  },
+  {
+    "id": "technology-engineering",
+    "label": "技术与工程",
+    "color": "#2457C5"
+  },
+  {
+    "id": "medicine-health",
+    "label": "医学与健康",
+    "color": "#C43E5E"
+  },
+  {
+    "id": "history-civilization",
+    "label": "历史与文明",
+    "color": "#D9A404"
+  },
+  {
+    "id": "humanities-arts",
+    "label": "人文与艺术",
+    "color": "#7B45B5"
+  },
+  {
+    "id": "society-politics",
+    "label": "社会与政治",
+    "color": "#8C4A2F"
+  },
+  {
+    "id": "economics-business",
+    "label": "经济与商业",
+    "color": "#6E8B1F"
+  },
+  {
+    "id": "life-practice",
+    "label": "生活与实践",
+    "color": "#B8558C"
+  }
+]
