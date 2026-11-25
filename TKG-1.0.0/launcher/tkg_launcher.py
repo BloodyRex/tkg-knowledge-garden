@@ -289,6 +289,93 @@ def _selftest(cmd: list[str], workdir: str, env: dict, port: int, creationflags:
         pass
     return 0 if proc.poll() is not None else 1
 
+
+def _process_image(pid: int) -> str:
+    """取进程可执行文件名，用来确认窗口确实属于浏览器。"""
+    import ctypes
+
+    try:
+        k32 = ctypes.windll.kernel32
+        h = k32.OpenProcess(0x1000, False, pid)
+        if not h:
+            return ""
+        try:
+            buf = ctypes.create_unicode_buffer(1024)
+            size = ctypes.c_uint32(1024)
+            if k32.QueryFullProcessImageNameW(h, 0, buf, ctypes.byref(size)):
+                return buf.value.rsplit("\\", 1)[-1].lower()
+        finally:
+            k32.CloseHandle(h)
+    except OSError:
+        pass
+    return ""
+
+
+def ui_window_alive() -> bool:
+    """应用窗口是否还开着。
+
+    Edge 会把 --app 窗口交给已在运行的浏览器进程，启动器拿到的子进程会立刻退出，
+    所以界面寿命不能看子进程，要看「标题属于本应用的浏览器窗口」还在不在。
+    """
+    if os.name != "nt":
+        return True
+    import ctypes
+    from ctypes import wintypes
+
+    hits: list[str] = []
+    try:
+        user32 = ctypes.windll.user32
+        CB = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+
+        def each(hwnd, _lparam):
+            if user32.IsWindowVisible(hwnd):
+                cls = ctypes.create_unicode_buffer(128)
+                user32.GetClassNameW(hwnd, cls, 128)
+                if cls.value == "Chrome_WidgetWin_1":
+                    n = user32.GetWindowTextLengthW(hwnd)
+                    buf = ctypes.create_unicode_buffer(n + 1)
+                    user32.GetWindowTextW(hwnd, buf, n + 1)
+                    title = buf.value
+                    if title and ("TKG" in title or "知识图谱" in title):
+                        pid = wintypes.DWORD()
+                        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+                        if _process_image(pid.value) in ("msedge.exe", "chrome.exe"):
+                            hits.append(title)
+            return True
+
+        user32.EnumWindows(CB(each), 0)
+    except OSError:
+        return True
+    return bool(hits)
+
+
+def _wait_for_ui(ui: subprocess.Popen | None, grace: float = 90.0) -> None:
+    """先等应用窗口出现，再等它被关掉。"""
+    deadline = time.time() + grace
+    seen = False
+    while time.time() < deadline:
+        if ui_window_alive():
+            seen = True
+            break
+        time.sleep(1.0)
+    if not seen:
+        if LOG_DIR.is_dir():
+            try:
+                (LOG_DIR / "launcher.log").open("a", encoding="utf-8").write(
+                    "[ui] 90 秒内没检测到应用窗口，改为等待浏览器进程退出" + chr(10)
+                )
+            except OSError:
+                pass
+        if ui is not None:
+            try:
+                ui.wait()
+            except KeyboardInterrupt:
+                raise
+        return
+    while ui_window_alive():
+        time.sleep(1.5)
+
+
 # ---------------------------------------------------------------- 主流程
 def main() -> int:
     existing = running_instance()
@@ -353,10 +440,7 @@ def main() -> int:
 
     ui = open_ui(f"http://127.0.0.1:{port}/")
     try:
-        if ui is not None:
-            ui.wait()  # 用户关掉应用窗口
-        else:
-            _wait_until_closed(f"http://127.0.0.1:{port}/")
+        _wait_for_ui(ui)  # 等应用窗口出现，再等用户把它关掉
     except KeyboardInterrupt:
         pass
     finally:
