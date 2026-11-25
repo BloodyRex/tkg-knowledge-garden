@@ -11,6 +11,7 @@ import type {
   CollapseControlDTO,
   Language,
 } from '../types'
+import { t } from '../i18n'
 
 export interface EngineState {
   domain: string
@@ -28,14 +29,6 @@ const H = 620
 
 function domainMeta(domains: Domain[], id: string): Domain {
   return domains.find((d) => d.id === id) ?? domains[1] ?? { id, label: id, color: '#555b60' }
-}
-
-// Unique layout identity — the single place that derives a layoutKey so the
-// adapter and any consumer agree without duplicating the string.
-export function layoutKeyFor(st: EngineState, view: GraphSpec['view']): string {
-  if (view === 'universe') return 'universe:all'
-  if (view === 'tree') return `tree:${st.domain}`
-  return `local:${st.domain}:${st.selectedId ?? ''}:${st.networkDepth ?? 1}`
 }
 
 function matchesQuery(n: KnowledgeNode, q: string): boolean {
@@ -97,182 +90,177 @@ export function getVisibleNodes(nodes: KnowledgeNode[], st: EngineState): Knowle
   })
 }
 
+// ---------------------------------------------------------------------------
+// ONE graph, one set of coordinates.
+//
+// The universe and the category tree are two views of the *same* spatial map:
+// nodes are laid out once for the whole knowledge graph (per-domain lanes with
+// radial rings) and every view simply projects/filters that map. A view may own
+// its viewport (zoom/pan) and its filters, but never node coordinates.
+// ---------------------------------------------------------------------------
+export const SHARED_LAYOUT_KEY = 'shared:knowledge-graph'
+
 interface Layout {
   positions: Map<string, { x: number; y: number }>
   hubs: HubDTO[]
+  center: { x: number; y: number } // content centre (fallback anchor for unknown ids)
+  width: number
+  height: number
+}
+
+const LANE_PAD_X = 24
+const CENTER_Y = 310
+// Hub circle is 58px across (GraphAdapter `node[kind="hub"]`) — every ring must
+// clear it, because the hub is a node with a radius of its own.
+const HUB_R = 29
+// Room a single node occupies on a ring: its own diameter plus the label space
+// hanging underneath it. Spacing is therefore radius-aware: a fat node needs a
+// longer arc than a thin one, and a label needs room that a bare dot does not.
+const LABEL_ROOM = 52
+// Two neighbouring rings must not sit closer than this (radially) or the outer
+// ring's dots land on the inner ring's labels. Rings are ellipses flattened by
+// RY_RATIO, so the gap is enforced on the *minor* axis and divided back out.
+const RADIAL_GAP = 36
+const RY_RATIO = 0.88
+// Ring 0 also keeps clear of the hub: hub radius + node radius + air.
+const RING0_CLEARANCE = HUB_R + 39
+
+// Node radius by hierarchy depth. Mirrors the DTO sizing in buildGraphSpec —
+// the layout must know how big a dot will be drawn before placing it.
+function nodeRadiusByDepth(depth: number): number {
+  return Math.max(6.5, 10 - depth * 1.5)
+}
+
+// Distance from the root of the hierarchy (depth 0 = no parent). Used for both
+// node sizing and ring assignment.
+function hierarchyDepths(nodes: KnowledgeNode[]): Map<string, number> {
+  const byId = new Map(nodes.map((n) => [n.id, n]))
+  const out = new Map<string, number>()
+  nodes.forEach((n) => {
+    let d = 0
+    let p = n.parentId
+    let guard = 0
+    while (p && guard++ < 20) {
+      d++
+      p = byId.get(p)?.parentId ?? null
+    }
+    out.set(n.id, d)
+  })
+  return out
+}
+
+interface RingSpec {
+  nodes: KnowledgeNode[]
+  rx: number
+  ry: number
+}
+
+interface Cluster {
+  domain: Domain
+  nodes: KnowledgeNode[]
+  rings: RingSpec[]
+  radius: number // outermost ring radius = half the footprint of the cluster
+}
+
+// Lay one domain out as concentric elliptical rings. Radii are derived from the
+// space each ring's members actually need (arc length per node = diameter +
+// label room), not from a fixed constant, and each ring clears the previous one
+// by RADIAL_GAP.
+function buildCluster(
+  domain: Domain,
+  domNodes: KnowledgeNode[],
+  depths: Map<string, number>,
+): Cluster {
+  // Shallow nodes sit in the inner rings: the hierarchy reads outwards.
+  const ordered = [...domNodes].sort((a, b) => {
+    const da = depths.get(a.id) ?? 0
+    const db = depths.get(b.id) ?? 0
+    return da - db || a.id.localeCompare(b.id)
+  })
+  const groups = [ordered.slice(0, 6), ordered.slice(6, 16), ordered.slice(16)]
+  const rings: RingSpec[] = []
+  let previous = 0
+  groups.forEach((ring, ri) => {
+    if (!ring.length) return
+    const arcNeed = ring.reduce(
+      (sum, n) => sum + 2 * nodeRadiusByDepth(depths.get(n.id) ?? 0) + LABEL_ROOM,
+      0,
+    )
+    const fromArc = arcNeed / (Math.PI * 2)
+    const floor = ri === 0 ? RING0_CLEARANCE : 0
+    const radialStep = RADIAL_GAP / RY_RATIO
+    const rx = Math.max(fromArc, floor, previous ? previous + radialStep : 0)
+    rings.push({ nodes: ring, rx, ry: rx * RY_RATIO })
+    previous = rx
+  })
+  const radius = rings.reduce((m, r) => Math.max(m, r.rx), HUB_R)
+  return { domain, nodes: domNodes, rings, radius }
 }
 
 function computeLayout(
-  visible: KnowledgeNode[],
+  nodes: KnowledgeNode[],
   domains: Domain[],
-  st: EngineState,
+  language: Language = 'zh',
 ): Layout {
   const positions = new Map<string, { x: number; y: number }>()
   const hubs: HubDTO[] = []
+  const depths = hierarchyDepths(nodes)
 
-  // 1. Local network: focus centred, neighbours in rings.
-  if (st.mode === 'local' && st.selectedId) {
-    positions.set(st.selectedId, { x: W / 2, y: H / 2 })
-    const others = visible.filter((n) => n.id !== st.selectedId)
-    const depth = new Map<string, number>([[st.selectedId, 0]])
-    const queue = [st.selectedId]
-    while (queue.length) {
-      const id = queue.shift()!
-      const d = depth.get(id) ?? 0
-      const cur = visible.find((n) => n.id === id)
-      if (!cur) continue
-      const next = new Set<string>([
-        ...(cur.relations || []),
-        ...(cur.parentId ? [cur.parentId] : []),
-      ])
-      visible.forEach((n) => {
-        if (n.parentId === id || (n.relations || []).includes(id)) next.add(n.id)
-      })
-      next.forEach((x) => {
-        if (!depth.has(x)) {
-          depth.set(x, d + 1)
-          queue.push(x)
-        }
-      })
-    }
-    const groups = new Map<number, KnowledgeNode[]>()
-    others.forEach((n) => {
-      const d = Math.min(2, depth.get(n.id) ?? 1)
-      if (!groups.has(d)) groups.set(d, [])
-      groups.get(d)!.push(n)
-    })
-    groups.forEach((arr, d) => {
-      arr.forEach((node, idx) => {
-        const angle = (idx / Math.max(arr.length, 1)) * Math.PI * 2 - Math.PI / 2 + (d === 2 ? 0.16 : 0)
-        const radius = d === 1 ? 158 : 258
-        positions.set(node.id, {
-          x: W / 2 + Math.cos(angle) * radius,
-          y: H / 2 + Math.sin(angle) * radius,
-        })
-      })
-    })
-    return { positions, hubs }
-  }
+  const activeDomains = domains.filter((d) => d.id !== 'all')
+  // Cluster footprint is derived from the FULL node set of each domain, never
+  // from the filtered/visible subset — filtering must not move a single node.
+  const clusters = activeDomains.map((d) =>
+    buildCluster(
+      d,
+      nodes.filter((n) => n.domainId === d.id),
+      depths,
+    ),
+  )
 
-  // 2. Universe / Tree: per-domain lanes.
-  const activeDomains =
-    st.domain === 'all' ? domains.filter((d) => d.id !== 'all') : domains.filter((d) => d.id === st.domain)
-  const padX = st.domain === 'all' ? 24 : 56
-  const usableWidth = W - padX * 2
+  // Lanes are sized by what their cluster needs (radius-aware), then any spare
+  // width is shared out by √(node count). When the clusters together need more
+  // room than the base model space, the model space grows instead of letting
+  // domains overlap — fit() normalises the viewport either way.
+  const laneNeeds = clusters.map((c) => Math.max(2 * c.radius + 2 * LANE_PAD_X, 2 * (HUB_R + 40)))
+  const totalNeed = laneNeeds.reduce((a, b) => a + b, 0) || 1
+  const usableWidth = Math.max(W - LANE_PAD_X * 2, totalNeed)
+  const weights = clusters.map((c) => Math.sqrt(Math.max(1, c.nodes.length)))
+  const totalWeight = weights.reduce((a, b) => a + b, 0) || 1
+  const spare = usableWidth - totalNeed
 
-  if (st.domain === 'all') {
-    // Universe: radial clusters, with lane width and cluster radius sized by
-    // each domain's node count (larger domains get more room, no overlap).
-    const counts = activeDomains.map((d) => visible.filter((n) => n.domainId === d.id).length)
-    const weights = counts.map((c) => Math.sqrt(Math.max(1, c)))
-    const totalWeight = weights.reduce((a, b) => a + b, 0) || 1
-    const centerY = 310
-    let laneLeft = padX
-    activeDomains.forEach((dom, i) => {
-      const laneW = (usableWidth * weights[i]) / totalWeight
-      const laneCenterX = laneLeft + laneW / 2
-      const domNodes = visible.filter((n) => n.domainId === dom.id)
-      hubs.push({
-        id: `hub:${dom.id}`,
-        domainId: dom.id,
-        label: dom.label,
-        color: dom.color,
-        x: laneCenterX,
-        y: centerY,
-        count: domNodes.length,
-      })
-      const ordered = [...domNodes].sort((a, b) => a.id.localeCompare(b.id))
-      const rings = [ordered.slice(0, 8), ordered.slice(8, 20), ordered.slice(20)]
-      const maxR = Math.max(46, laneW / 2 - 14)
-      const radii = [0.42, 0.72, 0.98].map((f) => f * maxR)
-      rings.forEach((ring, ri) => {
-        if (!ring.length) return
-        const rx = radii[ri]
-        const ry = radii[ri] * 0.82
-        ring.forEach((node, idx) => {
-          const angle = (idx / Math.max(ring.length, 1)) * Math.PI * 2 - Math.PI / 2 + ri * 0.19
-          positions.set(node.id, {
-            x: laneCenterX + Math.cos(angle) * rx,
-            y: centerY + Math.sin(angle) * ry,
-          })
-        })
-      })
-      laneLeft += laneW
-    })
-    return { positions, hubs }
-  }
-
-  // Tree: single domain.
-  const laneWidth = usableWidth
-  activeDomains.forEach((dom) => {
-    const laneCenterX = padX + laneWidth / 2
-    const domNodes = visible.filter((n) => n.domainId === dom.id)
-    if (domNodes.length === 0) return
+  let laneLeft = LANE_PAD_X
+  clusters.forEach((cluster, i) => {
+    const laneW = laneNeeds[i] + (spare > 0 ? (spare * weights[i]) / totalWeight : 0)
+    const laneCenterX = laneLeft + laneW / 2
+    const { domain: dom } = cluster
     hubs.push({
       id: `hub:${dom.id}`,
       domainId: dom.id,
-      label: dom.label,
+      label: t(dom.label, language),
       color: dom.color,
       x: laneCenterX,
-      y: 44,
-      count: domNodes.length,
+      y: CENTER_Y,
+      count: cluster.nodes.length,
     })
-    const nodeSet = new Set(domNodes.map((n) => n.id))
-    const childrenMap = new Map<string, KnowledgeNode[]>()
-    const roots: KnowledgeNode[] = []
-    domNodes.forEach((n) => childrenMap.set(n.id, []))
-    domNodes.forEach((n) => {
-      if (n.parentId && nodeSet.has(n.parentId) && n.parentId !== n.id) {
-        childrenMap.get(n.parentId)!.push(n)
-      } else {
-        roots.push(n)
-      }
-    })
-
-    const weightCache = new Map<string, number>()
-    const visiting = new Set<string>()
-    const getWeight = (nodeId: string): number => {
-      if (weightCache.has(nodeId)) return weightCache.get(nodeId)!
-      if (visiting.has(nodeId)) return 1
-      visiting.add(nodeId)
-      const kids = childrenMap.get(nodeId) ?? []
-      const w = kids.length === 0 ? 1 : kids.reduce((s, k) => s + getWeight(k.id), 0)
-      visiting.delete(nodeId)
-      weightCache.set(nodeId, w)
-      return w
-    }
-
-    const totalWeight = roots.reduce((s, r) => s + getWeight(r.id), 0) || 1
-    const innerPad = 28
-    const treeSpan = Math.max(80, laneWidth - innerPad * 2)
-    const startY = 92
-    const levelGapY = 138
-
-    const placeSubtree = (node: KnowledgeNode, depth: number, xStart: number, xEnd: number) => {
-      const x = (xStart + xEnd) / 2
-      positions.set(node.id, { x, y: startY + depth * levelGapY })
-      const kids = childrenMap.get(node.id) ?? []
-      if (kids.length === 0) return
-      const pw = getWeight(node.id)
-      let cursor = xStart
-      kids.forEach((kid) => {
-        const kw = getWeight(kid.id)
-        const share = (kw / pw) * (xEnd - xStart)
-        placeSubtree(kid, depth + 1, cursor, cursor + share)
-        cursor += share
+    cluster.rings.forEach((ring, ri) => {
+      ring.nodes.forEach((node, idx) => {
+        const angle = (idx / Math.max(ring.nodes.length, 1)) * Math.PI * 2 - Math.PI / 2 + ri * 0.19
+        positions.set(node.id, {
+          x: laneCenterX + Math.cos(angle) * ring.rx,
+          y: CENTER_Y + Math.sin(angle) * ring.ry,
+        })
       })
-    }
-
-    let rootCursor = padX + innerPad
-    roots.forEach((root) => {
-      const rw = getWeight(root.id)
-      const share = (rw / totalWeight) * treeSpan
-      placeSubtree(root, 0, rootCursor, rootCursor + share)
-      rootCursor += share
     })
+    laneLeft += laneW
   })
 
-  return { positions, hubs }
+  return {
+    positions,
+    hubs,
+    center: { x: laneLeft / 2, y: CENTER_Y },
+    width: laneLeft,
+    height: H,
+  }
 }
 
 export function buildGraphSpec(
@@ -283,10 +271,14 @@ export function buildGraphSpec(
 ): GraphSpec {
   const view: GraphSpec['view'] =
     st.domain === 'all' && st.mode === 'tree' ? 'universe' : st.mode === 'local' ? 'local' : 'tree'
-  const layoutKey = layoutKeyFor(st, view)
+  const layoutKey = SHARED_LAYOUT_KEY
 
   const visible = getVisibleNodes(nodes, st)
-  const { positions, hubs } = computeLayout(visible, domains, st)
+  // Layout the whole graph once; a view only filters it.
+  const shared = computeLayout(nodes, domains, language)
+  const positions = shared.positions
+  const visibleDomainIds = new Set(visible.map((n) => n.domainId))
+  const hubs = view === 'local' ? [] : shared.hubs.filter((h) => visibleDomainIds.has(h.domainId))
   const visibleSet = new Set(visible.map((n) => n.id))
   const nodeMap = new Map(nodes.map((n) => [n.id, n]))
 
@@ -329,20 +321,22 @@ export function buildGraphSpec(
   const displayLabel = (n: KnowledgeNode) =>
     language === 'en' ? n.englishName || n.title : n.title
 
+  // Vertical label anchor: every view is a radial cluster of the shared map, so
+  // labels point outward from the cluster centre. The local view re-centres on
+  // the focus node, hence H/2.
+  const centreY = view === 'local' ? H / 2 : CENTER_Y
+
+  // Pre-compute depth for every node (distance from root via parentId), once,
+  // for the whole graph. Used for tier/sizing, ring assignment (in the layout)
+  // and for filtering relation edges to the "near principle".
+  const depths = hierarchyDepths(nodes)
+
   const nodeDTOs: GraphNodeDTO[] = visible.map((n) => {
-    const pos = positions.get(n.id) ?? { x: W / 2, y: H / 2 }
+    const pos = positions.get(n.id) ?? shared.center
     const selected = n.id === st.selectedId
     const isRoot = !n.parentId
     const hop = view === 'local' ? (localDepth.get(n.id) ?? 0) : undefined
-
-    // Hierarchy depth (distance from root) for level-based sizing.
-    let depth = 0
-    let p = n.parentId
-    while (p) {
-      depth++
-      p = nodeMap.get(p)?.parentId ?? null
-      if (depth > 20) break
-    }
+    const depth = depths.get(n.id) ?? 0
 
     // Hub is the largest "center" node; knowledge nodes shrink with depth.
     let radius: number
@@ -364,9 +358,11 @@ export function buildGraphSpec(
       x: pos.x,
       y: pos.y,
       size: radius * 2,
+      depth,
       hop,
       selected,
       focused: focusIds.has(n.id),
+      labelSide: view !== 'tree' && pos.y < centreY ? 'top' : 'bottom',
     }
   })
 
@@ -389,21 +385,41 @@ export function buildGraphSpec(
   const edges: GraphEdgeDTO[] = []
   const drawnPairs = new Set<string>()
 
-  // Spoke edges: hub → members (universe: every member; tree: root nodes only).
+  // Spoke edges: REMOVED — previously connected hub→every visible member of that domain,
+  // causing all nodes to visually "radiate" to the center. New logic below relies on
+  // parent/child (hierarchy) edges and depth‑filtered relation edges only.
+  // // Spoke edges: hub → every visible member of that domain.
+  // for (const hub of hubs) {
+  //   for (const n of visible) {
+  //     if (n.domainId !== hub.domainId) continue
+  //     edges.push({
+  //       id: `spoke-${hub.id}-${n.id}`,
+  //       source: hub.id,
+  //       target: n.id,
+  //       kind: 'spoke',
+  //       color: hub.color,
+  //       crossDomain: false,
+  //     })
+  //   }
+  // }
+  // Spoke edges for depth=1 nodes only (first-level connection to center).
+  // Implements the "near principle": only nodes at depth 1 connect to the hub center.
   for (const hub of hubs) {
     for (const n of visible) {
+      const nDepth = depths.get(n.id) ?? 0
+      if (nDepth !== 1) continue
       if (n.domainId !== hub.domainId) continue
-      if (view === 'tree' && n.parentId) continue
       edges.push({
         id: `spoke-${hub.id}-${n.id}`,
         source: hub.id,
         target: n.id,
-        kind: 'spoke',
+        kind: "spoke",
         color: hub.color,
         crossDomain: false,
       })
     }
   }
+
 
   for (const n of visible) {
     if (n.parentId && visibleSet.has(n.parentId)) {
@@ -419,6 +435,9 @@ export function buildGraphSpec(
     }
     for (const r of n.relations || []) {
       if (!visibleSet.has(r) || r === n.parentId || n.parentId === r) continue
+      // Near‑principle filter: only connect nodes whose depth differs by at most 1.
+      const depthDiff = Math.abs((depths.get(n.id) ?? 0) - (depths.get(r) ?? 0))
+      if (depthDiff > 1) continue
       const pairKey = [n.id, r].sort().join('::')
       if (drawnPairs.has(pairKey)) continue
       drawnPairs.add(pairKey)

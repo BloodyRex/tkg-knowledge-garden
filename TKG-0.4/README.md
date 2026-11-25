@@ -67,6 +67,7 @@ cd frontend && npm run dev
 - `docs/API接口说明.md` — REST 接口。
 - `docs/测试报告.md` — 真实测试结果。
 - `docs/已知问题.md` — 已知限制。
+- `docs/图谱显示规范.md` — 标签显现阈值、间距、静态布局与折叠控件规范。
 - `docs/ADR-003_Markdown权威源.md` — 架构决策记录。
 
 ## 六、本版本暂不实现（后续 Phase 2B/2C/2D）

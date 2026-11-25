@@ -50,9 +50,11 @@ export interface GraphNodeDTO {
   x: number
   y: number
   size: number // diameter in px
+  depth: number // distance from the hierarchy root (0 = no parent); drives tier + spacing
   hop?: number // local-network depth: 0 = focus, 1 = first ring, 2 = second ring
   selected?: boolean
   focused?: boolean // true when in the selected node's immediate neighborhood (for focus mode)
+  labelSide?: 'top' | 'bottom' // which side of the dot the label is anchored
 }
 
 export interface HubDTO {

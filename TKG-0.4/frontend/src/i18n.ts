@@ -60,6 +60,8 @@ const I18N: Record<string, string> = {
   重置布局: 'Reset layout',
   确定重置当前布局: 'Reset current layout',
   '确定要清除当前布局的手动位置偏移，恢复默认布局吗': 'Clear manual offsets for this layout and restore the default?',
+  '重置会清除共享图谱的全部手动位置调整（知识宇宙与分类树同时生效），确定继续吗':
+    'Reset clears every manual position in the shared graph (universe and tree both change). Continue?',
 }
 
 export function t(zh: string, lang: Language): string {

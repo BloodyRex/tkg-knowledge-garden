@@ -18,6 +18,32 @@
       "reason": "AI 建议归入「技术与 AI」，与已有词条「Transformer 架构」存在前置基础关联。"
     },
     {
+      "id": "q-61771b121eeb",
+      "kind": "inbox",
+      "title": "安康鱼",
+      "englishName": "",
+      "domainId": "natural-science",
+      "tags": [
+        "Inbox"
+      ],
+      "relations": [],
+      "content": "通过快速收集箱暂存，待补充定义后审核入库。",
+      "reason": "Inbox 快速收集词条"
+    },
+    {
+      "id": "q-05b369ecb3c6",
+      "kind": "inbox",
+      "title": "Hermes Agent",
+      "englishName": "",
+      "domainId": "natural-science",
+      "tags": [
+        "Inbox"
+      ],
+      "relations": [],
+      "content": "通过快速收集箱暂存，待补充定义后审核入库。",
+      "reason": "Inbox 快速收集词条"
+    },
+    {
       "id": "q-2",
       "kind": "inbox",
       "title": "黑洞信息悖论",

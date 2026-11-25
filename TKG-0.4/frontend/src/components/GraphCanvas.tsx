@@ -71,7 +71,11 @@ export default function GraphCanvas() {
   }, [spec, domain, focusMode, theme, language])
 
   const handleResetLayout = () => {
-    if (window.confirm(t('确定要清除当前布局的手动位置偏移，恢复默认布局吗', language))) {
+    if (
+      window.confirm(
+        t('重置会清除共享图谱的全部手动位置调整（知识宇宙与分类树同时生效），确定继续吗', language),
+      )
+    ) {
       adapterRef.current?.resetLayout()
     }
   }
