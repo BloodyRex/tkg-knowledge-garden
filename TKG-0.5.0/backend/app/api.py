@@ -10,6 +10,16 @@ Phase 3 改动：
 """
 from fastapi import APIRouter, HTTPException, Query, Request
 
+from .ai import service as ai_service
+from .ai.config import load_settings
+from .ai.provider import AIError
+from .ai.schemas import (
+    AIStatus,
+    DescribeRequest,
+    DescriptionDraft,
+    PlacementRequest,
+    PlacementSuggestion,
+)
 from .schemas import (
     BackupList,
     BackupResult,
@@ -241,3 +251,35 @@ def restore_backup(name: str, request: Request) -> RestoreResult:
     if not ok:
         raise HTTPException(status_code=404, detail="备份不存在")
     return RestoreResult(restored=True, nodes=len(_store(request).nodes))
+
+
+# --- AI 辅助（Phase 4）------------------------------------------------------
+# 只产出建议与草稿，绝不写库；密钥只在后端读取，响应里永远不含密钥。
+@router.get("/ai/status", response_model=AIStatus)
+def ai_status() -> AIStatus:
+    settings = load_settings()
+    if not settings.enabled:
+        message = "AI 功能已关闭（KG_AI_ENABLED=0）"
+    elif not settings.configured:
+        message = "AI 尚未配置：缺少 API Key 或模型名"
+    else:
+        message = ""
+    return AIStatus(**settings.public(), message=message)
+
+
+@router.post("/ai/placement", response_model=PlacementSuggestion)
+async def ai_placement(payload: PlacementRequest, request: Request) -> PlacementSuggestion:
+    """领域 / 父节点 / 横向关联建议。结果已对照真实候选校验。"""
+    try:
+        return await ai_service.suggest_placement(_store(request), payload)
+    except AIError as e:
+        raise HTTPException(status_code=e.status_code, detail=e.message)
+
+
+@router.post("/ai/describe", response_model=DescriptionDraft)
+async def ai_describe(payload: DescribeRequest, request: Request) -> DescriptionDraft:
+    """描述生成 / 补充 / 优化。返回草稿，用户确认后自行保存。"""
+    try:
+        return await ai_service.describe(_store(request), payload)
+    except AIError as e:
+        raise HTTPException(status_code=e.status_code, detail=e.message)

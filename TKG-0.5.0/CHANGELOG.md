@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## Phase 4 — AI 辅助知识管理（2026-11-25）
+
+- 新增 `backend/app/ai/`：config（厂商预设：OpenAI/DeepSeek/Grok/OpenRouter/Anthropic/自定义）+ schemas + prompts + provider + service
+- 新增三个接口：`GET /api/ai/status`、`POST /api/ai/placement`、`POST /api/ai/describe`
+- 模型输出全部经服务端校验：虚构领域/父节点/关联被过滤并提示；跨领域父级拒绝；关联去重、排除父级
+- 有限上下文（≤40 个候选、≤6000 字），只发必要信息，不整库外发；无 Embedding/RAG
+- 前端 `AIAssistPanel` 内嵌新增/编辑弹窗：归属建议逐项采用、描述草稿可编辑后填入、替换正文需确认
+- 密钥仅在后端读取；`/api/ai/status` 与错误信息均不含密钥；`.env.example` 提供模板
+- AI 未配置/关闭/失败时手动 CRUD 完全可用（已实测 503 + 手动保存仍在）
+
+详见 `docs/Phase4_AI辅助交付报告.md`。
+
 ## Phase 3 — 必要缺陷修复与桌面化准备（2026-11-25）
 
 **数据一致性**：领域/父级/同领域/环/关联引用的后端强校验；显式 `parentId: null` 真正生效；

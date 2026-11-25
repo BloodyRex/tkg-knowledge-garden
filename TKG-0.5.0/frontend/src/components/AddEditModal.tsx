@@ -3,6 +3,7 @@ import { useStore } from '../store'
 import { t } from '../i18n'
 import { Icon } from './icons'
 import type { KnowledgeNode } from '../types'
+import AIAssistPanel from './AIAssistPanel'
 
 function ModalForm({ editingId }: { editingId: string | null }) {
   const nodes = useStore((s) => s.nodes)
@@ -228,6 +229,22 @@ function ModalForm({ editingId }: { editingId: string | null }) {
               {error}
             </div>
           )}
+
+          {/* AI 辅助：只改表单 state，保存仍由下面的按钮决定 */}
+          <AIAssistPanel
+            name={title}
+            englishName={englishName}
+            domainId={domainId}
+            content={content}
+            tags={tags}
+            onApplyDomain={(id) => {
+              setDomainId(id)
+              setParentId('') // 换领域后原父级可能跨领域，先清空交由用户/后端校验
+            }}
+            onApplyParent={(id) => setParentId(id ?? '')}
+            onApplyRelations={(ids) => setRelations((prev) => Array.from(new Set([...prev, ...ids])))}
+            onApplyContent={(text) => setContent(text)}
+          />
 
           <div className="flex items-center justify-end gap-2 pt-2">
             <button

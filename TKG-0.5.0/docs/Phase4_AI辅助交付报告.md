@@ -1,0 +1,153 @@
+# Phase 4 交付报告｜AI 辅助知识管理
+
+日期：2026-11-25
+基线：TKG-0.5.0 + Phase 3 修复
+定位：**嵌入人工录入流程的建议助手**，不是自主 Agent。
+
+## 一、新增 API
+
+| 方法 | 路径 | 作用 |
+|---|---|---|
+| GET | `/api/ai/status` | 返回 `enabled / configured / provider / model / base_url_host / message`，**不含密钥** |
+| POST | `/api/ai/placement` | 领域 / 父节点 / 横向关联建议（已对照真实候选校验） |
+| POST | `/api/ai/describe` | 描述 `generate / expand / refine`，返回 summary + content + notes |
+
+错误语义：未配置或关闭 → `503`；鉴权失败 / 模型不存在 / 服务异常 → `502`；限流 → `429`；超时 → `504`。
+所有错误信息为中文、可理解、**不含密钥**。
+
+请求/响应示例：
+
+```jsonc
+// POST /api/ai/placement
+{ "name": "线粒体", "englishName": "Mitochondrion", "description": "细胞里的能量工厂",
+  "domainId": "natural-science" }
+
+// 响应（已过滤虚构 ID）
+{ "domainId": "natural-science", "domainLabel": "自然科学", "domainReason": "...",
+  "parentId": "n-cell", "parentTitle": "细胞", "parentReason": "...",
+  "alternatives": [{ "id": "n-bio", "title": "生物学", "domainId": "natural-science", "reason": "..." }],
+  "relations":   [{ "id": "n-dna", "title": "DNA", "domainId": "natural-science", "reason": "..." }],
+  "directions": ["细胞呼吸"], "uncertainty": ["不同教材对内膜描述略有差异"],
+  "warnings": ["1 条关联建议引用了候选之外的节点，已过滤"],
+  "provider": "deepseek", "model": "deepseek-chat" }
+
+// POST /api/ai/describe
+{ "operation": "refine", "name": "线粒体", "existingContent": "旧描述", "tags": ["细胞"] }
+// 响应
+{ "operation": "refine", "summary": "...", "content": "...", "notes": ["需核实数字"],
+  "warnings": [], "provider": "...", "model": "..." }
+```
+
+## 二、配置字段（全部环境变量，密钥只在后端）
+
+| 变量 | 默认 | 说明 |
+|---|---|---|
+| `KG_AI_ENABLED` | `1` | `0` = 关闭，`/api/ai/*` 全返回 503 |
+| `KG_AI_PROVIDER` | `openai` | `openai` / `deepseek` / `grok` / `openrouter` / `anthropic` / `custom` |
+| `KG_AI_BASE_URL` | 预设 | 覆盖预设；自定义端点必填（带不带 `/v1` 都可以） |
+| `KG_AI_MODEL` | 预设 | 覆盖预设模型名 |
+| `KG_AI_API_KEY` | 空 | 必填；只在后端读取 |
+| `KG_AI_TIMEOUT_S` | `30` | 连接/读取超时 |
+| `KG_AI_MAX_OUTPUT_TOKENS` | `1200` | 输出上限 |
+| `KG_AI_MAX_CONTEXT_CHARS` | `6000` | 用户消息字符上限（防误发过多内容） |
+
+模板见 `.env.example`（仓库根 `.gitignore` 已忽略 `.env`，只提交示例）。
+
+**厂商预设**（起点，模型名可随时改）：
+
+| provider | base_url | 默认模型 |
+|---|---|---|
+| openai | `https://api.openai.com/v1` | `gpt-4o-mini` |
+| deepseek | `https://api.deepseek.com/v1` | `deepseek-chat` |
+| grok | `https://api.x.ai/v1` | `grok-3-mini` |
+| openrouter | `https://openrouter.ai/api/v1` | `openai/gpt-4o-mini` |
+| anthropic | `https://api.anthropic.com/v1` | `claude-3-5-sonnet-latest`（走 Anthropic 的 OpenAI 兼容层） |
+| custom | 自行填写 | 自行填写 |
+
+## 三、Provider 结构
+
+```
+backend/app/ai/
+├── config.py    环境变量 → AISettings；厂商预设；chat_completions_url
+├── schemas.py   请求/响应 + 模型原始输出（Raw*，不可信）+ 已校验输出
+├── prompts.py   PLACEMENT_SYSTEM / DESCRIBE_SYSTEM + 模板（PROMPT_VERSION 可版本化）
+├── provider.py  Chat Completions 调用、JSON 提取、错误分类
+└── service.py   有限上下文 → 调模型 → 对照真实数据校验 → 返回建议（不写库）
+```
+
+**关于 httpx**：计划优先 `httpx.AsyncClient`，但本机当前**无法安装新依赖**（无网络，代理未启动）。
+因此 `provider._post_json` 用标准库 `urllib.request` 实现，外层用 `asyncio.to_thread` 包装成
+真正的异步接口（不阻塞事件循环）。换回 httpx 只需替换这一个函数，调用方无感知。
+
+## 四、有限上下文策略（不整库外发）
+
+- 领域：全部 10 个领域（id + 中文名）。
+- 候选节点：`store.search(名称)` → `store.search(英文名)` → 同领域节点 → 命中节点的父级，**去重后最多 40 个**；每个只带 `id | 标题 | 领域 | 父级id | 简介前 60 字`。
+- 描述辅助：客户端指定的 `contextNodeIds`（最多 6 个，必须是真实节点）+ 名称匹配节点。
+- 用户消息整体截断到 `KG_AI_MAX_CONTEXT_CHARS`。
+- 不使用 Embedding / 向量库 / RAG。
+
+## 五、模型输出的服务端校验（关键）
+
+| 字段 | 规则 | 违规处理 |
+|---|---|---|
+| `domainId` | 必须存在于真实领域 | 丢弃 + warning；若表单已选领域则回退到该领域 |
+| `parentId` | 必须存在、在本次候选内、**同领域** | 置 null + 具体 warning（跨领域明确提示"只能作为横向关联"） |
+| `alternatives` | 同上，且不能等于 parent | 过滤，最多 2 条 |
+| `relations` | 必须在候选内、不能等于 parent、去重 | 过滤，最多 4 条，重复/越界计数写进 warnings |
+| `directions` / `uncertainty` | 各自最多 3 条 | 截断 |
+| `summary` / `content` | 240 / 4000 字上限 | 截断 + warning |
+
+AI 层**不导入任何写方法**：`service.py` 只有 `store.get_node / get_nodes / search / domains` 读取调用，
+测试里也断言「调用前后节点数与 Markdown 文件数不变」。
+
+## 六、UI 操作说明（AddEditModal 内嵌 AI 面板）
+
+1. 点「添加词条」→ 填名称（可选英文名、领域、初始描述）。
+2. **AI 分析归属** → 显示：领域建议（采用）、父节点建议（采用 / 设为无父级）、备选父节点、横向关联（勾选后批量采用，明确标注"不是父子"）、子节点发展方向、不确定性/warnings。
+3. **描述辅助**：生成初稿 / 补充 / 优化 → 结果进入可编辑 textarea（含摘要与 notes）→「填入核心简介」或「放弃」。若表单已有正文，填入前会二次确认；AI 永不静默覆盖。
+4. 一切修改都只改表单 state，**仍由用户点「确认保存入库」**才走既有 CRUD。
+5. 状态区分：未配置（灰标签 + 指引）、空闲、请求中（按钮变"分析中…/请求中…"并禁用）、成功、有警告（黄色 ⚠）、失败（红色错误行）。
+6. AI 面板不阻断普通保存：未配置时仅显示提示，手动流程完全可用。
+
+## 七、测试结果
+
+| 测试 | 命令 | 结果 |
+|---|---|---|
+| AI 层（mock 模型，32 项） | `.venv\Scripts\python.exe tests\test_phase4_ai.py` | **32 / 0** |
+| Phase 3 Store（回归） | `.venv\Scripts\python.exe tests\test_phase3_store.py` | **33 / 0** |
+| Phase 3 API（回归） | 临时目录起服务后 `tests/test_phase3_api.py` | **19 / 0** |
+| 前端类型 + 构建 | `npm run build` | 通过 |
+| 未配置时的 API | `POST /api/ai/placement` | `503 AI 尚未配置：请设置 KG_AI_API_KEY` |
+| 手动 CRUD | `GET /api/health` | `{"status":"ok","nodes":166,...}` |
+
+覆盖到的 8 类场景：未配置/关闭、正常解析、非法 JSON、schema 错误、provider 超时/鉴权/限流/网络
+（错误码与文案）、虚构 ID、跨领域父级、自引用与重复关联、长度截断、AI 不写库、密钥不外泄。
+
+## 八、密钥保护检查
+
+- 只在后端 `os.getenv("KG_AI_API_KEY")` 读取；`AISettings.api_key` 标记 `repr=False`。
+- `GET /api/ai/status` 只返回 `base_url_host`，不含 key、不含完整 URL 路径。
+- 错误信息统一为用户文案，不回显请求头或响应体中的密钥。
+- `.env` 已被仓库根 `.gitignore` 忽略，只提交 `.env.example`（示例 key 为 `sk-replace-me`）。
+- 前端 bundle 中不含任何 key（前端只调用后端接口）。
+
+## 九、真实 API 手动联调步骤（报告不含密钥）
+
+1. 准备 key（DeepSeek 示例）：`export KG_AI_PROVIDER=deepseek`、`export KG_AI_API_KEY=sk-...`。
+2. 启动后端：`cd backend && .venv/Scripts/python.exe -m uvicorn app.main:app --port 8000`。
+3. `curl http://127.0.0.1:8000/api/ai/status` → 应看到 `"configured": true` 与所选模型。
+4. 前端打开「添加词条」，填名称「线粒体」，点「AI 分析归属」，确认返回的领域/父节点都能在知识库里对上。
+5. 点「优化」生成描述 → 编辑 → 填入 → 保存 → 确认 `.md` 已写入且 `schema_version: 1`。
+
+## 十、已知限制
+
+| 限制 | 说明 | 是否阻塞 |
+|---|---|---|
+| 未用 httpx | 环境无法安装依赖，改用 stdlib + `to_thread`；接口已隔离，可一处替换 | 不阻塞 |
+| 候选窗口 40 个 | 名称无匹配时只有同领域节点，跨领域关系建议可能偏少（会给出 warning） | 不阻塞，可调 `MAX_CANDIDATES` |
+| 模型名预设会过期 | 各厂商模型名更新频繁，`KG_AI_MODEL` 永远可覆盖 | 不阻塞 |
+| AI 面板文案仅中文 | 现有 EN 模式下该面板仍显示中文 | 不阻塞 |
+| 无 Token 成本统计 | 计划明确不做 | — |
+
+**结论：Phase 4 完成，可进入 Phase 5。**

@@ -30,6 +30,49 @@ export interface ExportData {
   queue: QueueItem[]
 }
 
+// --- AI 辅助（Phase 4）：只返回建议与草稿，不写库 -------------------------
+export interface AIStatusInfo {
+  enabled: boolean
+  configured: boolean
+  provider: string
+  model: string
+  base_url_host: string
+  message: string
+}
+
+export interface AISuggestionOption {
+  id: string
+  title: string
+  domainId: string
+  reason: string
+}
+
+export interface PlacementSuggestion {
+  domainId: string | null
+  domainLabel: string | null
+  domainReason: string
+  parentId: string | null
+  parentTitle: string | null
+  parentReason: string
+  alternatives: AISuggestionOption[]
+  relations: AISuggestionOption[]
+  directions: string[]
+  uncertainty: string[]
+  warnings: string[]
+  provider: string
+  model: string
+}
+
+export interface DescriptionDraft {
+  operation: 'generate' | 'expand' | 'refine'
+  summary: string
+  content: string
+  notes: string[]
+  warnings: string[]
+  provider: string
+  model: string
+}
+
 export const api = {
   domains: () => request<Domain[]>('/domains'),
   nodes: () => request<KnowledgeNode[]>('/nodes'),
@@ -61,4 +104,17 @@ export const api = {
       `/backups/${encodeURIComponent(name)}/restore`,
       { method: 'POST' },
     ),
+
+  // --- AI 辅助 --------------------------------------------------------------
+  aiStatus: () => request<AIStatusInfo>('/ai/status'),
+  aiPlacement: (data: { name: string; englishName: string; description: string; domainId?: string | null }) =>
+    request<PlacementSuggestion>('/ai/placement', { method: 'POST', body: JSON.stringify(data) }),
+  aiDescribe: (data: {
+    operation: 'generate' | 'expand' | 'refine'
+    name: string
+    englishName: string
+    domainId?: string | null
+    existingContent: string
+    tags: string[]
+  }) => request<DescriptionDraft>('/ai/describe', { method: 'POST', body: JSON.stringify(data) }),
 }
