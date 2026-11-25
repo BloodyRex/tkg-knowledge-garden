@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-proof
 title: 证明与公理
 english_name: Proof and Axiom

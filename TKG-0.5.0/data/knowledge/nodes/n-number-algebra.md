@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-number-algebra
 title: 数与代数
 english_name: Numbers and Algebra

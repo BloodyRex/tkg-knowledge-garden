@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-silk-road
 title: 丝绸之路
 english_name: Silk Road

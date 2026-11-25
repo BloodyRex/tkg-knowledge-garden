@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-food-science
 title: 食品科学
 english_name: Food Science

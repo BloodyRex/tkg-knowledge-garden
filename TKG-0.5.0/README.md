@@ -76,3 +76,21 @@ cd frontend && npm run dev
 ## 六、本版本暂不实现（后续 Phase 2B/2C/2D）
 
 SQLite + FTS5 索引、Watchdog 文件监听、SSE 通知、AI 自动写入与 Review 工作流、Electron/Tauri 封装。架构上已通过 `Repository` 抽象为这些能力预留接口。
+
+
+## 桌面版（TKG 1.0 测试交付）
+
+普通用户不需要 Python / Node。构建与验收：
+
+```bash
+backend/.venv/Scripts/python.exe scripts/build_release.py     # 生成 dist/TKG-1.0.0-windows-x64(.zip)
+backend/.venv/Scripts/python.exe scripts/verify_package.py    # 打包产物 17 项
+backend/.venv/Scripts/python.exe scripts/verify_clean_env.py  # 干净环境 20 项
+```
+
+双击 `TKG.exe` 启动：启动器选空闲端口起后端 → 轮询 `/readyz` → 用系统 Edge 的应用窗口打开界面。
+用户数据在 `%LOCALAPPDATA%\KnowledgeGarden`（程序目录不含知识库）。
+
+- 技术选型与 PoC：`docs/Phase5_技术选型与PoC.md`
+- 交付报告：`docs/Phase5_交付报告.md`
+- 面向用户的说明：`release_docs/`（快速开始 / AI 配置与费用 / 数据目录与备份 / 已知问题）

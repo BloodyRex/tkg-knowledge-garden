@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-faceid
 title: 人脸身份一致性
 english_name: Facial Identity Consistency

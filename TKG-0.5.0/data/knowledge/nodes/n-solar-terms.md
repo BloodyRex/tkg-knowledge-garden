@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-solar-terms
 title: 二十四节气
 english_name: 24 Solar Terms

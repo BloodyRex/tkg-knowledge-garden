@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-outdoor-travel
 title: 户外与旅行
 english_name: Outdoors and Travel

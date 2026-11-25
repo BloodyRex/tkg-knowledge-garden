@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-cell
 title: 细胞
 english_name: Cell

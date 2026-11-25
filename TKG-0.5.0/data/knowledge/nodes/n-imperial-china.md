@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-imperial-china
 title: 中国帝制
 english_name: Imperial China

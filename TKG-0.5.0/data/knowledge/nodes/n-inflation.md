@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-inflation
 title: 通货膨胀
 english_name: Inflation

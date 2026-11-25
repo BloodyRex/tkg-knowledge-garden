@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-dna
 title: DNA
 english_name: DNA

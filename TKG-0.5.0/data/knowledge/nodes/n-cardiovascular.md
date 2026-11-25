@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-cardiovascular
 title: 心血管系统
 english_name: Cardiovascular System

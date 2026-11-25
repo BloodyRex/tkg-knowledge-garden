@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-international-organization
 title: 国际组织
 english_name: International Organization

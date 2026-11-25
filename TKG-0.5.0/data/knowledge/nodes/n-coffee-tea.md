@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-coffee-tea
 title: 咖啡与茶
 english_name: Coffee and Tea

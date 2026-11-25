@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-geometry-analysis
 title: 几何与分析
 english_name: Geometry and Analysis

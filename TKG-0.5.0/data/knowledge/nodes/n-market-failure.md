@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-market-failure
 title: 市场失灵
 english_name: Market Failure

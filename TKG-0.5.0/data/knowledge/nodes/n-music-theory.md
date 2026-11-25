@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-music-theory
 title: 音乐理论
 english_name: Music Theory

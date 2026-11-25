@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-software-computing
 title: 软件与计算
 english_name: Software and Computing

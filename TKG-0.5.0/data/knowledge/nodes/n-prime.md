@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-prime
 title: 素数
 english_name: Prime Number

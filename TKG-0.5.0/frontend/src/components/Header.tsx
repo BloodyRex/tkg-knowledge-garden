@@ -100,7 +100,7 @@ export default function Header() {
           <div className="w-8 h-8 bg-[#171916] dark:bg-[#087f5b] text-white flex items-center justify-center border-r-[5px] border-[#e23d28]">
             <Icon name="logo" className="w-4 h-4" />
           </div>
-          <span className="font-semibold text-sm sm:text-base tracking-tight">KnowledgeGarden</span>
+          <span className="font-semibold text-sm sm:text-base tracking-tight">TKG 万物知识图谱</span>
         </div>
 
         {/* actions */}

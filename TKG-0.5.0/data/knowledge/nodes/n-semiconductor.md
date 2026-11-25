@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-semiconductor
 title: 半导体
 english_name: Semiconductor

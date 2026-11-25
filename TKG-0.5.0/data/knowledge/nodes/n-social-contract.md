@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-social-contract
 title: 社会契约
 english_name: Social Contract

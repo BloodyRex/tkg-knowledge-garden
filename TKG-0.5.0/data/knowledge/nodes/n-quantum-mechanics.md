@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-quantum-mechanics
 title: 量子力学
 english_name: Quantum Mechanics

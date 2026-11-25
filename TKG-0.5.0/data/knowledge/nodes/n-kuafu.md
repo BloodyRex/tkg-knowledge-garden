@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-kuafu
 title: 夸父追日
 english_name: Kuafu Chasing the Sun

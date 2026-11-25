@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-ethics
 title: 伦理学
 english_name: Ethics

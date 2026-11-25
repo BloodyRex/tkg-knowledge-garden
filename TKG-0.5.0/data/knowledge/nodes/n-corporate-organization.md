@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-corporate-organization
 title: 企业组织
 english_name: Corporate Organization

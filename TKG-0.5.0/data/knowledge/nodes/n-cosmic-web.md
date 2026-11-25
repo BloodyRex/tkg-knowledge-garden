@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-cosmic-web
 title: 宇宙网
 english_name: Cosmic Web

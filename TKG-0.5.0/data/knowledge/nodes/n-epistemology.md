@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-epistemology
 title: 认识论
 english_name: Epistemology

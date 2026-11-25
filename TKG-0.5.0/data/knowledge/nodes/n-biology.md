@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-biology
 title: 生物学
 english_name: Biology

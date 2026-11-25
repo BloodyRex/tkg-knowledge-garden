@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-jingwei
 title: 精卫填海
 english_name: Jingwei Filling the Sea

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-computational-thinking
 title: 计算思维
 english_name: Computational Thinking

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-anatomy-physiology
 title: 人体与生理
 english_name: Human Anatomy and Physiology

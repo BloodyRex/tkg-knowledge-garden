@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-home-repair
 title: 家居维修
 english_name: Home Repair

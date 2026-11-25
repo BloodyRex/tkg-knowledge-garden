@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-knowledge-graph
 title: 知识图谱
 english_name: Knowledge Graph

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-children-media
 title: 儿童科普叙事
 english_name: Children's Science Narrative

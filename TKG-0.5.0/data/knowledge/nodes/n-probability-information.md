@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-probability-information
 title: 概率与信息
 english_name: Probability and Information

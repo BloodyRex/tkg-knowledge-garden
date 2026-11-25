@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-food-culture
 title: 饮食与烹饪
 english_name: Food and Cooking

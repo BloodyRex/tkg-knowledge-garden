@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-game-theory
 title: 博弈论
 english_name: Game Theory

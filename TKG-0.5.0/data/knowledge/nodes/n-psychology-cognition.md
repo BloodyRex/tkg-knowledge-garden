@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-psychology-cognition
 title: 心理与认知
 english_name: Psychology and Cognition

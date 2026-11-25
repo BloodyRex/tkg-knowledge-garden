@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-epidemiology
 title: 流行病学
 english_name: Epidemiology

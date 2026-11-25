@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-home-garden
 title: 家居与园艺
 english_name: Home and Gardening

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-money-finance
 title: 货币与金融
 english_name: Money and Finance

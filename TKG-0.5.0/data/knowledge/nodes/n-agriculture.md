@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-agriculture
 title: 农耕文明
 english_name: Agricultural Civilization

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-ecosystem
 title: 生态系统
 english_name: Ecosystem

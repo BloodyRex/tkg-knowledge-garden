@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-modern-transformation
 title: 近现代转型
 english_name: Modern Transformation

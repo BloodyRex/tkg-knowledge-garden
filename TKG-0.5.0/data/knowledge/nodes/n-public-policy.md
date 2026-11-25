@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-public-policy
 title: 公共政策
 english_name: Public Policy

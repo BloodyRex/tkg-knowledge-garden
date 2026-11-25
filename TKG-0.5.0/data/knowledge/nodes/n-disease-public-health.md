@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-disease-public-health
 title: 疾病与公共卫生
 english_name: Disease and Public Health

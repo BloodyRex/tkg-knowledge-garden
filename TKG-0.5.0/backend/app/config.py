@@ -37,6 +37,7 @@ KNOWLEDGE_NODES_DIR = KNOWLEDGE_DIR / "nodes"
 HOST = os.getenv("KG_HOST", "127.0.0.1")
 PORT = int(os.getenv("KG_PORT", "8000"))
 LOG_LEVEL = os.getenv("KG_LOG_LEVEL", "INFO").upper()
+PRODUCTION = os.getenv("KG_PRODUCTION", "").strip().lower() in ("1", "true", "yes")
 
 # Dev origins allowed for CORS (Vite dev server). 桌面版由同源 / 本地外壳加载，
 # 因此这里保持最小白名单，不引入任意来源。

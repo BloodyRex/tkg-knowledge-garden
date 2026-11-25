@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-machine-learning
 title: 机器学习
 english_name: Machine Learning

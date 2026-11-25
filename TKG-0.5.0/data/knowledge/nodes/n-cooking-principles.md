@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-cooking-principles
 title: 烹饪原理
 english_name: Principles of Cooking

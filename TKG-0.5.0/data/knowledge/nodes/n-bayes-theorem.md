@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-bayes-theorem
 title: 贝叶斯定理
 english_name: Bayes' Theorem

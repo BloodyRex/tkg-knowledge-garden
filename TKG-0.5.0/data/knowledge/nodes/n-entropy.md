@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-entropy
 title: 熵
 english_name: Entropy

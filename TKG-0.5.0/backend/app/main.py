@@ -8,7 +8,10 @@ Phase 3：
 - `/readyz` 供桌面启动器轮询；`/api/health` 保留给前端。
 """
 import logging
+import os
+import sys
 from contextlib import asynccontextmanager
+from logging.handlers import RotatingFileHandler
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -17,6 +20,7 @@ from fastapi.responses import JSONResponse
 from .api import router
 from .config import (
     DATA_DIR,
+    PRODUCTION,
     DEV_ORIGINS,
     DOMAINS_FILE,
     KNOWLEDGE_NODES_DIR,
@@ -28,13 +32,29 @@ from .store import Store
 
 log = logging.getLogger("kg.app")
 
+# 生产（桌面）模式：关掉交互式文档，只留 API + 静态页面（来源见 config.PRODUCTION）。
+
 
 def configure_logging() -> None:
     level = getattr(logging, LOG_LEVEL, logging.INFO)
-    logging.basicConfig(
-        level=level,
-        format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
-    )
+    fmt = logging.Formatter("%(asctime)s %(levelname)-7s %(name)s: %(message)s")
+    # 打包成窗口程序后 sys.stderr 为 None，写日志会抛异常 → 有控制台才加 StreamHandler
+    handlers: list[logging.Handler] = []
+    if sys.stderr is not None:
+        handlers.append(logging.StreamHandler())
+    log_file = os.getenv("KG_LOG_FILE", "").strip()
+    if log_file:
+        try:
+            path = os.path.expanduser(log_file)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            file_handler = RotatingFileHandler(path, maxBytes=2 * 1024 * 1024, backupCount=3, encoding="utf-8")
+            file_handler.setFormatter(fmt)
+            handlers.append(file_handler)
+        except OSError:
+            pass  # 日志文件不可写不能拖垮启动
+    if not handlers:
+        handlers.append(logging.NullHandler())
+    logging.basicConfig(level=level, format="%(asctime)s %(levelname)-7s %(name)s: %(message)s", handlers=handlers)
 
 
 @asynccontextmanager
@@ -56,7 +76,15 @@ async def lifespan(app: FastAPI):
         log.info("shutting down")
 
 
-app = FastAPI(title="Knowledge Garden API", version="0.5.0", lifespan=lifespan)
+app = FastAPI(
+    title="Knowledge Garden API",
+    version="1.0.0",
+    lifespan=lifespan,
+    # 桌面生产环境不暴露交互式文档（减少误操作面），开发模式保持可用
+    docs_url=None if PRODUCTION else "/docs",
+    redoc_url=None if PRODUCTION else "/redoc",
+    openapi_url=None if PRODUCTION else "/openapi.json",
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -94,12 +122,25 @@ def readyz(request: Request) -> JSONResponse:
     )
 
 
+from .static_site import mount_spa, resolve_web_dir  # noqa: E402
+
+WEB_DIR = resolve_web_dir()
+if WEB_DIR is not None:
+    mount_spa(app, WEB_DIR)
+    log.info("serving frontend from %s (production=%s)", WEB_DIR, PRODUCTION)
+
+
 @app.get("/")
-def root() -> dict:
+def root():
+    """有前端产物时直接返回首页；纯后端模式（开发）返回服务信息。"""
+    if WEB_DIR is not None:
+        from fastapi.responses import FileResponse
+
+        return FileResponse(WEB_DIR / "index.html")
     return {
         "service": "Knowledge Garden",
-        "version": "0.5.0",
-        "docs": "/docs",
+        "version": "1.0.0",
+        "docs": "/docs" if not PRODUCTION else None,
         "api": "/api",
         "readyz": "/readyz",
     }

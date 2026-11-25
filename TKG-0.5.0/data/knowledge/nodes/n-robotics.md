@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-robotics
 title: 机器人技术
 english_name: Robotics

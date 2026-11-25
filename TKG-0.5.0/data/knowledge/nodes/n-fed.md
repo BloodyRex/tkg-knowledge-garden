@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-fed
 title: 美联储
 english_name: Federal Reserve

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-quantum-computing
 title: 量子计算
 english_name: Quantum Computing

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-chemosynthesis
 title: 化能合成
 english_name: Chemosynthesis

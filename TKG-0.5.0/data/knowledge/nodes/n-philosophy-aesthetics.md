@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-philosophy-aesthetics
 title: 哲学与美学
 english_name: Philosophy and Aesthetics

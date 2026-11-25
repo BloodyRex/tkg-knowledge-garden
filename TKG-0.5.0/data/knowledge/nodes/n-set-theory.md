@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-set-theory
 title: 集合论
 english_name: Set Theory

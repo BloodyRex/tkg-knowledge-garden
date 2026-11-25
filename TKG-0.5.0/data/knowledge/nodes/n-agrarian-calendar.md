@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-agrarian-calendar
 title: 农业与历法
 english_name: Agriculture and Calendar

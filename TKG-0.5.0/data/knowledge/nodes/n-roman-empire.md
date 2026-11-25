@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-roman-empire
 title: 罗马帝国
 english_name: Roman Empire

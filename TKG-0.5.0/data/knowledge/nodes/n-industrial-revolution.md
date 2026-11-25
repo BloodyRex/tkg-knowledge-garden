@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-industrial-revolution
 title: 工业革命
 english_name: Industrial Revolution

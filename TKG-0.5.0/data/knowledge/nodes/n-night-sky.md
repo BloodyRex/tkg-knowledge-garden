@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-night-sky
 title: 夜空与天体观测
 english_name: Night Sky Observation

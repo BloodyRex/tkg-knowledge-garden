@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-ancient-history
 title: 上古文明
 english_name: Ancient Civilizations

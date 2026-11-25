@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-agent
 title: Agent（智能体）
 english_name: AI Agent

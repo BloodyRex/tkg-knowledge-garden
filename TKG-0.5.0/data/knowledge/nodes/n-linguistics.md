@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-linguistics
 title: 语言学
 english_name: Linguistics

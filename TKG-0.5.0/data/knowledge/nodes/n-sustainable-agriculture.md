@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-sustainable-agriculture
 title: 可持续农业
 english_name: Sustainable Agriculture

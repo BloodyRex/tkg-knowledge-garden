@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-media
 title: 传播与媒体
 english_name: Media and Communication

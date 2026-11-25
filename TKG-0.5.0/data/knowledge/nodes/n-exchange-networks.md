@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-exchange-networks
 title: 交流与贸易
 english_name: Exchange Networks

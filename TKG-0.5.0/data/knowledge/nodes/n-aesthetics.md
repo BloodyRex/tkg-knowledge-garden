@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-aesthetics
 title: 实践美学
 english_name: Practical Aesthetics

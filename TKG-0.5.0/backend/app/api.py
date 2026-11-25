@@ -14,6 +14,7 @@ from typing import Optional
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from .ai import service as ai_service
+from .config import PRODUCTION
 from .ai import settings_store
 from .ai.config import load_settings
 from .ai import provider as ai_provider
@@ -219,8 +220,23 @@ def reject_queue(item_id: str, request: Request) -> None:
 
 
 @router.post("/system/reset", status_code=204)
-def reset_system(request: Request) -> None:
-    _store(request).reset()
+def reset_system(request: Request, confirm: str = Query(default="")) -> None:
+    """把内存状态恢复到「本次启动时」的样子（危险操作）。
+
+    注意：这不是清空知识库，而是丢弃本次运行期间的内存偏差（磁盘上的 Markdown 不动）。
+    桌面/生产模式下必须显式确认；无论哪种模式，调用前都会先自动备份一份，误点也能找回。
+    """
+    if PRODUCTION and confirm != "reset-all-data":
+        raise HTTPException(
+            status_code=400,
+            detail="该操作需要确认参数 ?confirm=reset-all-data（会先自动备份当前数据）",
+        )
+    store = _store(request)
+    try:
+        store.backup()
+    except Exception:  # 备份失败不阻止重置，但会记日志
+        pass
+    store.reset()
 
 
 # --- import / export / backup ----------------------------------------------

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-demography
 title: 人口结构
 english_name: Demographics

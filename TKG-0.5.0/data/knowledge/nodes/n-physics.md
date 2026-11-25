@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-physics
 title: 物理学
 english_name: Physics

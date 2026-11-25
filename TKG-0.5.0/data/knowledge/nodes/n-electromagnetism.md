@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-electromagnetism
 title: 电磁学
 english_name: Electromagnetism

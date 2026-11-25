@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-computer-vision
 title: 计算机视觉
 english_name: Computer Vision

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-monetary-policy
 title: 货币政策
 english_name: Monetary Policy

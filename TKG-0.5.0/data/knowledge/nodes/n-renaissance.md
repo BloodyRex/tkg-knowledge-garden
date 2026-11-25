@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-renaissance
 title: 文艺复兴
 english_name: Renaissance

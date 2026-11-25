@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-chlorophyll
 title: 叶绿素
 english_name: Chlorophyll

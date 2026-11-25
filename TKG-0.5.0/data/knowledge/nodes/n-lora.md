@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-lora
 title: LoRA
 english_name: Low-Rank Adaptation

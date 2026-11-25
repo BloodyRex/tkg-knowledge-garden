@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-metabolism
 title: 代谢
 english_name: Metabolism

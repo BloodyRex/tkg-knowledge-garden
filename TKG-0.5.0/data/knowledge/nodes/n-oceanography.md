@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-oceanography
 title: 海洋学
 english_name: Oceanography

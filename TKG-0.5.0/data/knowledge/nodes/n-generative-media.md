@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-generative-media
 title: 生成式媒体
 english_name: Generative Media

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-opportunity-cost
 title: 机会成本
 english_name: Opportunity Cost

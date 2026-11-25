@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-travel-geography
 title: 旅行地理
 english_name: Travel Geography

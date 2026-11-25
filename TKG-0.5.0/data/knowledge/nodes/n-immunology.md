@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-immunology
 title: 免疫与微生物
 english_name: Immunology and Microbes

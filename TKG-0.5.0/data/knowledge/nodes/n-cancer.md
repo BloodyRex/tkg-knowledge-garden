@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-cancer
 title: 癌症
 english_name: Cancer

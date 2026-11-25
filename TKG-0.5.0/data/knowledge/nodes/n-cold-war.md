@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-cold-war
 title: 冷战
 english_name: Cold War

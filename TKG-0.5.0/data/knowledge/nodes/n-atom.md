@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-atom
 title: 原子
 english_name: Atom

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-solar-system
 title: 太阳系
 english_name: Solar System

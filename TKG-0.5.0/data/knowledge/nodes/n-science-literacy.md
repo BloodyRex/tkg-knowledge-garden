@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-science-literacy
 title: 科学素养
 english_name: Science Literacy

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-carbon-cycle
 title: 碳循环
 english_name: Carbon Cycle

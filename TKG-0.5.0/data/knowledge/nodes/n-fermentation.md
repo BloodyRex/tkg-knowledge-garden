@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-fermentation
 title: 发酵
 english_name: Fermentation

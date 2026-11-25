@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-printing
 title: 印刷术
 english_name: Printing

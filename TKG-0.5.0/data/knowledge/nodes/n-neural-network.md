@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-neural-network
 title: 神经网络
 english_name: Neural Network

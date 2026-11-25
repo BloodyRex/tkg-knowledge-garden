@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-memory
 title: 海马体与记忆
 english_name: Hippocampus and Memory

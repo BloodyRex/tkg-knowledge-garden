@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-plate-tectonics
 title: 板块构造
 english_name: Plate Tectonics

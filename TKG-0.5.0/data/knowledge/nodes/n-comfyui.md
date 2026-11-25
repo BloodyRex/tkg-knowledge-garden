@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-comfyui
 title: ComfyUI 工作流
 english_name: ComfyUI Workflow

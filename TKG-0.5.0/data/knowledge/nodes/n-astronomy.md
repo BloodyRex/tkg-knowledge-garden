@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-astronomy
 title: 天文学
 english_name: Astronomy

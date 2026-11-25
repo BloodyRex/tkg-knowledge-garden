@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-cognitive-bias
 title: 认知偏差
 english_name: Cognitive Bias

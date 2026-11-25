@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-logic
 title: 逻辑学
 english_name: Logic

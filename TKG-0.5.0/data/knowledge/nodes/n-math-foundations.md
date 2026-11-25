@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-math-foundations
 title: 数学基础
 english_name: Foundations of Mathematics

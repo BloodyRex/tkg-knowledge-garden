@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-geometry
 title: 几何学
 english_name: Geometry

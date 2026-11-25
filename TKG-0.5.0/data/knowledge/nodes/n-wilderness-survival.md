@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-wilderness-survival
 title: 野外生存
 english_name: Wilderness Survival

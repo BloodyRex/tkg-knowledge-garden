@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-nutrition
 title: 营养与健康
 english_name: Nutrition and Health

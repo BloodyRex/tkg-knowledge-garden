@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-deep-sea
 title: 深海生态系统
 english_name: Deep-sea Ecosystem

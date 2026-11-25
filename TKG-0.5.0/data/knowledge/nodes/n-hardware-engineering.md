@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-hardware-engineering
 title: 硬件与工程
 english_name: Hardware and Engineering

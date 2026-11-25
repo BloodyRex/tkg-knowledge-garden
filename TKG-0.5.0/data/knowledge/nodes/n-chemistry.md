@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-chemistry
 title: 化学
 english_name: Chemistry

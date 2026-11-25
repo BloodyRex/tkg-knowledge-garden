@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-shanhaijing
 title: 《山海经》
 english_name: Classic of Mountains and Seas

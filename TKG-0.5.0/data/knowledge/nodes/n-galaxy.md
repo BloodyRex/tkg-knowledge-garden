@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-galaxy
 title: 星系
 english_name: Galaxy

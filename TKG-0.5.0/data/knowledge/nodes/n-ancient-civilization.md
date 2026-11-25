@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-ancient-civilization
 title: 古代文明
 english_name: Ancient Civilization

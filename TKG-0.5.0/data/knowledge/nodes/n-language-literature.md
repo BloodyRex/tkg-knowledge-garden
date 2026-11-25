@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-language-literature
 title: 语言与文学
 english_name: Language and Literature

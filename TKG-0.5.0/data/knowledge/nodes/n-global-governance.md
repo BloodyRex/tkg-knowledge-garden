@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-global-governance
 title: 全球治理
 english_name: Global Governance

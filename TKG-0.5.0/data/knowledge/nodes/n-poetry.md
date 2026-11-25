@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-poetry
 title: 诗歌
 english_name: Poetry

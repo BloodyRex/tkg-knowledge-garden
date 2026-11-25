@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-public-institutions
 title: 公共制度
 english_name: Public Institutions

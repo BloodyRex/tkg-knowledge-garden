@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-fatty-acid
 title: 脂肪酸结构
 english_name: Fatty Acid

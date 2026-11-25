@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-business-management
 title: 企业与商业
 english_name: Business and Management

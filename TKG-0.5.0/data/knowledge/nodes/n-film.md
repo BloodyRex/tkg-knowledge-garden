@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-film
 title: 电影艺术
 english_name: Film

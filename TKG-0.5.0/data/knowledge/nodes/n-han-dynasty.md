@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-han-dynasty
 title: 汉朝
 english_name: Han Dynasty

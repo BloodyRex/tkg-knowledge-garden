@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-statistics
 title: 统计学
 english_name: Statistics

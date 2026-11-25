@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-inflation-expectations
 title: 通胀预期
 english_name: Inflation Expectations

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-ai
 title: 人工智能
 english_name: Artificial Intelligence

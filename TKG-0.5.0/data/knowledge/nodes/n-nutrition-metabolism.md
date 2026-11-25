@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-nutrition-metabolism
 title: 代谢与营养
 english_name: Metabolism and Nutrition

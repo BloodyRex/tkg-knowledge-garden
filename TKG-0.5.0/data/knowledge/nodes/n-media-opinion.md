@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-media-opinion
 title: 媒体与舆论
 english_name: Media and Public Opinion

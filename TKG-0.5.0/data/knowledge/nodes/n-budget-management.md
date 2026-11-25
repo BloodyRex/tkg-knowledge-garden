@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-budget-management
 title: 个人理财
 english_name: Personal Finance

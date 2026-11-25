@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-age-of-discovery
 title: 大航海时代
 english_name: Age of Discovery

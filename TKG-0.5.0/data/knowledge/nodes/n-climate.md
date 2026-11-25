@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-climate
 title: 气候系统
 english_name: Climate System

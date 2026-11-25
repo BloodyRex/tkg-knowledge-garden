@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-transformer
 title: Transformer 架构
 english_name: Transformer Architecture

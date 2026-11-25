@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-internet
 title: 互联网
 english_name: Internet

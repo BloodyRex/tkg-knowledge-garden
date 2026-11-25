@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-democracy
 title: 民主制度
 english_name: Democracy

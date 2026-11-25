@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-number-theory
 title: 数论
 english_name: Number Theory

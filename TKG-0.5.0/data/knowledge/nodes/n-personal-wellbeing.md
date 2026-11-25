@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-personal-wellbeing
 title: 个人健康与财务
 english_name: Personal Wellbeing

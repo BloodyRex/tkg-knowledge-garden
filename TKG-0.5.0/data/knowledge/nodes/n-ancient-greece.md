@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-ancient-greece
 title: 古希腊文明
 english_name: Ancient Greece

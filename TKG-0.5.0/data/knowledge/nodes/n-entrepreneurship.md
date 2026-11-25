@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-entrepreneurship
 title: 创业
 english_name: Entrepreneurship

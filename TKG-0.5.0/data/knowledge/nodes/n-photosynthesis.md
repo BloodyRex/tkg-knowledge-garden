@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-photosynthesis
 title: 光合作用
 english_name: Photosynthesis

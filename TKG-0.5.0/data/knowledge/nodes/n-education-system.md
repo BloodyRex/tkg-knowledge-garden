@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-education-system
 title: 教育制度
 english_name: Education System

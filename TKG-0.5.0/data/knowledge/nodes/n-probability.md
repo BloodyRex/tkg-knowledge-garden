@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-probability
 title: 概率论
 english_name: Probability

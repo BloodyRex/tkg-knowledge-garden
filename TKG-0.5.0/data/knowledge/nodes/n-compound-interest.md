@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-compound-interest
 title: 复利
 english_name: Compound Interest

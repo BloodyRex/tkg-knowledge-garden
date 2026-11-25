@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-hydrothermal
 title: 深海热液喷口
 english_name: Hydrothermal Vent

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-chloroplast
 title: 叶绿体
 english_name: Chloroplast

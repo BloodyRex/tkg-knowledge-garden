@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-gardening
 title: 园艺
 english_name: Gardening

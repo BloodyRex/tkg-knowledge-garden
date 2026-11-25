@@ -1,5 +1,32 @@
 # CHANGELOG
 
+## Phase 5 — Windows 本地封装与 TKG 1.0 测试交付（2026-11-25）
+
+技术选型：轻量启动器（PyInstaller 打包 FastAPI）+ 系统 Edge 应用窗口；不引入 Tauri/Electron（本机无 Rust/MSVC，
+且不必再打包一份 Chromium）。决策与 PoC 见 `docs/Phase5_技术选型与PoC.md`。
+
+新增
+- `backend/app/static_site.py`：生产模式同源托管前端构建产物（`/assets` + SPA 深链接回落），无需 CORS、无需 Vite
+- `backend/run_server.py`：打包入口（`--host/--port`，强制回环绑定）
+- `launcher/tkg_launcher.py`：选空闲端口 → 起后端 → 轮询 `/readyz` → 打开 Edge 应用窗口 → 退出时只杀自己起的进程；
+  首次启动把 `seed/` 的 167 个 Markdown 灌入 `%LOCALAPPDATA%\KnowledgeGarden`；单实例检测；失败弹窗附日志
+- `scripts/build_release.py`：一条命令完成 前端构建 → 种子 → 后端 onedir → 启动器 onefile → 组装 → zip
+- `scripts/verify_package.py`（17 项）、`scripts/verify_clean_env.py`（20 项）、`tests/test_phase5_reset.py`（8 项）
+- `release_docs/`：快速开始 / AI 配置与费用 / 数据目录与备份 / 已知问题
+
+修复（PoC 中真实踩到）
+- 系统代理劫持本地请求：urllib 只认小写 `no_proxy`，大写 `NO_PROXY` 无效 → 启动器回环请求统一走 `ProxyHandler({})`
+- 窗口程序子进程继承父管道会卡死在启动阶段 → 子进程 `stdin=DEVNULL`、stdout/stderr 落 `logs/server-console.log`
+- 窗口程序 `sys.stderr is None` 时 `StreamHandler` 抛异常 → 无 stderr 时退回 NullHandler + 文件日志
+- `/api/system/reset` 在生产模式必须显式确认，且执行前自动备份
+
+生产加固
+- 生产模式关闭 `/docs`、`/redoc`、`/openapi.json`；日志 2MB 滚动 ×3，写入用户目录
+- 应用名统一为「TKG 万物知识图谱」，版本号 1.0.0
+
+交付物：`dist/TKG-1.0.0-windows-x64/`（41.2MB）与同名 zip（24.8MB）
+
+
 ## Phase 4 补充 — 归属按名称对齐 + 一键清空（2026-11-25）
 
 - 候选改为按名称检索：名称相关性打分（标题精确/包含、中文 2 字滑窗命中标题/英文名/标签/正文）+ 命中领域分支优先

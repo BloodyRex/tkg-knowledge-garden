@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-ancient-egypt
 title: 古埃及文明
 english_name: Ancient Egypt

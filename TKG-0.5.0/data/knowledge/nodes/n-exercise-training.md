@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-exercise-training
 title: 运动训练
 english_name: Exercise Training

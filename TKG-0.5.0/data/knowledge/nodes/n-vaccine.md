@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-vaccine
 title: 疫苗
 english_name: Vaccine

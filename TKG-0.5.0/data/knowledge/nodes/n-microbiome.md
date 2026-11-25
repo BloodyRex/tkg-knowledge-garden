@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-microbiome
 title: 微生物组
 english_name: Microbiome

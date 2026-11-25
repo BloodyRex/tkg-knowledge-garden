@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-trans-fat
 title: 反式脂肪酸
 english_name: Trans Fat

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-rule-of-law
 title: 法治
 english_name: Rule of Law

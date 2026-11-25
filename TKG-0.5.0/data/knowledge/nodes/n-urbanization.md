@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-urbanization
 title: 城市化
 english_name: Urbanization

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-nervous-system
 title: 神经系统
 english_name: Nervous System

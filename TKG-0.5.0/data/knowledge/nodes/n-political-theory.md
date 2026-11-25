@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-political-theory
 title: 政治理论
 english_name: Political Theory

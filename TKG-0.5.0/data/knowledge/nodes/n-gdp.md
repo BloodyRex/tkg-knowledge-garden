@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-gdp
 title: GDP
 english_name: Gross Domestic Product

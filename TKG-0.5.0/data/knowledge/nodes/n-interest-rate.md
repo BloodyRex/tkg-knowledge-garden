@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-interest-rate
 title: 利率政策
 english_name: Interest Rate Policy

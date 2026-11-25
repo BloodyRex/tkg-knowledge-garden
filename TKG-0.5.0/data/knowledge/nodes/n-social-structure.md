@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-social-structure
 title: 社会结构
 english_name: Social Structure

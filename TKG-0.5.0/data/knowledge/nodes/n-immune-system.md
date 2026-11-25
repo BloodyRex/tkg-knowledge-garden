@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-immune-system
 title: 免疫系统
 english_name: Immune System

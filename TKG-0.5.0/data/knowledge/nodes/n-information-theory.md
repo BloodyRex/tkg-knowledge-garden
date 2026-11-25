@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-information-theory
 title: 信息论
 english_name: Information Theory

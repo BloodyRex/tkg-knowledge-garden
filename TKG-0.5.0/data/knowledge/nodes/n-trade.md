@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-trade
 title: 国际贸易
 english_name: International Trade

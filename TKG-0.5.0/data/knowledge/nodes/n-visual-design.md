@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-visual-design
 title: 视觉设计
 english_name: Visual Design

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-macroeconomics
 title: 宏观经济学
 english_name: Macroeconomics

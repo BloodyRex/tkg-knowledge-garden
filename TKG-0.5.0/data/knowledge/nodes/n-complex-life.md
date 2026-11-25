@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-complex-life
 title: 复杂生命的演化
 english_name: Evolution of Complex Life

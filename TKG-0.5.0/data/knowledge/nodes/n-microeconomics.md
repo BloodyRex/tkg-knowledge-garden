@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-microeconomics
 title: 微观经济学
 english_name: Microeconomics

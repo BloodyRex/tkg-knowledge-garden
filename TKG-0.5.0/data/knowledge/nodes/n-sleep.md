@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-sleep
 title: 睡眠
 english_name: Sleep

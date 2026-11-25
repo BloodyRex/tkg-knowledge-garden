@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-architecture
 title: 建筑艺术
 english_name: Architecture

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-supply-demand
 title: 供需关系
 english_name: Supply and Demand

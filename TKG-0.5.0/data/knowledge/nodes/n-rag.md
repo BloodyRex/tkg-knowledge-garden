@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-rag
 title: RAG
 english_name: Retrieval-Augmented Generation

@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-earth-science
 title: 地球科学
 english_name: Earth Science

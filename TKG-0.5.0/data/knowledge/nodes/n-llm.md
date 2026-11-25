@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-llm
 title: LLM（大语言模型）
 english_name: Large Language Model

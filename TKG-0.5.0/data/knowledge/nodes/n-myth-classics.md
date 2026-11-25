@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: n-myth-classics
 title: 神话与典籍
 english_name: Mythology and Classics
