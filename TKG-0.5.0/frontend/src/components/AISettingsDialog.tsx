@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
-import type { AISettingsView } from '../api'
+import type { AIModelInfo, AISettingsView } from '../api'
 import { useStore } from '../store'
 
 /**
@@ -23,6 +23,10 @@ export default function AISettingsDialog() {
   const [enabled, setEnabled] = useState(true)
   const [busy, setBusy] = useState<'' | 'save' | 'test'>('')
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err' | 'info'; text: string } | null>(null)
+  const [models, setModels] = useState<AIModelInfo[]>([])
+  const [modelsBusy, setModelsBusy] = useState(false)
+  const [modelsError, setModelsError] = useState('')
+  const [freeOnly, setFreeOnly] = useState(false)
 
   const apply = (v: AISettingsView) => {
     setView(v)
@@ -32,6 +36,22 @@ export default function AISettingsDialog() {
     setTimeoutS(String(v.timeout_s))
     setEnabled(v.enabled)
     setApiKey('')
+    setModels([])
+    setModelsError('')
+  }
+
+  const loadModels = async () => {
+    setModelsBusy(true)
+    setModelsError('')
+    try {
+      const r = await api.aiModels()
+      setModels(r.models)
+      if (r.models.length === 0) setModelsError('该服务商没有返回模型列表，请手动填写模型名')
+    } catch (e) {
+      setModelsError((e as Error).message)
+    } finally {
+      setModelsBusy(false)
+    }
   }
 
   useEffect(() => {
@@ -45,6 +65,7 @@ export default function AISettingsDialog() {
 
   if (!open) return null
 
+  const visibleModels = freeOnly ? models.filter((m) => m.free) : models
   const presets = view?.providers ?? []
   const currentPreset = presets.find((p) => p.id === provider)
 
@@ -96,6 +117,8 @@ export default function AISettingsDialog() {
     try {
       const r = await api.aiTest(formPayload())
       setMsg(r.ok ? { kind: 'ok', text: r.message } : { kind: 'err', text: `[${r.code}] ${r.message}` })
+      // 连通成功 → 自动拉取可用模型，直接变成可点选的候选
+      if (r.ok && models.length === 0) void loadModels()
     } catch (e) {
       setMsg({ kind: 'err', text: (e as Error).message })
     } finally {
@@ -170,13 +193,48 @@ export default function AISettingsDialog() {
               </select>
             </div>
             <div className="space-y-1">
-              <span className={label}>模型名</span>
+              <div className="flex items-center justify-between gap-1">
+                <span className={label}>模型名</span>
+                <button
+                  type="button"
+                  onClick={loadModels}
+                  disabled={modelsBusy}
+                  className="text-[10px] text-emerald-700 dark:text-emerald-400 underline cursor-pointer disabled:opacity-50"
+                >
+                  {modelsBusy ? '获取中…' : models.length ? `刷新列表（${visibleModels.length}）` : '获取可用模型'}
+                </button>
+              </div>
               <input
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
                 placeholder={currentPreset?.model || '例如 deepseek-chat'}
+                list={models.length ? 'ai-model-options' : undefined}
+                autoComplete="off"
                 className={field}
               />
+              {models.length > 0 && (
+                <datalist id="ai-model-options">
+                  {visibleModels.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.free ? '免费 · ' : ''}
+                      {m.name}
+                      {m.context ? ` · ${Math.round(m.context / 1000)}k` : ''}
+                    </option>
+                  ))}
+                </datalist>
+              )}
+              {models.length > 0 && (
+                <label className="flex items-center gap-1.5 text-[10px] text-zinc-500 cursor-pointer">
+                  <input type="checkbox" checked={freeOnly} onChange={(e) => setFreeOnly(e.target.checked)} />
+                  只看免费模型（共 {models.filter((m) => m.free).length} 个）
+                </label>
+              )}
+              {models.length > 0 && (
+                <p className="text-[10px] text-zinc-500">
+                  点输入框可见候选，输入关键字可筛选；共 {visibleModels.length} 个可选。
+                </p>
+              )}
+              {modelsError && <p className="text-[10px] text-rose-600 dark:text-rose-400">{modelsError}</p>}
             </div>
           </div>
 

@@ -82,6 +82,94 @@ def diagnose_auth(settings: AISettings) -> str:
     return ""
 
 
+MAX_MODELS = 2000  # 实际上不截断：OpenRouter 有 470+，本地接口 40KB 级可接受
+
+
+def _get_json(url: str, api_key: str, timeout_s: float) -> Any:
+    req = urllib.request.Request(url, method="GET")
+    req.add_header("Authorization", f"Bearer {api_key}")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+            raw = resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as e:
+        detail = ""
+        try:
+            detail = e.read().decode("utf-8", errors="replace")[:400]
+        except Exception:  # pragma: no cover
+            pass
+        reason = _upstream_reason(detail)
+        if e.code in (401, 403):
+            raise AIError("auth_failed", f"获取模型列表失败：鉴权失败（HTTP {e.code}{reason}）", 502) from e
+        if e.code == 404:
+            raise AIError("unsupported", f"该服务商不提供模型列表接口（HTTP 404{reason}）", 502) from e
+        if e.code == 429:
+            raise AIError("rate_limited", "获取模型列表被限流，请稍后重试", 429) from e
+        raise AIError("http_error", f"获取模型列表失败（HTTP {e.code}{reason}）", 502) from e
+    except (socket.timeout, TimeoutError) as e:
+        raise AIError("timeout", f"获取模型列表超时（>{timeout_s:.0f}s）", 504) from e
+    except urllib.error.URLError as e:
+        raise AIError("network", f"无法连接 AI 服务：{e.reason}", 502) from e
+    except OSError as e:  # pragma: no cover
+        raise AIError("network", f"无法连接 AI 服务：{e}", 502) from e
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError as e:
+        raise AIError("bad_response", "模型列表不是合法 JSON", 502) from e
+
+
+def _is_free(model: Dict[str, Any]) -> bool:
+    if str(model.get("id", "")).endswith(":free"):
+        return True
+    pricing = model.get("pricing")
+    if isinstance(pricing, dict):
+        prompt = str(pricing.get("prompt", "")).strip()
+        completion = str(pricing.get("completion", "")).strip()
+        return prompt in ("0", "0.0") and completion in ("0", "0.0")
+    return False
+
+
+def normalize_models(data: Any) -> list:
+    """把各家的 /models 响应统一成 [{id, name, context, free}]。"""
+    raw = data.get("data") if isinstance(data, dict) else data
+    if not isinstance(raw, list):
+        raise AIError("bad_response", "模型列表格式异常（缺少 data 数组）", 502)
+    out = []
+    seen = set()
+    for m in raw:
+        if not isinstance(m, dict):
+            continue
+        mid = m.get("id") or m.get("name")
+        if not isinstance(mid, str) or not mid.strip() or mid in seen:
+            continue
+        seen.add(mid)
+        name = m.get("name") if isinstance(m.get("name"), str) and m.get("name").strip() else mid
+        ctx = m.get("context_length") or m.get("context_window") or m.get("max_context_length")
+        out.append({
+            "id": mid.strip(),
+            "name": name.strip(),
+            "context": ctx if isinstance(ctx, int) else None,
+            "free": _is_free(m),
+        })
+    out.sort(key=lambda x: x["id"].lower())
+    return out[:MAX_MODELS]
+
+
+def _list_models_sync(settings: AISettings) -> list:
+    base = (settings.base_url or "").rstrip("/")
+    if not base:
+        raise AIError("not_configured", "尚未配置 Base URL", 503)
+    return normalize_models(_get_json(f"{base}/models", settings.api_key, min(settings.timeout_s, 30)))
+
+
+async def list_models(settings: AISettings) -> list:
+    """拉取该服务商可用模型（OpenAI 兼容的 GET /models）。"""
+    if not settings.enabled:
+        raise AIError("disabled", "AI 功能已在配置中关闭", 503)
+    if not settings.api_key:
+        raise AIError("not_configured", "请先填写 API Key 再获取模型列表", 503)
+    return await asyncio.to_thread(_list_models_sync, settings)
+
+
 def _post_json(url: str, payload: Dict[str, Any], api_key: str, timeout_s: float) -> Dict[str, Any]:
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(url, data=body, method="POST")

@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## Phase 4 补充 — 模型名下拉选择（2026-11-25）
+
+- 新增 `GET /api/ai/models`：OpenAI 兼容 `GET /models`，输出 `{id, name, context, free}`（去重/排序/免费识别）
+- 前端模型名输入框接 `datalist`：点击出候选、输入即筛选；「获取可用模型」按钮 + 测试连通成功后自动拉取
+- 「只看免费模型」过滤（OpenRouter 实测 437 个 / 免费 14 个）；拉取失败不影响手动输入
+- 新增 `tests/test_phase4_models.py`（17 项）覆盖解析、去重、脏数据、前置条件
+
 ## Phase 4 补充 — 页面内模型配置 + 依赖复核（2026-11-25）
 
 - 新增 `app/ai/settings_store.py`：配置文件（`<DATA_DIR>/config/ai.json`）覆盖环境变量，保存即生效无需重启

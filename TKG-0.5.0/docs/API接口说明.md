@@ -70,6 +70,7 @@
 |---|---|---|
 | GET | `/api/ai/settings` | 读取配置；返回 `has_api_key` + 掩码 `api_key_hint`，**永不含完整密钥** |
 | PUT | `/api/ai/settings` | 保存配置到 `<DATA_DIR>/config/ai.json`，**立即生效、无需重启** |
+| GET | `/api/ai/models` | 拉取该服务商可用模型（`GET {base_url}/models`），供前端下拉点选 |
 | POST | `/api/ai/test` | 连通性测试；可选请求体带表单值（不落盘）；恒返回 200 + `ok` 标志 |
 
 `PUT` 语义：未提交字段保持不变；`api_key: ""` = 不修改；`clear_api_key: true` = 删除密钥。

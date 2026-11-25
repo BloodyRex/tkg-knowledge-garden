@@ -22,6 +22,7 @@ from .ai.schemas import (
     AIStatus,
     AISettingsUpdate,
     AISettingsView,
+    AIModelsView,
     AITestResult,
     DescribeRequest,
     DescriptionDraft,
@@ -308,6 +309,17 @@ def ai_put_settings(payload: AISettingsUpdate) -> AISettingsView:
         patch["clear_api_key"] = bool(payload.clear_api_key)
     settings_store.write_overrides(patch)
     return AISettingsView(**settings_store.settings_view())
+
+
+@router.get("/ai/models", response_model=AIModelsView)
+async def ai_models() -> AIModelsView:
+    """拉取当前服务商的可用模型，供前端下拉选择（OpenAI 兼容的 GET /models）。"""
+    settings = settings_store.effective_settings()
+    try:
+        models = await ai_provider.list_models(settings)
+    except AIError as e:
+        raise HTTPException(status_code=e.status_code, detail=e.message)
+    return AIModelsView(provider=settings.provider, current=settings.model, count=len(models), models=models)
 
 
 @router.post("/ai/test", response_model=AITestResult)

@@ -62,6 +62,20 @@ export interface AISettingsView {
   providers: { id: string; label: string; base_url: string; model: string }[]
 }
 
+export interface AIModelInfo {
+  id: string
+  name: string
+  context: number | null
+  free: boolean
+}
+
+export interface AIModelsView {
+  provider: string
+  current: string
+  count: number
+  models: AIModelInfo[]
+}
+
 export interface AITestResult {
   ok: boolean
   provider: string
@@ -141,6 +155,7 @@ export const api = {
     clear_api_key?: boolean
     timeout_s?: number
   }) => request<AISettingsView>('/ai/settings', { method: 'PUT', body: JSON.stringify(data) }),
+  aiModels: () => request<AIModelsView>('/ai/models'),
   aiTest: (data?: {
     enabled?: boolean
     provider?: string

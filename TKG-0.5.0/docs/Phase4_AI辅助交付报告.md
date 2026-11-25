@@ -180,6 +180,18 @@ AI 层**不导入任何写方法**：`service.py` 只有 `store.get_node / get_n
 > 真实案例：使用 OpenRouter 的 `sk-or-v1-…` 管理密钥（`is_provisioning_key: true`）调用推理接口，
 > 上游固定返回 `401 User not found.`——这类密钥只能在 `/api/v1/keys` 下管理密钥，必须换普通 API Key。
 
+## 九·八、模型名下拉选择（免手敲）
+
+- 后端 `GET /api/ai/models`：走各家 OpenAI 兼容的 `GET {base_url}/models`，统一成 `{id, name, context, free}`，
+  去重、去空白、按 id 排序；OpenRouter 的 `pricing.prompt/completion = 0` 与 `:free` 后缀都识别为免费。
+- 前端「模型名」输入框挂了 `datalist`：**点输入框就出候选，输入关键字自动筛选**；
+  右上角「获取可用模型」按钮（成功后变「刷新列表（N）」）；「测试连接」成功后会自动拉一次列表。
+- 「只看免费模型」勾选框显示免费数量（OpenRouter 实测 437 个模型 / 14 个免费）。
+- 拉取失败（无 Key、服务商无此接口、限流、超时）只显示一行错误，**不影响手动输入**。
+
+实测（OpenRouter）：`count=437`，`nvidia/nemotron-3.5-lightning:free` 在列表中且 `free=true / context=1000000`；
+勾选免费过滤后剩 14 个，全部带「免费」标识。
+
 ## 十、已知限制
 
 | 限制 | 说明 | 是否阻塞 |

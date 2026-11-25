@@ -101,6 +101,13 @@ class AISettingsUpdate(BaseModel):
     max_context_chars: Optional[int] = Field(default=None, ge=500, le=50000)
 
 
+class AIModelsView(BaseModel):
+    provider: str
+    current: str = ""
+    count: int = 0
+    models: List[dict] = Field(default_factory=list)
+
+
 class AITestResult(BaseModel):
     ok: bool
     provider: str = ""
