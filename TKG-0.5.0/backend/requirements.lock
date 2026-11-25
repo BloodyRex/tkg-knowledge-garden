@@ -1,5 +1,5 @@
-# 由 backend/.venv 的实际安装版本导出（Phase 3）。
-# 用途：在无法联网解析时复现同一套已验证环境。
+# 由「仅装 requirements.txt 的全新 venv」导出（Phase 4 复核）。
+# 顶层依赖：fastapi / pydantic / uvicorn / pyyaml；其余为传递依赖。
 # 安装：uv pip install -r requirements.lock
 PyYAML==6.0.4
 annotated-doc==0.0.7

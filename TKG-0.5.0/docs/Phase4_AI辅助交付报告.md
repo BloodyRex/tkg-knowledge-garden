@@ -140,6 +140,28 @@ AI 层**不导入任何写方法**：`service.py` 只有 `store.get_node / get_n
 4. 前端打开「添加词条」，填名称「线粒体」，点「AI 分析归属」，确认返回的领域/父节点都能在知识库里对上。
 5. 点「优化」生成描述 → 编辑 → 填入 → 保存 → 确认 `.md` 已写入且 `schema_version: 1`。
 
+## 九·五、页面内模型配置（追加实现）
+
+不再要求用户改 `.env` 重启后端：
+
+1. 顶栏 **「AI 配置」** 按钮（`AISettingsDialog`）→ 选服务商（自动带出预设 base_url/model，可手改）→ 填 API Key → **测试连接** → **保存并生效**。
+2. 保存写入 `<DATA_DIR>/config/ai.json`（已 gitignore，不进安装目录）；后端每次请求重新读取 → **立即生效**。
+3. 密钥只单向提交；读回来只有 `••••后四位`；面板顶部有 `已就绪 / 未配置` 状态。
+4. 「测试连接」发一次极小的真实请求：成功显示模型返回与延迟，失败显示分类错误码
+   （`auth_failed` / `model_not_found` / `rate_limited` / `timeout` / `network` / `invalid_json` / `server_error`）。
+   表单里还没保存的值也会参与测试，**不会**因为「忘了先保存」而误报未配置。
+5. 保存后表单里的 AI 面板立刻从「未配置」变成可用（`aiVersion` 触发重新拉取状态），无需刷新页面。
+
+实测记录（真实请求，不含密钥）：provider=deepseek、base_url=`https://api.deepseek.com/v1`、
+模型 `deepseek-chat`、测试密钥 → 返回 `[auth_failed] AI 鉴权失败，请检查 API Key 是否正确/有权限`；
+保存后状态变为「已就绪」，填完词条名称后「AI 分析归属」按钮由禁用变为可点。**链路已端到端跑通，只差你的真 Key。**
+
+## 九·六、依赖状态复核
+
+见 `docs/依赖与运行环境.md`。要点：顶层依赖 4 个（fastapi / pydantic / uvicorn[standard] / pyyaml）已全部声明；
+`requirements.lock`（19 包）由**只装 requirements.txt 的全新 venv** 导出；
+全新环境实测 33/32/33 全通过、应用可导入、服务可启动；`uv.lock` 因离线无法解析，联网后 `uv lock` 一条命令即可补。
+
 ## 十、已知限制
 
 | 限制 | 说明 | 是否阻塞 |

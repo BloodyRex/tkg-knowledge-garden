@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
+import { useStore } from '../store'
 import type { AIStatusInfo, DescriptionDraft, PlacementSuggestion } from '../api'
 
 interface Props {
@@ -31,6 +32,7 @@ export default function AIAssistPanel(props: Props) {
   const [describeBusy, setDescribeBusy] = useState<false | 'generate' | 'expand' | 'refine'>(false)
   const [describeError, setDescribeError] = useState<string | null>(null)
   const [appliedRelations, setAppliedRelations] = useState<string[]>([])
+  const aiVersion = useStore((s) => s.aiVersion)
 
   useEffect(() => {
     let alive = true
@@ -41,7 +43,7 @@ export default function AIAssistPanel(props: Props) {
     return () => {
       alive = false
     }
-  }, [])
+  }, [aiVersion])
 
   const ready = !!status?.configured
   const canAnalyse = ready && !placementBusy && props.name.trim().length > 0
@@ -151,6 +153,13 @@ export default function AIAssistPanel(props: Props) {
           <code className="px-1 bg-zinc-200/70 dark:bg-zinc-800 rounded-sm">KG_AI_API_KEY</code> 与{' '}
           <code className="px-1 bg-zinc-200/70 dark:bg-zinc-800 rounded-sm">KG_AI_MODEL</code> 后重启后端。
           手动录入不受影响。
+          <button
+            type="button"
+            onClick={() => useStore.getState().setAiOpen(true)}
+            className="ml-1.5 underline text-sky-700 dark:text-sky-300 cursor-pointer"
+          >
+            打开 AI 配置
+          </button>
         </p>
       )}
 

@@ -7,6 +7,7 @@ import ListView from './components/ListView'
 import DetailCard from './components/DetailCard'
 import QueueDrawer from './components/QueueDrawer'
 import AddEditModal from './components/AddEditModal'
+import AISettingsDialog from './components/AISettingsDialog'
 import Toast from './components/Toast'
 
 export default function App() {
@@ -50,6 +51,7 @@ export default function App() {
       <DetailCard />
       <QueueDrawer />
       <AddEditModal />
+      <AISettingsDialog />
       <Toast />
     </div>
   )

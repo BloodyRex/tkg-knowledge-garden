@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## Phase 4 补充 — 页面内模型配置 + 依赖复核（2026-11-25）
+
+- 新增 `app/ai/settings_store.py`：配置文件（`<DATA_DIR>/config/ai.json`）覆盖环境变量，保存即生效无需重启
+- 新增 `GET/PUT /api/ai/settings`、`POST /api/ai/test`（测试连接，支持未保存的表单值，恒 200 + ok 标志）
+- 新增前端 `AISettingsDialog` + 顶栏「AI 配置」入口：选厂商自动带预设、测试连接、密钥掩码、清除密钥
+- 保存后 AI 面板状态即时刷新（`aiVersion`）；密钥只单向提交，读回只有 `••••后四位`
+- 依赖：`requirements.txt` 补 `pydantic`（直接 import 的传递依赖），新增 `pyproject.toml`，
+  `requirements.lock` 改由「只装 requirements.txt 的全新 venv」导出（19 包）；全新环境实测全绿
+- 文档：`docs/依赖与运行环境.md`（新增）、API 文档与 Phase 4 报告补充
+
 ## Phase 4 — AI 辅助知识管理（2026-11-25）
 
 - 新增 `backend/app/ai/`：config（厂商预设：OpenAI/DeepSeek/Grok/OpenRouter/Anthropic/自定义）+ schemas + prompts + provider + service

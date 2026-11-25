@@ -87,6 +87,44 @@ class DescriptionDraft(BaseModel):
     model: str = ""
 
 
+class AISettingsUpdate(BaseModel):
+    """前端提交的配置补丁。未提交的字段保持原值；api_key 为空表示不修改。"""
+
+    enabled: Optional[bool] = None
+    provider: Optional[str] = Field(default=None, max_length=40)
+    base_url: Optional[str] = Field(default=None, max_length=500)
+    model: Optional[str] = Field(default=None, max_length=200)
+    api_key: Optional[str] = Field(default=None, max_length=500)
+    clear_api_key: bool = False
+    timeout_s: Optional[float] = Field(default=None, ge=3, le=180)
+    max_output_tokens: Optional[int] = Field(default=None, ge=64, le=8000)
+    max_context_chars: Optional[int] = Field(default=None, ge=500, le=50000)
+
+
+class AITestResult(BaseModel):
+    ok: bool
+    provider: str = ""
+    model: str = ""
+    latency_ms: int = 0
+    message: str = ""
+    code: str = ""
+
+
+class AISettingsView(BaseModel):
+    enabled: bool
+    configured: bool
+    provider: str
+    base_url: str = ""
+    model: str = ""
+    has_api_key: bool = False
+    api_key_hint: str = ""
+    timeout_s: float = 30
+    max_output_tokens: int = 1200
+    max_context_chars: int = 6000
+    source: str = "none"
+    providers: List[dict] = Field(default_factory=list)
+
+
 class AIStatus(BaseModel):
     enabled: bool
     configured: bool

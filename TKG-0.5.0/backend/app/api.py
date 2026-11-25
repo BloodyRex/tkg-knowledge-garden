@@ -8,13 +8,20 @@ Phase 3 改动：
 - 更新接口用 `model_fields_set` 构造 patch，显式 `parentId: null` 会被真正提交，
   不再被 `exclude_none=True` 丢掉。
 """
+import time
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from .ai import service as ai_service
+from .ai import settings_store
 from .ai.config import load_settings
-from .ai.provider import AIError
+from .ai.provider import AIError, chat_json
 from .ai.schemas import (
     AIStatus,
+    AISettingsUpdate,
+    AISettingsView,
+    AITestResult,
     DescribeRequest,
     DescriptionDraft,
     PlacementRequest,
@@ -257,7 +264,8 @@ def restore_backup(name: str, request: Request) -> RestoreResult:
 # 只产出建议与草稿，绝不写库；密钥只在后端读取，响应里永远不含密钥。
 @router.get("/ai/status", response_model=AIStatus)
 def ai_status() -> AIStatus:
-    settings = load_settings()
+    # 用「配置文件 > 环境变量 > 预设」的有效配置：前端保存后立即生效，无需重启
+    settings = settings_store.effective_settings()
     if not settings.enabled:
         message = "AI 功能已关闭（KG_AI_ENABLED=0）"
     elif not settings.configured:
@@ -283,3 +291,53 @@ async def ai_describe(payload: DescribeRequest, request: Request) -> Description
         return await ai_service.describe(_store(request), payload)
     except AIError as e:
         raise HTTPException(status_code=e.status_code, detail=e.message)
+
+
+@router.get("/ai/settings", response_model=AISettingsView)
+def ai_get_settings() -> AISettingsView:
+    """读取 AI 配置（不含密钥，只给掩码与是否已配置）。"""
+    return AISettingsView(**settings_store.settings_view())
+
+
+@router.put("/ai/settings", response_model=AISettingsView)
+def ai_put_settings(payload: AISettingsUpdate) -> AISettingsView:
+    """保存 AI 配置到 <DATA_DIR>/config/ai.json；立即生效，不需要重启。"""
+    patch = {k: v for k, v in payload.model_dump().items() if v is not None}
+    if "clear_api_key" in patch:
+        patch["clear_api_key"] = bool(payload.clear_api_key)
+    settings_store.write_overrides(patch)
+    return AISettingsView(**settings_store.settings_view())
+
+
+@router.post("/ai/test", response_model=AITestResult)
+async def ai_test(payload: Optional[AISettingsUpdate] = None) -> AITestResult:
+    """连通性测试：发一次极小的请求，把结果（含错误分类）回给前端。
+
+    返回 200 + ok 标志，而不是抛 HTTP 错误——这是一次"诊断调用"，
+    UI 需要把失败原因直接显示在配置面板里。
+    """
+    # 表单里还没保存的值也参与测试（叠在已存配置上，不写文件）
+    patch = {}
+    if payload is not None:
+        patch = {k: v for k, v in payload.model_dump().items() if v is not None and k != "clear_api_key"}
+    settings = settings_store.effective_settings(patch or None)
+    if not settings.enabled:
+        return AITestResult(ok=False, provider=settings.provider, model=settings.model,
+                            code="disabled", message="AI 功能已关闭")
+    if not settings.configured:
+        return AITestResult(ok=False, provider=settings.provider, model=settings.model,
+                            code="not_configured", message="尚未填写 API Key 或模型名")
+    started = time.perf_counter()
+    try:
+        data = await chat_json(
+            settings,
+            "你是连通性检查助手，只输出 JSON，不要解释。",
+            '请只输出 {"ok": true}',
+        )
+    except AIError as e:
+        return AITestResult(ok=False, provider=settings.provider, model=settings.model,
+                            code=e.code, message=e.message)
+    latency = int((time.perf_counter() - started) * 1000)
+    snippet = str(data)[:80]
+    return AITestResult(ok=True, provider=settings.provider, model=settings.model,
+                        latency_ms=latency, message=f"连接成功（{latency} ms）：{snippet}")

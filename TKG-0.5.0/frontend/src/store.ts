@@ -67,6 +67,8 @@ interface AppState {
   drawerOpen: boolean
   queueOpen: boolean
   captureOpen: boolean
+  aiOpen: boolean
+  aiVersion: number
   editingId: string | null
   theme: Theme
   language: Language
@@ -88,6 +90,8 @@ interface AppState {
   toggleFocus: () => void
   setDrawerOpen: (b: boolean) => void
   setQueueOpen: (b: boolean) => void
+  setAiOpen: (b: boolean) => void
+  bumpAiConfig: () => void
   openCapture: (nodeId?: string) => void
   closeCapture: () => void
   toggleTheme: () => void
@@ -128,6 +132,8 @@ export const useStore = create<AppState>((set, get) => ({
   drawerOpen: false,
   queueOpen: false,
   captureOpen: false,
+  aiOpen: false,
+  aiVersion: 0,
   editingId: null,
   theme: loadTheme(),
   language: 'zh',
@@ -175,6 +181,8 @@ export const useStore = create<AppState>((set, get) => ({
   toggleFocus: () => set({ focusMode: !get().focusMode }),
   setDrawerOpen: (b) => set({ drawerOpen: b }),
   setQueueOpen: (b) => set({ queueOpen: b }),
+  setAiOpen: (b) => set({ aiOpen: b }),
+  bumpAiConfig: () => set((s) => ({ aiVersion: s.aiVersion + 1 })),
   openCapture: (nodeId) => set({ captureOpen: true, editingId: nodeId ?? null }),
   closeCapture: () => set({ captureOpen: false, editingId: null }),
   toggleTheme: () => {

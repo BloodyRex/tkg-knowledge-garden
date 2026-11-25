@@ -137,6 +137,15 @@ export default function Header() {
 
           <button
             type="button"
+            onClick={() => useStore.getState().setAiOpen(true)}
+            title="AI 模型配置（填 API Key 并测试连接）"
+            className="px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-[11px] font-semibold rounded-sm cursor-pointer"
+          >
+            AI 配置
+          </button>
+
+          <button
+            type="button"
             onClick={toggleLanguage}
             className="px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-[11px] font-semibold rounded-sm cursor-pointer"
           >

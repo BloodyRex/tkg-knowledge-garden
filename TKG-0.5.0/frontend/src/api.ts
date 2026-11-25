@@ -47,6 +47,30 @@ export interface AISuggestionOption {
   reason: string
 }
 
+export interface AISettingsView {
+  enabled: boolean
+  configured: boolean
+  provider: string
+  base_url: string
+  model: string
+  has_api_key: boolean
+  api_key_hint: string
+  timeout_s: number
+  max_output_tokens: number
+  max_context_chars: number
+  source: 'file' | 'env' | 'none'
+  providers: { id: string; label: string; base_url: string; model: string }[]
+}
+
+export interface AITestResult {
+  ok: boolean
+  provider: string
+  model: string
+  latency_ms: number
+  message: string
+  code: string
+}
+
 export interface PlacementSuggestion {
   domainId: string | null
   domainLabel: string | null
@@ -107,6 +131,24 @@ export const api = {
 
   // --- AI 辅助 --------------------------------------------------------------
   aiStatus: () => request<AIStatusInfo>('/ai/status'),
+  aiSettings: () => request<AISettingsView>('/ai/settings'),
+  aiSaveSettings: (data: {
+    enabled?: boolean
+    provider?: string
+    base_url?: string
+    model?: string
+    api_key?: string
+    clear_api_key?: boolean
+    timeout_s?: number
+  }) => request<AISettingsView>('/ai/settings', { method: 'PUT', body: JSON.stringify(data) }),
+  aiTest: (data?: {
+    enabled?: boolean
+    provider?: string
+    base_url?: string
+    model?: string
+    api_key?: string
+    timeout_s?: number
+  }) => request<AITestResult>('/ai/test', { method: 'POST', body: JSON.stringify(data ?? {}) }),
   aiPlacement: (data: { name: string; englishName: string; description: string; domainId?: string | null }) =>
     request<PlacementSuggestion>('/ai/placement', { method: 'POST', body: JSON.stringify(data) }),
   aiDescribe: (data: {

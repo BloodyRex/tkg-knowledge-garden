@@ -12,7 +12,8 @@ from typing import Dict, List, Optional
 
 from pydantic import ValidationError
 
-from .config import AISettings, load_settings
+from .config import AISettings
+from .settings_store import effective_settings
 from .prompts import (
     DESCRIBE_SYSTEM,
     DESCRIBE_TASK,
@@ -94,7 +95,7 @@ def _candidate_lines(nodes: List[dict]) -> str:
 async def suggest_placement(
     store, req: PlacementRequest, settings: Optional[AISettings] = None
 ) -> PlacementSuggestion:
-    settings = settings or load_settings()
+    settings = settings or effective_settings()
     domains = _domain_map(store)
     domain_id = req.domainId if req.domainId in domains else None
     candidates = build_candidates(store, req, domain_id)
@@ -197,7 +198,7 @@ async def suggest_placement(
 async def describe(
     store, req: DescribeRequest, settings: Optional[AISettings] = None
 ) -> DescriptionDraft:
-    settings = settings or load_settings()
+    settings = settings or effective_settings()
     domains = _domain_map(store)
     operation = req.operation
     existing = req.existingContent.strip()
