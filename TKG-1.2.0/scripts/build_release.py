@@ -1,11 +1,11 @@
-"""构建 TKG 1.1 Windows 免安装包（PyInstaller + Edge 应用窗口）。
+"""构建 TKG 1.2.0 Windows 免安装包（PyInstaller + Edge 应用窗口）。
 
-用法（在 TKG-0.5.0 目录下）：
+用法（在 TKG-1.2.0 目录下）：
     backend/.venv/Scripts/python.exe scripts/build_release.py
 
 产物：
-    dist/TKG-1.1.0-windows-x64/      ← 免安装目录
-    dist/TKG-1.1.0-windows-x64.zip   ← 可直接分发
+    dist/TKG-1.2.0-windows-x64/      ← 免安装目录
+    dist/TKG-1.2.0-windows-x64.zip   ← 可直接分发
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ import time
 import zipfile
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 NAME = f"TKG-{VERSION}-windows-x64"
 
 ROOT = Path(__file__).resolve().parents[1]

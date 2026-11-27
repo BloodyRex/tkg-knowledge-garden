@@ -79,7 +79,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Knowledge Garden API",
-    version="1.1.0",
+    version="1.2.0",
     lifespan=lifespan,
     # 桌面生产环境不暴露交互式文档（减少误操作面），开发模式保持可用
     docs_url=None if PRODUCTION else "/docs",
@@ -141,7 +141,7 @@ def root():
         return FileResponse(WEB_DIR / "index.html")
     return {
         "service": "Knowledge Garden",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "docs": "/docs" if not PRODUCTION else None,
         "api": "/api",
         "readyz": "/readyz",

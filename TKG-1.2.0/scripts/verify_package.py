@@ -21,7 +21,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PKG = ROOT / "dist" / "TKG-1.1.0-windows-x64"
+PKG = ROOT / "dist" / "TKG-1.2.0-windows-x64"
 SERVER_EXE = PKG / "server" / "TKGServer.exe"
 LAUNCHER_EXE = PKG / "TKG.exe"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)

@@ -3,12 +3,12 @@ TKG ｜ 知识库位置、导入导出与备份
 
 一、程序与知识是分开的（本版重点）
 ----------------------------------
-程序：就是你解压出来的 TKG-1.1.0 文件夹（TKG.exe 与 server\），**不含任何知识数据**。
+程序：就是你解压出来的 TKG-1.2.0 文件夹（TKG.exe 与 server\），**不含任何知识数据**。
 知识：默认放在与程序目录平行的 **TKG-知识库** 文件夹里：
 
   E:\Desktop\The_knowledge_garden\
-  ├─ TKG-1.1.0\                 ← 程序（可直接整体替换升级）
-  │   └─ dist\TKG-1.1.0-windows-x64\TKG.exe
+  ├─ TKG-1.2.0\                 ← 程序（可直接整体替换升级）
+  │   └─ dist\TKG-1.2.0-windows-x64\TKG.exe
   └─ TKG-知识库\                 ← 你的知识（Markdown 文件，可单独备份/同步/放网盘）
       ├─ knowledge\nodes\*.md   （每个词条一个文件，可直接用记事本查看和编辑）
       ├─ domains.json           九个一级领域

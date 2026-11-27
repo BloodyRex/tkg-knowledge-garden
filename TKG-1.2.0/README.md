@@ -1,6 +1,6 @@
 # Knowledge Garden 1.2.0 — 图谱力学与交互升级
 
-本地优先、图谱驱动探索的个人知识管理系统。**1.1.0** 在 1.0.0 的九大领域图谱之上，加入三件事：每个词条可写带编号与超链接的**研究笔记**（默认挂维基百科条目）、详情页可用 **AI 知识扩展**从当前概念发散新节点并人工审批入图、以及可逐级下钻/搜索的**关联节点选择器**。同时修复了「刚新增的词条在下一次 AI 推荐里看不到」的候选池缺陷。
+本地优先、图谱驱动探索的个人知识管理系统。**1.2.0** 在 1.1.0 的研究笔记与 AI 扩展之上，重做了图谱力学（详见下方「1.2.0 说明」）。1.1.0 在 1.0.0 的九大领域图谱之上，加入三件事：每个词条可写带编号与超链接的**研究笔记**（默认挂维基百科条目）、详情页可用 **AI 知识扩展**从当前概念发散新节点并人工审批入图、以及可逐级下钻/搜索的**关联节点选择器**。同时修复了「刚新增的词条在下一次 AI 推荐里看不到」的候选池缺陷。
 
 > 版本链：0.1（单文件原型，冻结）→ 0.2（React+Cytoscape+FastAPI）→ 0.3（JSON 持久化 MVP）→ 0.4（Markdown 权威源）→ 0.5.0（九大领域 + 图谱扩充）→ 1.0.0（Windows 桌面版 + 程序/知识库分离）→ 1.1.0（研究笔记 + AI 知识扩展）→ **1.2.0（图谱力学与交互升级）**。旧版本均完整保留。
 
@@ -36,7 +36,7 @@
 ## 二、目录结构
 
 ```
-TKG-1.1.0/
+TKG-1.2.0/
 ├── frontend/        React + TS + Vite + Tailwind + Cytoscape
 │   └── src/components/  NodePicker（逐级选择）/ ExpandDialog（AI 扩展）/ MarkdownLite（笔记渲染）
 ├── backend/         FastAPI（uv，Python 3.12）
@@ -103,7 +103,7 @@ SQLite + FTS5 索引、Watchdog 文件监听、SSE 通知、AI 自动写入与 R
 普通用户不需要 Python / Node。构建与验收：
 
 ```bash
-backend/.venv/Scripts/python.exe scripts/build_release.py     # 生成 dist/TKG-1.1.0-windows-x64(.zip)
+backend/.venv/Scripts/python.exe scripts/build_release.py     # 生成 dist/TKG-1.2.0-windows-x64(.zip)
 backend/.venv/Scripts/python.exe scripts/verify_package.py    # 打包产物 17 项
 backend/.venv/Scripts/python.exe scripts/verify_clean_env.py  # 干净环境 20 项
 ```
@@ -116,10 +116,10 @@ backend/.venv/Scripts/python.exe scripts/verify_clean_env.py  # 干净环境 20 
 - 面向用户的说明：`release_docs/`（快速开始 / AI 配置与费用 / 数据目录与备份 / 已知问题）
 
 
-## TKG 1.1.0 目录约定
+## TKG 1.2.0 目录约定
 
 ```
-The_knowledge_garden├─ TKG-1.1.0\           程序 + 源码（dist\TKG-1.1.0-windows-x64\TKG.exe 可直接运行）
+The_knowledge_garden├─ TKG-1.2.0\           程序 + 源码（dist\TKG-1.2.0-windows-x64\TKG.exe 可直接运行）
 ├─ TKG-知识库\           知识库（Markdown，与程序平行；可单独备份/搬迁）
 └─ 归档\
    ├─ TKG-1.0.0\        上一版程序（完整保留，便于回退）

@@ -26,7 +26,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PKG = ROOT / "dist" / "TKG-1.1.0-windows-x64"
+PKG = ROOT / "dist" / "TKG-1.2.0-windows-x64"
 SENTINEL_KEY = "sk-cleanenv-SENTINEL-0001"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))

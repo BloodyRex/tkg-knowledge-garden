@@ -23,7 +23,7 @@ from pathlib import Path
 
 APP_NAME = "TKG"
 APP_TITLE = "TKG 万物知识图谱"
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.2.0"
 
 IS_FROZEN = bool(getattr(sys, "frozen", False))
 APP_DIR = Path(sys.executable).resolve().parent if IS_FROZEN else Path(__file__).resolve().parents[1]

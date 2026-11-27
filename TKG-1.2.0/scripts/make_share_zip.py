@@ -10,13 +10,13 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = ROOT / "dist" / "TKG-1.1.0-windows-x64"
-OUT = ROOT / "dist" / "TKG-1.1.0-测试版-windows-x64.zip"
-PKG_ROOT = "TKG-万物知识图谱-1.0.0"
+RELEASE = ROOT / "dist" / "TKG-1.2.0-windows-x64"
+OUT = ROOT / "dist" / "TKG-1.2.0-测试版-windows-x64.zip"
+PKG_ROOT = "TKG-万物知识图谱-1.2.0"
 SKIP_FILES = {"tkg.config.json"}
 SKIP_DIRS = {"__pycache__", "logs", "data"}
 
-README = """TKG 万物知识图谱 1.0.0 ｜ Windows x64 免安装测试版
+README = """TKG 万物知识图谱 1.2.0 ｜ Windows x64 免安装测试版
 ================================================
 
 1. 解压到一个你**有写权限**的目录（不要放在 C:\\Program Files 下）。
