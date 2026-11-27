@@ -1,0 +1,11 @@
+[project]
+name = "knowledge-garden-backend"
+version = "0.5.0"
+description = "TKG 万物知识图谱 —— 本地后端（FastAPI）"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "pydantic>=2,<3",
+  "uvicorn[standard]>=0.30,<1",
+  "pyyaml>=6.0,<7",
+]

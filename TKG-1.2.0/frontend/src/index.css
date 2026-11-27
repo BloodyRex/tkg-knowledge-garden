@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (matches the 0.1 prototype's html.dark toggle). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --kg-ink: #202321;
+  --kg-muted: #747a75;
+  --kg-line: #c9cbc2;
+  --kg-paper: #f2f0e8;
+  --kg-green: #087f5b;
+  --kg-blue: #2457c5;
+  --kg-ochre: #e0a000;
+  --kg-violet: #7441a6;
+  --kg-coral: #d9485f;
+  --kg-black: #171916;
+  --kg-red: #e23d28;
+  --kg-yellow: #f2c230;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--kg-paper);
+  color: var(--kg-ink);
+  font-family: 'DM Sans', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background: #171a18;
+  color: #f0f0e9;
+}
+
+/* Graph canvas — ported from 0.1: paper bg + 32px dot grid + left accent stripe. */
+.kg-canvas {
+  background-color: #f8f7f1;
+  background-image:
+    linear-gradient(rgba(216, 216, 207, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(216, 216, 207, 0.3) 1px, transparent 1px);
+  background-size: 32px 32px;
+  border-color: #bfc2b8;
+}
+.dark .kg-canvas {
+  background-color: #1d211e;
+  background-image:
+    linear-gradient(rgba(216, 216, 207, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(216, 216, 207, 0.14) 1px, transparent 1px);
+  border-color: #3a403b;
+}
+
+.kg-canvas::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 7px;
+  height: 100%;
+  /* Nine equal bands, one per 0.5 domain, in domains.json order. */
+  background: linear-gradient(
+    to bottom,
+    #0f8a5f 0 11.11%,
+    #1f7fa6 11.11% 22.22%,
+    #2457c5 22.22% 33.33%,
+    #c43e5e 33.33% 44.44%,
+    #d9a404 44.44% 55.55%,
+    #7b45b5 55.55% 66.66%,
+    #8c4a2f 66.66% 77.77%,
+    #6e8b1f 77.77% 88.88%,
+    #b8558c 88.88% 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Scrollbar hygiene for drawers. */
+.kg-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.kg-scroll::-webkit-scrollbar-thumb {
+  background: #c9cbc2;
+  border-radius: 3px;
+}
+.dark .kg-scroll::-webkit-scrollbar-thumb {
+  background: #3a403b;
+}
+
+/* Onboarding — 示例图画布沿用 32px 打印网格，比正式图谱略淡，避免抢标题。 */
+.kg-onb-grid {
+  background-image:
+    linear-gradient(rgba(32, 35, 33, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(32, 35, 33, 0.075) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.dark .kg-onb-grid {
+  background-image:
+    linear-gradient(rgba(240, 240, 233, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240, 240, 233, 0.07) 1px, transparent 1px);
+}
+
+@keyframes kg-onb-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.kg-onb-enter {
+  animation: kg-onb-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kg-onb-enter {
+    animation: none;
+  }
+}
+
+/* 短屏（约 720p 笔记本）压缩为单屏：保留标题、三个概念和主按钮，隐藏装饰图与辅助说明。 */
+@media (max-height: 760px) {
+  .kg-onb-welcome {
+    grid-template-columns: 1fr !important;
+    padding-top: 1.1rem !important;
+    padding-bottom: 1.1rem !important;
+  }
+  .kg-onb-title {
+    font-size: clamp(2.5rem, 6.2vw, 4rem) !important;
+  }
+  .kg-onb-lead {
+    margin-top: 1rem !important;
+    font-size: 1.1rem !important;
+  }
+  .kg-onb-desc,
+  .kg-onb-concept-desc,
+  .kg-onb-note,
+  .kg-onb-art {
+    display: none !important;
+  }
+  .kg-onb-concepts {
+    margin-top: 1.4rem !important;
+  }
+  .kg-onb-actions {
+    margin-top: 1.2rem !important;
+  }
+  .kg-onb-discover {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+  .kg-onb-discover-title {
+    font-size: clamp(1.8rem, 4vw, 2.75rem) !important;
+  }
+  .kg-onb-discover .kg-onb-stage,
+  .kg-onb-edges .kg-onb-stage {
+    min-height: 320px !important;
+  }
+  .kg-onb-stage-graph {
+    min-height: 290px !important;
+  }
+  .kg-onb-edges .kg-onb-stage-graph {
+    min-height: 300px !important;
+  }
+  .kg-onb-edges {
+    padding-top: 0.6rem !important;
+    padding-bottom: 0.6rem !important;
+  }
+  .kg-onb-edges aside {
+    padding: 0.8rem 1rem !important;
+  }
+  .kg-onb-discover aside {
+    padding: 0.9rem 1rem !important;
+  }
+  .kg-onb-discover aside h3 {
+    font-size: 1.6rem !important;
+  }
+  .kg-onb-node-desc {
+    margin-top: 0.6rem !important;
+    font-size: 11px !important;
+    line-height: 1.55 !important;
+  }
+  .kg-onb-neighbor {
+    padding: 0.45rem 0.6rem !important;
+  }
+  .kg-onb-discover-note {
+    display: none !important;
+  }
+  .kg-onb-discover > div:first-child {
+    margin-bottom: 0.75rem !important;
+  }
+  .kg-onb-shortcut,
+  .kg-onb-create-art {
+    display: none !important;
+  }
+  .kg-onb-create {
+    grid-template-columns: 1fr !important;
+    padding-top: 1.2rem !important;
+    padding-bottom: 1.2rem !important;
+  }
+  .kg-onb-create-title {
+    font-size: clamp(2.2rem, 5.6vw, 3.4rem) !important;
+  }
+  .kg-onb-create-lead {
+    margin-top: 1rem !important;
+    font-size: 1.1rem !important;
+  }
+  .kg-onb-created {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+  .kg-onb-created-title {
+    font-size: clamp(2rem, 5vw, 3rem) !important;
+    margin-top: 0.9rem !important;
+  }
+}

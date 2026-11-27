@@ -1,0 +1,110 @@
+[
+  {
+    "id": "n-epistemology",
+    "title": "认识论",
+    "en": "Epistemology",
+    "parent": null,
+    "tags": ["哲学", "知识论"],
+    "relations": ["n-ethics", "n-logic", "n-science-literacy"],
+    "content": "认识论研究知识是什么、我们如何知道，以及知识的边界在哪里。它区分「相信某件事」与「有理由地相信」：知识通常被理解为被证成的真信念，而葛梯尔问题指出这一定义仍不充分。经验论与理性论之争、归纳问题与怀疑论，构成了这一领域的主要线索。"
+  },
+  {
+    "id": "n-ethics",
+    "title": "伦理学",
+    "en": "Ethics",
+    "parent": "n-epistemology",
+    "tags": ["哲学", "价值"],
+    "relations": ["n-epistemology", "n-public-policy", "n-social-contract"],
+    "content": "伦理学探讨行为的对错与「好生活」的含义，主要路径包括关注结果的功利主义、关注规则与义务的道义论，以及关注品格与德性的德性伦理。应用伦理把这些讨论带进医学、技术与环境等具体场景。事实判断与价值判断之间的区分，是理解大多数伦理争论的起点。"
+  },
+  {
+    "id": "n-linguistics",
+    "title": "语言学",
+    "en": "Linguistics",
+    "parent": null,
+    "tags": ["语言学", "认知"],
+    "relations": ["n-poetry", "n-logic", "n-llm", "n-printing"],
+    "content": "语言学研究语言的结构与使用，通常分为语音、音系、形态、句法、语义与语用等层次。乔姆斯基提出普遍语法假说，认为人具有先天的语言能力；功能主义与语料库研究则强调使用频率与语境的作用。它同时是语言教学、机器翻译与大语言模型研究的基础学科。"
+  },
+  {
+    "id": "n-poetry",
+    "title": "诗歌",
+    "en": "Poetry",
+    "parent": "n-linguistics",
+    "tags": ["文学", "韵律"],
+    "relations": ["n-linguistics", "n-aesthetics"],
+    "content": "诗歌是以凝练的语言、节奏与意象表达经验的文体，押韵、格律与分行是它常见的形式手段。不同语言的诗律依赖各自的语音特征：汉语讲究平仄与对仗，英语讲究重音与音步。诗歌的翻译几乎必然是一次再创作，因为声音与意义很难同时被保留。"
+  },
+  {
+    "id": "n-aesthetics",
+    "title": "实践美学",
+    "en": "Practical Aesthetics",
+    "parent": null,
+    "tags": ["哲学", "美学"],
+    "relations": ["n-visual-design", "n-music-theory", "n-film", "n-epistemology"],
+    "content": "实践美学从人的实践活动出发理解美，主张美感并非纯粹主观的好恶，而是在劳动与社会生活中历史地形成的。它把形式感、尺度与和谐联系到人改造世界的能力上。与纯思辨的美学相比，它更关注审美如何在具体的工艺、建筑与日常经验中真实发生。"
+  },
+  {
+    "id": "n-visual-design",
+    "title": "视觉设计",
+    "en": "Visual Design",
+    "parent": "n-aesthetics",
+    "tags": ["设计", "视觉语言"],
+    "relations": ["n-aesthetics", "n-architecture", "n-printing", "n-geometry"],
+    "content": "视觉设计用形、色、网格、留白与字体来组织信息，目标是让观看者在最短时间内理解并记住内容。现代主义设计（如包豪斯）强调功能优先、几何秩序与标准化，形成了至今仍被广泛使用的基础语汇。它的判断标准介于客观的形式规则与具体的语境之间。"
+  },
+  {
+    "id": "n-architecture",
+    "title": "建筑艺术",
+    "en": "Architecture",
+    "parent": "n-visual-design",
+    "tags": ["建筑", "空间"],
+    "relations": ["n-visual-design", "n-geometry", "n-roman-empire"],
+    "content": "建筑在满足结构安全与使用功能的前提下，用空间、材料与光线塑造人的体验。拱、穹顶、梁柱与框架结构的演变，往往由材料强度与施工能力决定。它同时是技术问题与文化表达，「形式追随功能」与「形式承载意义」之间的张力贯穿了整个建筑史。"
+  },
+  {
+    "id": "n-music-theory",
+    "title": "音乐理论",
+    "en": "Music Theory",
+    "parent": "n-aesthetics",
+    "tags": ["音乐", "和声"],
+    "relations": ["n-aesthetics", "n-poetry"],
+    "content": "音乐理论研究音高、节奏、和声与曲式如何组织听觉经验。十二平均律让转调在键盘乐器上成为可能，功能和声则描述了和弦之间的倾向与解决关系。不同文化拥有各自的音阶与调式体系，所谓「和谐」的标准并不是普世一致的。"
+  },
+  {
+    "id": "n-film",
+    "title": "电影艺术",
+    "en": "Film",
+    "parent": "n-aesthetics",
+    "tags": ["电影", "叙事"],
+    "relations": ["n-aesthetics", "n-children-media", "n-visual-design", "n-media"],
+    "content": "电影以镜头、剪辑、声音与表演构成叙事，蒙太奇理论指出意义往往产生于镜头之间的并置而非单个画面。技术的每一次变化——有声、彩色、数字摄影——都重塑了它的表达方式。它既是工业产品也是艺术形式，创作自由与制作成本始终相互制约。"
+  },
+  {
+    "id": "n-shanhaijing",
+    "title": "《山海经》",
+    "en": "Classic of Mountains and Seas",
+    "parent": null,
+    "tags": ["中国神话", "古代地理"],
+    "relations": ["n-jingwei", "n-kuafu", "n-ancient-civilization"],
+    "content": "《山海经》是中国先秦时期的地理与神话文献，分《山经》与《海经》两部分，记载山川、物产、异兽与神灵。它的叙述介于地理志与神话叙事之间，反映的是古人对世界的认知方式与想象边界。后世的神话研究、民俗学与文学创作大量取材于此。"
+  },
+  {
+    "id": "n-jingwei",
+    "title": "精卫填海",
+    "en": "Jingwei Filling the Sea",
+    "parent": "n-shanhaijing",
+    "tags": ["神话故事", "自然想象"],
+    "relations": ["n-shanhaijing", "n-kuafu"],
+    "content": "精卫填海出自《山海经·北山经》：炎帝之女在东海溺亡，化为衔木石以填东海的鸟。故事的核心不是「能否成功」，而是明知不可为而为之的意志。它常被用来讨论个体意志与自然力量的对抗，与夸父追日共享同一种悲壮的基调。"
+  },
+  {
+    "id": "n-kuafu",
+    "title": "夸父追日",
+    "en": "Kuafu Chasing the Sun",
+    "parent": "n-shanhaijing",
+    "tags": ["神话故事", "太阳意象"],
+    "relations": ["n-shanhaijing", "n-jingwei"],
+    "content": "夸父追日出自《山海经·海外北经》：夸父追逐太阳，途中渴死，手杖化为邓林。故事把太阳这一自然对象变成可以追逐的目标，体现了古人对天体的想象与对极限的挑战。它与精卫填海、后羿射日同属一类母题：人与不可抗之物的正面遭遇。"
+  }
+]

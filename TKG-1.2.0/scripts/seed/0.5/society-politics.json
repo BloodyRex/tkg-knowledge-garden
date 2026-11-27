@@ -1,0 +1,101 @@
+[
+  {
+    "id": "n-social-contract",
+    "title": "社会契约",
+    "en": "Social Contract",
+    "parent": null,
+    "tags": ["政治哲学", "正当性"],
+    "relations": ["n-democracy", "n-ethics", "n-rule-of-law"],
+    "content": "社会契约论用「人们让渡部分自由以换取秩序与安全」来解释政治权威的正当性来源，霍布斯、洛克与卢梭给出了截然不同的版本。它把统治的根据从血缘与神意转向前提性的同意，为现代宪政提供了思想基础。需要记住这是一套思想实验而非历史事实，它的解释力与局限都源于此。"
+  },
+  {
+    "id": "n-democracy",
+    "title": "民主制度",
+    "en": "Democracy",
+    "parent": "n-social-contract",
+    "tags": ["政治学", "制度"],
+    "relations": ["n-social-contract", "n-rule-of-law", "n-media"],
+    "content": "民主制度让公共权力的更替与重大决策依赖于受其约束者的定期授权，核心机制包括竞争性选举、多数决定与少数权利的保护。它需要法治、独立司法与开放的舆论环境等配套，否则多数票也可能侵蚀基本自由。民主的质量取决于信息环境与公民参与，而不只取决于选举形式。"
+  },
+  {
+    "id": "n-rule-of-law",
+    "title": "法治",
+    "en": "Rule of Law",
+    "parent": "n-democracy",
+    "tags": ["法律", "制度"],
+    "relations": ["n-democracy", "n-public-policy", "n-roman-empire", "n-social-contract"],
+    "content": "法治指公共权力本身受公开、稳定、可预期的规则约束，任何人不能凌驾于法律之上。它要求法律事先公布、平等适用、司法独立，并为权力的行使提供可用的救济渠道。与「以法而治」不同，法治首要约束的对象是行使权力的那个人或机构。"
+  },
+  {
+    "id": "n-education-system",
+    "title": "教育制度",
+    "en": "Education System",
+    "parent": null,
+    "tags": ["教育学", "公共制度"],
+    "relations": ["n-science-literacy", "n-children-media", "n-demography", "n-public-policy"],
+    "content": "教育制度是组织教学与评价的社会安排，包含学制、课程、教师资格与升学机制。它既承担知识传递，也承担社会筛选与价值观塑造，因此始终是公共政策争论的焦点。教育回报如何测量、教育机会是否公平、学历膨胀如何缓解，是这一领域的长期议题。"
+  },
+  {
+    "id": "n-science-literacy",
+    "title": "科学素养",
+    "en": "Science Literacy",
+    "parent": "n-education-system",
+    "tags": ["教育学", "批判性思维"],
+    "relations": ["n-education-system", "n-epistemology", "n-children-media", "n-cognitive-bias"],
+    "content": "科学素养指理解科学的基本概念、方法与限度，并据此判断信息可靠程度的能力。它不只是记住结论，而是知道结论是如何被检验的、什么样的证据才算充分。在信息过载的环境里，它决定了一个人抵抗伪科学、营销话术与情绪化叙事的实际能力。"
+  },
+  {
+    "id": "n-children-media",
+    "title": "儿童科普叙事",
+    "en": "Children's Science Narrative",
+    "parent": "n-science-literacy",
+    "tags": ["科学传播", "儿童教育"],
+    "relations": ["n-science-literacy", "n-photosynthesis", "n-film"],
+    "content": "儿童科普叙事把复杂的科学概念转化为儿童能够理解的故事结构：具体角色、可感知的因果与带情绪的动机。有效的转化要先确定「必须保留的科学内核」，再设计叙事外壳，否则容易被简化成错误类比。它同时受儿童认知发展阶段与文化语境的制约。"
+  },
+  {
+    "id": "n-urbanization",
+    "title": "城市化",
+    "en": "Urbanization",
+    "parent": null,
+    "tags": ["社会学", "城市"],
+    "relations": ["n-demography", "n-industrial-revolution", "n-public-policy", "n-ancient-civilization"],
+    "content": "城市化是人口与经济活动向城市集中的过程，通常伴随产业从农业转向工业与服务业。集聚带来效率与创新，也带来住房、交通与环境压力。当城市化的速度超过基础设施与治理能力的建设速度时，就会出现非正式聚居、通勤恶化与公共服务缺口。"
+  },
+  {
+    "id": "n-demography",
+    "title": "人口结构",
+    "en": "Demographics",
+    "parent": "n-urbanization",
+    "tags": ["人口学", "社会结构"],
+    "relations": ["n-urbanization", "n-education-system", "n-public-policy", "n-gdp"],
+    "content": "人口结构描述一个社会中年龄、性别与城乡的分布，由出生率、死亡率与迁移共同决定。年龄结构决定抚养比与劳动力供给，因而深刻影响养老、医疗与长期增长前景。人口转变理论描述了从高出生高死亡到低出生低死亡的过渡路径，但各国经历这一过程的节奏差异很大。"
+  },
+  {
+    "id": "n-international-organization",
+    "title": "国际组织",
+    "en": "International Organization",
+    "parent": null,
+    "tags": ["国际关系", "治理"],
+    "relations": ["n-cold-war", "n-trade", "n-public-policy", "n-epidemiology"],
+    "content": "国际组织是国家之间为协调特定领域事务而建立的常设机构，如联合国、世界贸易组织与世界卫生组织。它们没有凌驾于主权国家之上的强制力，影响力主要来自规则制定、信息汇聚与合法性赋予。一个国际组织是否有效，很大程度上取决于大国的支持与成员国的履约意愿。"
+  },
+  {
+    "id": "n-media",
+    "title": "传播与媒体",
+    "en": "Media and Communication",
+    "parent": null,
+    "tags": ["传播学", "信息社会"],
+    "relations": ["n-printing", "n-internet", "n-democracy", "n-cognitive-bias"],
+    "content": "传播与媒体研究信息如何被生产、筛选与接收。议程设置理论指出，媒体未必决定你怎么想，却常常决定你在想什么；回音室与选择性接触会进一步放大既有立场。传播技术的每一次变迁——从印刷到算法推荐——都改变了公共讨论的规模与结构。"
+  },
+  {
+    "id": "n-public-policy",
+    "title": "公共政策",
+    "en": "Public Policy",
+    "parent": null,
+    "tags": ["公共治理", "决策"],
+    "relations": ["n-rule-of-law", "n-epidemiology", "n-urbanization", "n-ethics"],
+    "content": "公共政策是政府为解决公共问题而做出的选择，包含目标设定、工具选择与资源配置。政策分析关注有效性、效率与分配后果，同时必须面对执行环节的走样。好的政策通常依赖三件事：清晰的目标、可靠的数据，以及对实施者激励结构的准确预判。"
+  }
+]
