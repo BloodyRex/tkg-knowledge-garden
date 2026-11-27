@@ -1,0 +1,137 @@
+[
+  {
+    "id": "n-llm",
+    "title": "LLM（大语言模型）",
+    "en": "Large Language Model",
+    "parent": null,
+    "tags": ["Transformer", "人工智能"],
+    "relations": ["n-transformer", "n-rag", "n-agent", "n-lora"],
+    "content": "大语言模型是在海量文本上训练的神经网络，通过反复预测下一个词学习语言的统计结构；规模超过某个阈值后，它表现出翻译、写作与推理等通用能力。其骨架是 Transformer 与注意力机制。模型的知识全部来自训练语料，因此会继承语料中的偏见与错误，也难以可靠区分「记得」与「编造」。"
+  },
+  {
+    "id": "n-transformer",
+    "title": "Transformer 架构",
+    "en": "Transformer Architecture",
+    "parent": "n-llm",
+    "tags": ["注意力机制", "深度学习"],
+    "relations": ["n-llm", "n-neural-network", "n-lora"],
+    "content": "Transformer 以自注意力为核心，让序列中任意两个位置直接交互，摆脱了循环网络逐步传递信息的串行限制。多头注意力与位置编码使它既能并行训练，又能捕捉长距离依赖。它是当代大语言模型、机器翻译与多模态模型共同的骨架结构。"
+  },
+  {
+    "id": "n-lora",
+    "title": "LoRA",
+    "en": "Low-Rank Adaptation",
+    "parent": "n-transformer",
+    "tags": ["参数高效微调", "LLM"],
+    "relations": ["n-llm", "n-transformer", "n-neural-network"],
+    "content": "LoRA（低秩适配）在原有权重旁插入一对低秩矩阵来微调模型，只训练这一小部分参数就能让大模型适配特定任务。冻结主干、只更新低秩增量，使微调所需的显存与存储大幅下降。多个 LoRA 可以在同一基座模型上切换加载，这让「一个模型多种用途」变得现实可行。"
+  },
+  {
+    "id": "n-rag",
+    "title": "RAG",
+    "en": "Retrieval-Augmented Generation",
+    "parent": "n-llm",
+    "tags": ["知识检索", "LLM"],
+    "relations": ["n-llm", "n-agent", "n-knowledge-graph", "n-information-theory"],
+    "content": "RAG（检索增强生成）在生成之前先从外部知识库检索相关片段，把检索结果作为上下文送入模型。它让模型可以使用训练数据之外、且能随时更新的资料，并让答案带有可追溯的来源。效果上限主要由检索质量与文档切分策略决定：检索错了，生成得再流畅也没有意义。"
+  },
+  {
+    "id": "n-agent",
+    "title": "Agent（智能体）",
+    "en": "AI Agent",
+    "parent": "n-rag",
+    "tags": ["工作流", "工具调用"],
+    "relations": ["n-llm", "n-rag", "n-cognitive-bias", "n-robotics"],
+    "content": "Agent（智能体）指能自主拆解目标、调用工具并多轮迭代完成任务的大模型应用形态。它通常由规划、记忆与工具调用三部分组成，反复执行「思考—行动—观察」直到目标达成。与单轮问答相比，它的难点从「生成」转移到「过程控制」：一次错误的调用会沿链条累积放大。"
+  },
+  {
+    "id": "n-comfyui",
+    "title": "ComfyUI 工作流",
+    "en": "ComfyUI Workflow",
+    "parent": null,
+    "tags": ["生成式图像", "节点式编程"],
+    "relations": ["n-lora", "n-agent", "n-faceid", "n-computer-vision"],
+    "content": "ComfyUI 是用节点图组织扩散模型工作流的工具，每个节点负责一段处理（加载模型、采样、条件控制、解码），连线即数据流。保存下来的工作流文件让复杂流程可复用、可分享、可版本化。它的价值在于把「调参数」变成「编排流程」，代价是较高的学习门槛。"
+  },
+  {
+    "id": "n-faceid",
+    "title": "人脸身份一致性",
+    "en": "Facial Identity Consistency",
+    "parent": "n-comfyui",
+    "tags": ["图像生成", "身份保持"],
+    "relations": ["n-comfyui", "n-lora", "n-computer-vision"],
+    "content": "人脸身份一致性指生成图像时让同一人物在不同姿态、光照与场景下仍保持可辨识的同一张脸。常见做法包括训练人物专属的 LoRA、使用身份编码器注入特征，或在采样过程中约束面部区域。它需要在「像」与「自然」之间权衡：约束过强会产生僵硬、千篇一律的脸。"
+  },
+  {
+    "id": "n-knowledge-graph",
+    "title": "知识图谱",
+    "en": "Knowledge Graph",
+    "parent": null,
+    "tags": ["知识表示", "语义关系"],
+    "relations": ["n-rag", "n-agent", "n-set-theory", "n-llm"],
+    "content": "知识图谱用「实体—关系—实体」的三元组结构表示知识，使机器能够沿关系进行检索与推理。与纯文本相比，它把隐含的关联显式化，便于发现跨领域的连接。构建难点在于实体对齐与关系抽取；规模扩大之后，还要处理同一事实的不同版本、冲突与时效问题。"
+  },
+  {
+    "id": "n-machine-learning",
+    "title": "机器学习",
+    "en": "Machine Learning",
+    "parent": null,
+    "tags": ["人工智能", "统计学习"],
+    "relations": ["n-neural-network", "n-statistics", "n-computational-thinking"],
+    "content": "机器学习让程序从数据中自动归纳规律，而不是由人逐条编写规则。按监督信号可分为监督学习、无监督学习与强化学习，它们的共同前提是训练数据的分布与使用时的分布足够接近。模型在训练集上表现很好而在新数据上失效称为过拟合，是实践中最常见的失败模式。"
+  },
+  {
+    "id": "n-neural-network",
+    "title": "神经网络",
+    "en": "Neural Network",
+    "parent": "n-machine-learning",
+    "tags": ["深度学习", "模型结构"],
+    "relations": ["n-machine-learning", "n-computer-vision", "n-transformer", "n-nervous-system"],
+    "content": "神经网络由多层可调的加权连接组成，训练时通过反向传播按误差梯度调整参数。层数与宽度的增加使模型能拟合高度非线性的映射，而激活函数与归一化方式决定了训练能否稳定收敛。它的灵感来自生物神经元，但实际工作机制与人脑的运作方式相去甚远。"
+  },
+  {
+    "id": "n-computer-vision",
+    "title": "计算机视觉",
+    "en": "Computer Vision",
+    "parent": "n-neural-network",
+    "tags": ["图像理解", "深度学习"],
+    "relations": ["n-neural-network", "n-faceid", "n-comfyui"],
+    "content": "计算机视觉让机器从图像与视频中提取信息，典型任务包括分类、检测、分割与生成。卷积神经网络曾长期是主流结构，如今视觉 Transformer 等方法也被广泛采用。它的核心难点是数据偏置与分布外泛化：训练集中罕见的场景，往往正是现实中最需要可靠的场景。"
+  },
+  {
+    "id": "n-semiconductor",
+    "title": "半导体",
+    "en": "Semiconductor",
+    "parent": null,
+    "tags": ["电子工程", "材料"],
+    "relations": ["n-atom", "n-electromagnetism", "n-quantum-mechanics", "n-internet"],
+    "content": "半导体是导电性介于导体与绝缘体之间的材料，通过掺杂与外加电场可以精确控制其载流子浓度。硅基 PN 结与场效应结构构成了晶体管，晶体管再组成集成电路。制程微缩让同样面积上的晶体管数量持续增长，但接近物理极限之后，散热与漏电成了主要约束。"
+  },
+  {
+    "id": "n-internet",
+    "title": "互联网",
+    "en": "Internet",
+    "parent": null,
+    "tags": ["计算机网络", "基础设施"],
+    "relations": ["n-semiconductor", "n-information-theory", "n-media", "n-number-theory"],
+    "content": "互联网是以 TCP/IP 协议互联的全球网络，用分组交换把数据拆成小包独立寻址传输。分层设计让不同的物理介质与技术可以共存，去中心化的路由使它面对局部故障时具有较强韧性。它不只是技术基础设施，也是当代信息传播与社会组织方式的前提条件。"
+  },
+  {
+    "id": "n-robotics",
+    "title": "机器人技术",
+    "en": "Robotics",
+    "parent": null,
+    "tags": ["自动化", "控制"],
+    "relations": ["n-agent", "n-computer-vision", "n-machine-learning"],
+    "content": "机器人技术把感知、决策与执行结合起来，让机器在物理世界中完成动作。核心问题包括运动学与动力学建模、传感器融合、路径规划，以及在不确定环境中的闭环控制。与纯软件系统不同，它必须面对真实世界的噪声、通信延迟与不可逆的安全边界。"
+  },
+  {
+    "id": "n-quantum-computing",
+    "title": "量子计算",
+    "en": "Quantum Computing",
+    "parent": null,
+    "tags": ["量子信息", "计算模型"],
+    "relations": ["n-quantum-mechanics", "n-semiconductor", "n-information-theory", "n-prime"],
+    "content": "量子计算利用叠加与纠缠来表示和操作信息，量子比特可以同时处于多个状态的组合。在少数问题上（如大数分解、量子多体模拟）存在指数级加速的算法，但对多数日常任务并没有优势。主要障碍是退相干与纠错开销：需要大量物理量子比特的冗余，才能构成一个可靠的逻辑量子比特。"
+  }
+]

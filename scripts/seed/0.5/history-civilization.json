@@ -1,0 +1,128 @@
+[
+  {
+    "id": "n-ancient-civilization",
+    "title": "古代文明",
+    "en": "Ancient Civilization",
+    "parent": null,
+    "tags": ["世界史", "文明起源"],
+    "relations": ["n-mesopotamia", "n-ancient-egypt", "n-ancient-greece", "n-agriculture", "n-urbanization"],
+    "content": "古代文明指约五千年前在两河流域、尼罗河、印度河与黄河流域等地独立出现的复杂社会：城市、文字、国家权力与专业分工同时成形。它们的共同前提是农业剩余的稳定产出，因为只有剩余才能养活不直接从事生产的人。不同文明各有技术路径，又通过贸易与迁徙互相影响。"
+  },
+  {
+    "id": "n-mesopotamia",
+    "title": "两河流域文明",
+    "en": "Mesopotamian Civilization",
+    "parent": "n-ancient-civilization",
+    "tags": ["世界史", "文字起源"],
+    "relations": ["n-ancient-civilization", "n-ancient-egypt", "n-geometry"],
+    "content": "两河流域（今伊拉克一带）的苏美尔、阿卡德与巴比伦诸城邦，是已知最早出现文字的社会之一。楔形文字最初用于记录粮食与牲畜账目，后来扩展到法律、天文与文学，《汉谟拉比法典》是其代表。轮车、六十进制与大型灌溉系统也都发源于这一地区。"
+  },
+  {
+    "id": "n-ancient-egypt",
+    "title": "古埃及文明",
+    "en": "Ancient Egypt",
+    "parent": "n-ancient-civilization",
+    "tags": ["世界史", "考古"],
+    "relations": ["n-ancient-civilization", "n-mesopotamia", "n-geometry", "n-night-sky"],
+    "content": "古埃及文明依托尼罗河的定期泛滥而形成，河谷的农业剩余支撑了强大的中央王权与大型工程。金字塔与神庙体现了测量、组织与石作技术的水平，象形文字与纸草记录了宗教、医学与行政事务。它的年代学之所以相对清晰，很大程度上得益于对天狼星偕日升等天象的系统记载。"
+  },
+  {
+    "id": "n-ancient-greece",
+    "title": "古希腊文明",
+    "en": "Ancient Greece",
+    "parent": "n-ancient-civilization",
+    "tags": ["世界史", "思想史"],
+    "relations": ["n-ancient-civilization", "n-roman-empire", "n-logic", "n-democracy"],
+    "content": "古希腊由众多独立城邦构成，没有形成统一帝国，却在哲学、数学、戏剧与政治制度上留下深远影响。雅典的公民大会与陪审法庭是早期的民主实践，而逻辑学与几何学的公理化传统奠定了西方科学的方法论。这些成就与奴隶制、城邦间持续的战争并存，不宜被理想化。"
+  },
+  {
+    "id": "n-roman-empire",
+    "title": "罗马帝国",
+    "en": "Roman Empire",
+    "parent": "n-ancient-greece",
+    "tags": ["世界史", "法律史"],
+    "relations": ["n-ancient-greece", "n-rule-of-law", "n-architecture"],
+    "content": "罗马从一座城邦扩张为横跨地中海的大帝国，依靠法律体系、道路网络与军团组织维持统治。罗马法中关于契约、产权与诉讼的概念经中世纪与近代继承，成为大陆法系的基础。帝国后期在财政、军事与人口压力下分裂并衰亡，其遗产主要通过宗教、文字与城市形态延续。"
+  },
+  {
+    "id": "n-agriculture",
+    "title": "农耕文明",
+    "en": "Agricultural Civilization",
+    "parent": null,
+    "tags": ["农业史", "社会变迁"],
+    "relations": ["n-solar-terms", "n-ancient-civilization", "n-sustainable-agriculture", "n-urbanization"],
+    "content": "农耕文明指以种植与畜牧为主要生计的社会形态，约一万年前的农业革命使人类从采集转向定居。稳定的粮食剩余养活了不直接从事生产的人口，从而催生城市、文字、官僚与阶级分化。代价同样明显：劳动强度上升、饮食趋于单一，传染病也更容易在密集人群中扩散。"
+  },
+  {
+    "id": "n-solar-terms",
+    "title": "二十四节气",
+    "en": "24 Solar Terms",
+    "parent": "n-agriculture",
+    "tags": ["中国传统文化", "天文历法"],
+    "relations": ["n-agriculture", "n-night-sky"],
+    "content": "二十四节气是中国古代依据太阳周年运动划分的时间体系，每十五度一个节气，用来指导农事与日常生活。它本质上属于阳历划分，与月相无关，因此能稳定对应季节与物候。2016 年，二十四节气被列入联合国教科文组织人类非物质文化遗产名录。"
+  },
+  {
+    "id": "n-silk-road",
+    "title": "丝绸之路",
+    "en": "Silk Road",
+    "parent": null,
+    "tags": ["欧亚贸易", "文明交流"],
+    "relations": ["n-age-of-discovery", "n-printing", "n-han-dynasty", "n-trade"],
+    "content": "丝绸之路是连接东亚与地中海的陆上与海上贸易网络。除了丝绸、瓷器、香料与贵金属，宗教、技术与作物也沿途传播。它不是一条固定的道路，而是一组随政治形势不断变迁的路线与中转城市。造纸术、佛教与伊斯兰教都曾借这一网络扩散。"
+  },
+  {
+    "id": "n-age-of-discovery",
+    "title": "大航海时代",
+    "en": "Age of Discovery",
+    "parent": "n-silk-road",
+    "tags": ["世界史", "航海"],
+    "relations": ["n-silk-road", "n-trade", "n-travel-geography", "n-industrial-revolution"],
+    "content": "十五至十七世纪，欧洲船队先后绕过非洲、横渡大西洋与太平洋，建立起跨洋贸易航线。罗盘、星盘与卡拉维尔帆船等航海技术的成熟是前提，而直接动机是香料贸易与寻找通往东方的新航路。它促成了全球物种与白银的流动，也伴随着殖民征服与原住民人口的急剧崩溃。"
+  },
+  {
+    "id": "n-renaissance",
+    "title": "文艺复兴",
+    "en": "Renaissance",
+    "parent": null,
+    "tags": ["人文主义", "艺术史"],
+    "relations": ["n-printing", "n-visual-design", "n-ancient-greece", "n-industrial-revolution"],
+    "content": "文艺复兴是十四至十七世纪发端于意大利的思想与艺术运动，主张回到古典文献，并以人的经验为中心重新审视世界。透视法、解剖学与印刷术结合，使艺术与科学同时获得新的表达与传播工具。它与「中世纪」并非截然断裂，既有延续也有明显的转向。"
+  },
+  {
+    "id": "n-printing",
+    "title": "印刷术",
+    "en": "Printing",
+    "parent": "n-renaissance",
+    "tags": ["技术史", "知识传播"],
+    "relations": ["n-renaissance", "n-silk-road", "n-media"],
+    "content": "印刷术把文字从手工抄写中解放出来，使知识可以低成本地复制与流通。中国唐代已有成熟的雕版印刷，北宋毕昇发明了活字；十五世纪古腾堡把活字、油墨与压印机结合，形成可规模化的印刷体系。信息成本的下降，被视为现代知识社会形成的关键条件之一。"
+  },
+  {
+    "id": "n-industrial-revolution",
+    "title": "工业革命",
+    "en": "Industrial Revolution",
+    "parent": null,
+    "tags": ["技术史", "社会变迁"],
+    "relations": ["n-carbon-cycle", "n-urbanization", "n-renaissance", "n-climate"],
+    "content": "工业革命始于十八世纪后期的英国，蒸汽机、机械化纺织与煤铁工业把生产从手工工场转入工厂体系。它带来产能与人口的空前增长，也造成工人阶级的形成、城市贫民区与环境恶化。化石燃料的大规模使用，正是碳循环开始失衡的历史起点。"
+  },
+  {
+    "id": "n-han-dynasty",
+    "title": "汉朝",
+    "en": "Han Dynasty",
+    "parent": null,
+    "tags": ["中国史", "帝国治理"],
+    "relations": ["n-silk-road", "n-ancient-civilization", "n-agriculture"],
+    "content": "汉朝（前 202—220 年）确立了中央集权的官僚体制，独尊儒术使儒学成为官方意识形态。司马迁的《史记》开创了纪传体史书的传统，造纸术的改进也出现在这一时期。张骞出使西域打通了通往中亚的通道，为后来丝绸之路的繁荣奠定了基础。"
+  },
+  {
+    "id": "n-cold-war",
+    "title": "冷战",
+    "en": "Cold War",
+    "parent": null,
+    "tags": ["世界史", "国际关系"],
+    "relations": ["n-international-organization", "n-internet"],
+    "content": "冷战是二战后以美国与苏联为首的两大阵营在政治、军事、科技与意识形态上的长期对抗，典型特征是核威慑下的「不直接交战」。军备竞赛与太空竞赛推动了火箭、卫星与计算机技术的快速发展。它在 1989 至 1991 年间以苏联解体告终，但重塑的国际格局影响延续至今。"
+  }
+]

@@ -1,0 +1,119 @@
+[
+  {
+    "id": "n-monetary-policy",
+    "title": "货币政策",
+    "en": "Monetary Policy",
+    "parent": null,
+    "tags": ["宏观经济学", "央行"],
+    "relations": ["n-fed", "n-interest-rate", "n-inflation", "n-inflation-expectations"],
+    "content": "货币政策是中央银行通过调节货币供给与利率来影响总需求的工具，目标通常是物价稳定与充分就业。常见手段包括政策利率、存款准备金率与公开市场操作。它的传导存在时滞，又受银行放贷意愿与公众预期影响，因此效果并非可以精确调节的旋钮。"
+  },
+  {
+    "id": "n-fed",
+    "title": "美联储",
+    "en": "Federal Reserve",
+    "parent": "n-monetary-policy",
+    "tags": ["央行", "利率政策"],
+    "relations": ["n-monetary-policy", "n-interest-rate", "n-inflation"],
+    "content": "美联储是美国的中央银行体系，由华盛顿的理事会与十二家地区联邦储备银行组成，决策机构是联邦公开市场委员会。它通过调整联邦基金利率目标区间影响全球金融条件，因为美元是主要的国际结算与储备货币。其法定使命是物价稳定与最大就业双重目标。"
+  },
+  {
+    "id": "n-interest-rate",
+    "title": "利率政策",
+    "en": "Interest Rate Policy",
+    "parent": "n-fed",
+    "tags": ["中央银行", "金融条件"],
+    "relations": ["n-fed", "n-inflation", "n-inflation-expectations", "n-compound-interest"],
+    "content": "利率是资金的价格，也是跨期选择的标尺：利率上升会抑制借贷与投资，鼓励储蓄。中央银行调整政策利率之后，通过银行间市场、信贷条件与资产价格逐步传导到实体经济。名义利率与实际利率之间的区别，是理解通胀环境下利率行为的关键。"
+  },
+  {
+    "id": "n-inflation",
+    "title": "通货膨胀",
+    "en": "Inflation",
+    "parent": null,
+    "tags": ["宏观经济", "货币政策"],
+    "relations": ["n-interest-rate", "n-inflation-expectations", "n-monetary-policy", "n-supply-demand"],
+    "content": "通货膨胀指总体物价水平的持续上涨，衡量它需要构建一篮子商品的加权价格指数。按成因可分为需求拉动、成本推动与预期驱动三类，而货币供给长期过快增长是持续通胀的共同背景。温和通胀被视为经济运行的润滑剂，恶性通胀则会摧毁货币的计价与储蓄功能。"
+  },
+  {
+    "id": "n-inflation-expectations",
+    "title": "通胀预期",
+    "en": "Inflation Expectations",
+    "parent": "n-inflation",
+    "tags": ["宏观经济", "预期"],
+    "relations": ["n-inflation", "n-interest-rate", "n-fed", "n-cognitive-bias"],
+    "content": "通胀预期是家庭与企业对未来物价上涨幅度的判断，它会自我实现：如果人们预期工资与售价上涨，就会真的要求更高工资、定更高售价。中央银行因此高度重视「预期锚定」，用政策可信度与沟通来管理它。预期一旦失锚，把通胀压回目标所需的代价会显著上升。"
+  },
+  {
+    "id": "n-supply-demand",
+    "title": "供需关系",
+    "en": "Supply and Demand",
+    "parent": null,
+    "tags": ["微观经济学", "价格"],
+    "relations": ["n-market-failure", "n-inflation", "n-game-theory", "n-opportunity-cost"],
+    "content": "供需关系描述价格如何协调买方与卖方：需求曲线向下倾斜、供给曲线向上倾斜，两条曲线的交点决定市场出清的价格与数量。价格上升会同时抑制需求、鼓励供给，从而缓解稀缺。现实市场常受管制、垄断与信息不对称干扰，价格未必能自由调整到均衡点。"
+  },
+  {
+    "id": "n-market-failure",
+    "title": "市场失灵",
+    "en": "Market Failure",
+    "parent": "n-supply-demand",
+    "tags": ["微观经济学", "公共政策"],
+    "relations": ["n-supply-demand", "n-public-policy", "n-climate", "n-corporate-organization"],
+    "content": "市场失灵指自由市场无法实现资源有效配置的情形，典型来源包括外部性、公共品、垄断与信息不对称。污染是负外部性的标准案例：成本由社会承担，却不进入交易价格。纠正手段包括征税、管制、界定产权与公共供给，每一种都带着自身的代价与副作用。"
+  },
+  {
+    "id": "n-gdp",
+    "title": "GDP",
+    "en": "Gross Domestic Product",
+    "parent": null,
+    "tags": ["宏观经济", "核算"],
+    "relations": ["n-inflation", "n-trade", "n-demography", "n-market-failure"],
+    "content": "GDP 是一定时期内一国境内生产的最终商品与服务的市场价值总和，可用支出法（消费、投资、政府支出、净出口）核算。它衡量的是产出流量，不扣除资产折旧与环境损耗，因此高 GDP 并不等于高福利。人均 GDP、分配结构与购买力平价，是把这一总量指标用于比较时的必要补充。"
+  },
+  {
+    "id": "n-opportunity-cost",
+    "title": "机会成本",
+    "en": "Opportunity Cost",
+    "parent": null,
+    "tags": ["经济学思维", "决策"],
+    "relations": ["n-supply-demand", "n-compound-interest", "n-cognitive-bias", "n-budget-management"],
+    "content": "机会成本指为了得到某样东西而放弃的最有价值的备选方案，它是决策的真正成本。资源有限意味着任何选择都在放弃其他可能，因此「免费」往往只是成本被转移或隐藏了。把已经付出的沉没成本当作继续投入的理由，是个人与企业最常犯的错误之一。"
+  },
+  {
+    "id": "n-compound-interest",
+    "title": "复利",
+    "en": "Compound Interest",
+    "parent": null,
+    "tags": ["金融", "长期主义"],
+    "relations": ["n-interest-rate", "n-opportunity-cost", "n-budget-management"],
+    "content": "复利指利息本身也会产生利息，使本金随时间呈指数而非线性增长。时间与收益率是两股独立的力量，长期看微小的差异会积累成巨大差距。反过来，负债的复利同样残酷，这正是高息消费贷危险的原因。72 法则给出了本金翻倍所需年数的粗略估计。"
+  },
+  {
+    "id": "n-entrepreneurship",
+    "title": "创业",
+    "en": "Entrepreneurship",
+    "parent": null,
+    "tags": ["商业", "创新"],
+    "relations": ["n-corporate-organization", "n-opportunity-cost", "n-market-failure"],
+    "content": "创业是在高度不确定的条件下把资源组织成新产品或新业务的过程，本质是连续验证假设，而不是执行一份既定计划。最小可行产品、快速迭代与单位经济模型，是降低试错成本的常用方法。失败率高是这一活动的常态，因此融资结构、现金流与团队互补性往往比创意本身更决定生死。"
+  },
+  {
+    "id": "n-corporate-organization",
+    "title": "企业组织",
+    "en": "Corporate Organization",
+    "parent": "n-entrepreneurship",
+    "tags": ["管理学", "组织"],
+    "relations": ["n-entrepreneurship", "n-supply-demand", "n-public-policy", "n-game-theory"],
+    "content": "企业组织通过分工、层级与激励，把许多人的努力协调为统一产出，其存在理由在于降低市场交易成本。组织结构影响信息流动的速度与决策质量：层级越深，信息在传递中失真越严重。股权、期权与绩效考核都是把个人激励与组织目标对齐的尝试，各自都有副作用。"
+  },
+  {
+    "id": "n-trade",
+    "title": "国际贸易",
+    "en": "International Trade",
+    "parent": null,
+    "tags": ["国际贸易", "全球化"],
+    "relations": ["n-silk-road", "n-gdp", "n-international-organization", "n-supply-demand"],
+    "content": "国际贸易让各国依比较优势专业化生产再相互交换，从而提高总体产出。关税、配额与汇率会改变贸易条件，也常被用作产业保护或谈判筹码。全球价值链使「某国制造」变得模糊：一件产品的设计、零部件与组装往往分布在多个经济体之中。"
+  }
+]

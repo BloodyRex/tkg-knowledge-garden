@@ -1,0 +1,304 @@
+{
+  "version": "0.5.0",
+  "generated_at": "2026-11-25T12:35:32+08:00",
+  "before": {
+    "domains": 9,
+    "domains_present": 5,
+    "domains_present_ids": [
+      "economics-finance",
+      "history-culture",
+      "humanities-society",
+      "natural-science",
+      "technology-ai"
+    ],
+    "nodes": 39,
+    "relations": 36,
+    "isolated": 1,
+    "isolated_ids": [
+      "n-trans-fat"
+    ],
+    "by_domain": {
+      "natural-science": 15,
+      "mathematics-logic": 0,
+      "technology-engineering": 0,
+      "medicine-health": 0,
+      "history-civilization": 0,
+      "humanities-arts": 0,
+      "society-politics": 0,
+      "economics-business": 0,
+      "life-practice": 0,
+      "humanities-society": 5,
+      "technology-ai": 8,
+      "history-culture": 7,
+      "economics-finance": 4
+    }
+  },
+  "after": {
+    "domains": 9,
+    "domains_present": 9,
+    "domains_present_ids": [
+      "economics-business",
+      "history-civilization",
+      "humanities-arts",
+      "life-practice",
+      "mathematics-logic",
+      "medicine-health",
+      "natural-science",
+      "society-politics",
+      "technology-engineering"
+    ],
+    "nodes": 126,
+    "relations": 269,
+    "isolated": 0,
+    "isolated_ids": [],
+    "by_domain": {
+      "natural-science": 25,
+      "mathematics-logic": 13,
+      "technology-engineering": 15,
+      "medicine-health": 12,
+      "history-civilization": 14,
+      "humanities-arts": 12,
+      "society-politics": 11,
+      "economics-business": 13,
+      "life-practice": 11
+    }
+  },
+  "added": [
+    "n-age-of-discovery",
+    "n-ancient-civilization",
+    "n-ancient-egypt",
+    "n-ancient-greece",
+    "n-architecture",
+    "n-atom",
+    "n-bayes-theorem",
+    "n-budget-management",
+    "n-calculus",
+    "n-cancer",
+    "n-cardiovascular",
+    "n-cell",
+    "n-coffee-tea",
+    "n-cold-war",
+    "n-compound-interest",
+    "n-computational-thinking",
+    "n-computer-vision",
+    "n-cooking-principles",
+    "n-corporate-organization",
+    "n-democracy",
+    "n-demography",
+    "n-dna",
+    "n-ecosystem",
+    "n-education-system",
+    "n-electromagnetism",
+    "n-entrepreneurship",
+    "n-entropy",
+    "n-epidemiology",
+    "n-epistemology",
+    "n-ethics",
+    "n-exercise-training",
+    "n-fermentation",
+    "n-film",
+    "n-food-science",
+    "n-galaxy",
+    "n-game-theory",
+    "n-gardening",
+    "n-gdp",
+    "n-geometry",
+    "n-han-dynasty",
+    "n-home-repair",
+    "n-immune-system",
+    "n-industrial-revolution",
+    "n-information-theory",
+    "n-international-organization",
+    "n-internet",
+    "n-linguistics",
+    "n-logic",
+    "n-machine-learning",
+    "n-market-failure",
+    "n-media",
+    "n-mesopotamia",
+    "n-metabolism",
+    "n-microbiome",
+    "n-monetary-policy",
+    "n-music-theory",
+    "n-nervous-system",
+    "n-neural-network",
+    "n-number-theory",
+    "n-nutrition",
+    "n-opportunity-cost",
+    "n-plate-tectonics",
+    "n-poetry",
+    "n-prime",
+    "n-printing",
+    "n-probability",
+    "n-proof",
+    "n-public-policy",
+    "n-quantum-computing",
+    "n-quantum-mechanics",
+    "n-robotics",
+    "n-roman-empire",
+    "n-rule-of-law",
+    "n-semiconductor",
+    "n-set-theory",
+    "n-sleep",
+    "n-social-contract",
+    "n-solar-system",
+    "n-statistics",
+    "n-supply-demand",
+    "n-sustainable-agriculture",
+    "n-trade",
+    "n-travel-geography",
+    "n-urbanization",
+    "n-vaccine",
+    "n-visual-design",
+    "n-wilderness-survival"
+  ],
+  "added_count": 87,
+  "kept": 39,
+  "removed": [],
+  "domain_moves": [
+    {
+      "id": "n-aesthetics",
+      "title": "实践美学",
+      "from": "humanities-society",
+      "to": "humanities-arts"
+    },
+    {
+      "id": "n-agent",
+      "title": "Agent（智能体）",
+      "from": "technology-ai",
+      "to": "technology-engineering"
+    },
+    {
+      "id": "n-agriculture",
+      "title": "农耕文明",
+      "from": "history-culture",
+      "to": "history-civilization"
+    },
+    {
+      "id": "n-children-media",
+      "title": "儿童科普叙事",
+      "from": "humanities-society",
+      "to": "society-politics"
+    },
+    {
+      "id": "n-cognitive-bias",
+      "title": "认知偏差",
+      "from": "humanities-society",
+      "to": "medicine-health"
+    },
+    {
+      "id": "n-comfyui",
+      "title": "ComfyUI 工作流",
+      "from": "technology-ai",
+      "to": "technology-engineering"
+    },
+    {
+      "id": "n-faceid",
+      "title": "人脸身份一致性",
+      "from": "technology-ai",
+      "to": "technology-engineering"
+    },
+    {
+      "id": "n-fed",
+      "title": "美联储",
+      "from": "economics-finance",
+      "to": "economics-business"
+    },
+    {
+      "id": "n-inflation",
+      "title": "通货膨胀",
+      "from": "economics-finance",
+      "to": "economics-business"
+    },
+    {
+      "id": "n-inflation-expectations",
+      "title": "通胀预期",
+      "from": "economics-finance",
+      "to": "economics-business"
+    },
+    {
+      "id": "n-interest-rate",
+      "title": "利率政策",
+      "from": "economics-finance",
+      "to": "economics-business"
+    },
+    {
+      "id": "n-jingwei",
+      "title": "精卫填海",
+      "from": "history-culture",
+      "to": "humanities-arts"
+    },
+    {
+      "id": "n-knowledge-graph",
+      "title": "知识图谱",
+      "from": "technology-ai",
+      "to": "technology-engineering"
+    },
+    {
+      "id": "n-kuafu",
+      "title": "夸父追日",
+      "from": "history-culture",
+      "to": "humanities-arts"
+    },
+    {
+      "id": "n-llm",
+      "title": "LLM（大语言模型）",
+      "from": "technology-ai",
+      "to": "technology-engineering"
+    },
+    {
+      "id": "n-lora",
+      "title": "LoRA",
+      "from": "technology-ai",
+      "to": "technology-engineering"
+    },
+    {
+      "id": "n-memory",
+      "title": "海马体与记忆",
+      "from": "humanities-society",
+      "to": "medicine-health"
+    },
+    {
+      "id": "n-rag",
+      "title": "RAG",
+      "from": "technology-ai",
+      "to": "technology-engineering"
+    },
+    {
+      "id": "n-renaissance",
+      "title": "文艺复兴",
+      "from": "history-culture",
+      "to": "history-civilization"
+    },
+    {
+      "id": "n-science-literacy",
+      "title": "科学素养",
+      "from": "humanities-society",
+      "to": "society-politics"
+    },
+    {
+      "id": "n-shanhaijing",
+      "title": "《山海经》",
+      "from": "history-culture",
+      "to": "humanities-arts"
+    },
+    {
+      "id": "n-silk-road",
+      "title": "丝绸之路",
+      "from": "history-culture",
+      "to": "history-civilization"
+    },
+    {
+      "id": "n-solar-terms",
+      "title": "二十四节气",
+      "from": "history-culture",
+      "to": "history-civilization"
+    },
+    {
+      "id": "n-transformer",
+      "title": "Transformer 架构",
+      "from": "technology-ai",
+      "to": "technology-engineering"
+    }
+  ]
+}

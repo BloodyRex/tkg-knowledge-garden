@@ -1,0 +1,481 @@
+{
+  "version": "0.5.1",
+  "generated_at": "2026-11-25T13:44:55+08:00",
+  "branches_added": [
+    "n-biology",
+    "n-chemistry",
+    "n-physics",
+    "n-earth-science",
+    "n-astronomy",
+    "n-oceanography",
+    "n-math-foundations",
+    "n-number-algebra",
+    "n-geometry-analysis",
+    "n-probability-information",
+    "n-ai",
+    "n-software-computing",
+    "n-hardware-engineering",
+    "n-generative-media",
+    "n-anatomy-physiology",
+    "n-immunology",
+    "n-nutrition-metabolism",
+    "n-disease-public-health",
+    "n-psychology-cognition",
+    "n-ancient-history",
+    "n-agrarian-calendar",
+    "n-imperial-china",
+    "n-exchange-networks",
+    "n-modern-transformation",
+    "n-philosophy-aesthetics",
+    "n-language-literature",
+    "n-myth-classics",
+    "n-political-theory",
+    "n-public-institutions",
+    "n-social-structure",
+    "n-media-opinion",
+    "n-global-governance",
+    "n-microeconomics",
+    "n-macroeconomics",
+    "n-money-finance",
+    "n-business-management",
+    "n-food-culture",
+    "n-home-garden",
+    "n-outdoor-travel",
+    "n-personal-wellbeing"
+  ],
+  "reparented": [
+    {
+      "id": "n-evolution",
+      "title": "生物演化",
+      "from": "（顶层）",
+      "to": "n-biology"
+    },
+    {
+      "id": "n-photosynthesis",
+      "title": "光合作用",
+      "from": "（顶层）",
+      "to": "n-biology"
+    },
+    {
+      "id": "n-ecosystem",
+      "title": "生态系统",
+      "from": "（顶层）",
+      "to": "n-biology"
+    },
+    {
+      "id": "n-deep-sea",
+      "title": "深海生态系统",
+      "from": "（顶层）",
+      "to": "n-biology"
+    },
+    {
+      "id": "n-atom",
+      "title": "原子",
+      "from": "（顶层）",
+      "to": "n-chemistry"
+    },
+    {
+      "id": "n-electromagnetism",
+      "title": "电磁学",
+      "from": "（顶层）",
+      "to": "n-physics"
+    },
+    {
+      "id": "n-quantum-mechanics",
+      "title": "量子力学",
+      "from": "（顶层）",
+      "to": "n-physics"
+    },
+    {
+      "id": "n-entropy",
+      "title": "熵",
+      "from": "（顶层）",
+      "to": "n-physics"
+    },
+    {
+      "id": "n-plate-tectonics",
+      "title": "板块构造",
+      "from": "（顶层）",
+      "to": "n-earth-science"
+    },
+    {
+      "id": "n-climate",
+      "title": "气候系统",
+      "from": "（顶层）",
+      "to": "n-earth-science"
+    },
+    {
+      "id": "n-night-sky",
+      "title": "夜空与天体观测",
+      "from": "（顶层）",
+      "to": "n-astronomy"
+    },
+    {
+      "id": "n-logic",
+      "title": "逻辑学",
+      "from": "（顶层）",
+      "to": "n-math-foundations"
+    },
+    {
+      "id": "n-set-theory",
+      "title": "集合论",
+      "from": "（顶层）",
+      "to": "n-math-foundations"
+    },
+    {
+      "id": "n-number-theory",
+      "title": "数论",
+      "from": "（顶层）",
+      "to": "n-number-algebra"
+    },
+    {
+      "id": "n-geometry",
+      "title": "几何学",
+      "from": "（顶层）",
+      "to": "n-geometry-analysis"
+    },
+    {
+      "id": "n-calculus",
+      "title": "微积分",
+      "from": "（顶层）",
+      "to": "n-geometry-analysis"
+    },
+    {
+      "id": "n-probability",
+      "title": "概率论",
+      "from": "（顶层）",
+      "to": "n-probability-information"
+    },
+    {
+      "id": "n-game-theory",
+      "title": "博弈论",
+      "from": "（顶层）",
+      "to": "n-probability-information"
+    },
+    {
+      "id": "n-information-theory",
+      "title": "信息论",
+      "from": "（顶层）",
+      "to": "n-probability-information"
+    },
+    {
+      "id": "n-computational-thinking",
+      "title": "计算思维",
+      "from": "（顶层）",
+      "to": "n-probability-information"
+    },
+    {
+      "id": "n-llm",
+      "title": "LLM（大语言模型）",
+      "from": "（顶层）",
+      "to": "n-ai"
+    },
+    {
+      "id": "n-machine-learning",
+      "title": "机器学习",
+      "from": "（顶层）",
+      "to": "n-ai"
+    },
+    {
+      "id": "n-knowledge-graph",
+      "title": "知识图谱",
+      "from": "（顶层）",
+      "to": "n-ai"
+    },
+    {
+      "id": "n-internet",
+      "title": "互联网",
+      "from": "（顶层）",
+      "to": "n-software-computing"
+    },
+    {
+      "id": "n-quantum-computing",
+      "title": "量子计算",
+      "from": "（顶层）",
+      "to": "n-software-computing"
+    },
+    {
+      "id": "n-semiconductor",
+      "title": "半导体",
+      "from": "（顶层）",
+      "to": "n-hardware-engineering"
+    },
+    {
+      "id": "n-robotics",
+      "title": "机器人技术",
+      "from": "（顶层）",
+      "to": "n-hardware-engineering"
+    },
+    {
+      "id": "n-comfyui",
+      "title": "ComfyUI 工作流",
+      "from": "（顶层）",
+      "to": "n-generative-media"
+    },
+    {
+      "id": "n-nervous-system",
+      "title": "神经系统",
+      "from": "（顶层）",
+      "to": "n-anatomy-physiology"
+    },
+    {
+      "id": "n-cardiovascular",
+      "title": "心血管系统",
+      "from": "（顶层）",
+      "to": "n-anatomy-physiology"
+    },
+    {
+      "id": "n-sleep",
+      "title": "睡眠",
+      "from": "（顶层）",
+      "to": "n-anatomy-physiology"
+    },
+    {
+      "id": "n-immune-system",
+      "title": "免疫系统",
+      "from": "（顶层）",
+      "to": "n-immunology"
+    },
+    {
+      "id": "n-microbiome",
+      "title": "微生物组",
+      "from": "（顶层）",
+      "to": "n-immunology"
+    },
+    {
+      "id": "n-metabolism",
+      "title": "代谢",
+      "from": "（顶层）",
+      "to": "n-nutrition-metabolism"
+    },
+    {
+      "id": "n-cancer",
+      "title": "癌症",
+      "from": "（顶层）",
+      "to": "n-disease-public-health"
+    },
+    {
+      "id": "n-epidemiology",
+      "title": "流行病学",
+      "from": "（顶层）",
+      "to": "n-disease-public-health"
+    },
+    {
+      "id": "n-cognitive-bias",
+      "title": "认知偏差",
+      "from": "（顶层）",
+      "to": "n-psychology-cognition"
+    },
+    {
+      "id": "n-ancient-civilization",
+      "title": "古代文明",
+      "from": "（顶层）",
+      "to": "n-ancient-history"
+    },
+    {
+      "id": "n-agriculture",
+      "title": "农耕文明",
+      "from": "（顶层）",
+      "to": "n-agrarian-calendar"
+    },
+    {
+      "id": "n-han-dynasty",
+      "title": "汉朝",
+      "from": "（顶层）",
+      "to": "n-imperial-china"
+    },
+    {
+      "id": "n-silk-road",
+      "title": "丝绸之路",
+      "from": "（顶层）",
+      "to": "n-exchange-networks"
+    },
+    {
+      "id": "n-renaissance",
+      "title": "文艺复兴",
+      "from": "（顶层）",
+      "to": "n-modern-transformation"
+    },
+    {
+      "id": "n-age-of-discovery",
+      "title": "大航海时代",
+      "from": "n-silk-road",
+      "to": "n-modern-transformation"
+    },
+    {
+      "id": "n-industrial-revolution",
+      "title": "工业革命",
+      "from": "（顶层）",
+      "to": "n-modern-transformation"
+    },
+    {
+      "id": "n-cold-war",
+      "title": "冷战",
+      "from": "（顶层）",
+      "to": "n-modern-transformation"
+    },
+    {
+      "id": "n-epistemology",
+      "title": "认识论",
+      "from": "（顶层）",
+      "to": "n-philosophy-aesthetics"
+    },
+    {
+      "id": "n-aesthetics",
+      "title": "实践美学",
+      "from": "（顶层）",
+      "to": "n-philosophy-aesthetics"
+    },
+    {
+      "id": "n-linguistics",
+      "title": "语言学",
+      "from": "（顶层）",
+      "to": "n-language-literature"
+    },
+    {
+      "id": "n-shanhaijing",
+      "title": "《山海经》",
+      "from": "（顶层）",
+      "to": "n-myth-classics"
+    },
+    {
+      "id": "n-social-contract",
+      "title": "社会契约",
+      "from": "（顶层）",
+      "to": "n-political-theory"
+    },
+    {
+      "id": "n-education-system",
+      "title": "教育制度",
+      "from": "（顶层）",
+      "to": "n-public-institutions"
+    },
+    {
+      "id": "n-public-policy",
+      "title": "公共政策",
+      "from": "（顶层）",
+      "to": "n-public-institutions"
+    },
+    {
+      "id": "n-urbanization",
+      "title": "城市化",
+      "from": "（顶层）",
+      "to": "n-social-structure"
+    },
+    {
+      "id": "n-international-organization",
+      "title": "国际组织",
+      "from": "（顶层）",
+      "to": "n-global-governance"
+    },
+    {
+      "id": "n-media",
+      "title": "传播与媒体",
+      "from": "（顶层）",
+      "to": "n-media-opinion"
+    },
+    {
+      "id": "n-supply-demand",
+      "title": "供需关系",
+      "from": "（顶层）",
+      "to": "n-microeconomics"
+    },
+    {
+      "id": "n-opportunity-cost",
+      "title": "机会成本",
+      "from": "（顶层）",
+      "to": "n-microeconomics"
+    },
+    {
+      "id": "n-gdp",
+      "title": "GDP",
+      "from": "（顶层）",
+      "to": "n-macroeconomics"
+    },
+    {
+      "id": "n-inflation",
+      "title": "通货膨胀",
+      "from": "（顶层）",
+      "to": "n-macroeconomics"
+    },
+    {
+      "id": "n-trade",
+      "title": "国际贸易",
+      "from": "（顶层）",
+      "to": "n-macroeconomics"
+    },
+    {
+      "id": "n-monetary-policy",
+      "title": "货币政策",
+      "from": "（顶层）",
+      "to": "n-money-finance"
+    },
+    {
+      "id": "n-compound-interest",
+      "title": "复利",
+      "from": "（顶层）",
+      "to": "n-money-finance"
+    },
+    {
+      "id": "n-entrepreneurship",
+      "title": "创业",
+      "from": "（顶层）",
+      "to": "n-business-management"
+    },
+    {
+      "id": "n-food-science",
+      "title": "食品科学",
+      "from": "（顶层）",
+      "to": "n-food-culture"
+    },
+    {
+      "id": "n-coffee-tea",
+      "title": "咖啡与茶",
+      "from": "（顶层）",
+      "to": "n-food-culture"
+    },
+    {
+      "id": "n-gardening",
+      "title": "园艺",
+      "from": "（顶层）",
+      "to": "n-home-garden"
+    },
+    {
+      "id": "n-home-repair",
+      "title": "家居维修",
+      "from": "（顶层）",
+      "to": "n-home-garden"
+    },
+    {
+      "id": "n-wilderness-survival",
+      "title": "野外生存",
+      "from": "（顶层）",
+      "to": "n-outdoor-travel"
+    },
+    {
+      "id": "n-exercise-training",
+      "title": "运动训练",
+      "from": "（顶层）",
+      "to": "n-personal-wellbeing"
+    },
+    {
+      "id": "n-budget-management",
+      "title": "个人理财",
+      "from": "（顶层）",
+      "to": "n-personal-wellbeing"
+    }
+  ],
+  "roots_per_domain": {
+    "natural-science": 5,
+    "mathematics-logic": 4,
+    "technology-engineering": 4,
+    "medicine-health": 5,
+    "history-civilization": 5,
+    "humanities-arts": 3,
+    "society-politics": 5,
+    "economics-business": 4,
+    "life-practice": 4
+  },
+  "nodes_before": 126,
+  "nodes_after": 166
+}
